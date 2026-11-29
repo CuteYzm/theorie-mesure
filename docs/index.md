@@ -11,6 +11,10 @@ hero:
     - theme: alt
       text: 概率↔测度论词典
       link: /dictionary
+    - theme: alt
+      text: 概率论期末复习
+      link: /final/
+      target: _self
 features:
   - title: 第一章 · Éléments de théorie de la mesure
     details: 可数集、limsup/liminf、Tribu（σ-代数）、测度、Borel-Cantelli

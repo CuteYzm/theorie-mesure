@@ -7,6 +7,9 @@ FR_LABELS={'definition':'Définition','theorem':'Théorème','proposition':'Prop
 def bi(zh,fr):
     return f'<span class="lang-zh">{esc(zh)}</span><span class="lang-fr" lang="fr">{esc(fr)}</span>'
 
+def final_review_guide():
+    return f'''<div class="ds-guide"><strong class="ds-badge">{bi("概率论期末 · 第 9–13 章","Examen de probabilités · Chapitres 9 à 13")}</strong><p>{bi("按法语原文查阅考试范围、完整证明和模拟卷。","Retrouvez les énoncés à connaître, les démonstrations et le sujet blanc.")}</p><div class="ds-guide-links"><a href="../final/">{bi("打开概率论期末复习","Ouvrir la révision de probabilités")} ↗</a></div></div>'''
+
 def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,web_dir=None):
     index={c['id']:c for c in cards}
     payloads={ch['id']:{'ids':[],'templates':{},'contents':{}} for ch in config['chapters']}
@@ -122,7 +125,7 @@ def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,we
 <p class="chapter-intro">{bi(config.get('overview_intro','从集合的长度，到可测函数与 Lebesgue 积分。沿着定义、定理与证明，逐章建立本学期的知识结构。'),"Mesure, intégration, variables aléatoires et théorèmes limites : un parcours de lecture par définitions, résultats et preuves.")}</p>
 <div class="edition"><span class="live-dot"></span>{bi("已整合","Sources")} {bi(config['coverage'],config.get('coverage_fr',config['coverage']))} <i></i> v{config['version']} <i></i> {bi("更新于","Mise à jour")} {config['updated']}</div></header>
 <div class="reading-guide">{bi("顶部一键选择中文、Français 或中法对照。法语正文为原 PDF 的矢量摘录，保留措辞、公式和编号；重点加黑加粗。","Choisissez 中文, Français ou Comparer en haut. Le texte français provient directement des PDF : formulation, formules et numérotation conservées, avec mise en noir et en gras des points essentiels.")}</div>
-{ds_guide}
+{final_review_guide() + chr(10) if web_dir else ''}{ds_guide}
 <div class="section-label"><h2>{bi("从这里开始","Commencer ici")}</h2><span>Parcours de lecture</span></div><div class="chapter-tiles">{tiles}</div>
 <div class="guide-row"><div><span class="guide-num">01</span><h3>{bi("先确认条件","Vérifier les hypothèses")}</h3><p>{bi("区分外测度与测度、有限与 σ-有限，并留意可数性和可测性。","Distinguez mesure extérieure et mesure, finitude et σ-finitude ; vérifiez dénombrabilité et mesurabilité.")}</p></div><div><span class="guide-num">02</span><h3>{bi("顺着依据读证明","Suivre les preuves")}</h3><p>{bi("展开证明查看推理，点击“依赖”回到前置知识，点击页码核对原讲义。","Dépliez les preuves et extraits complémentaires ; les prérequis et pages sources permettent de revenir aux textes.")}</p></div><div><span class="guide-num">03</span><h3>{bi("对照原文巩固","Comparer les deux lectures")}</h3><p>{bi("切换语言保留当前条目位置；对照模式同时显示中文整理与法语原文。","Le changement de langue conserve la notion en cours ; la comparaison affiche les notes chinoises et le texte français original.")}</p></div></div>
 {roadmap_section}

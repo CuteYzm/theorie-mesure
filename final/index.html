@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="概率论期末复习。法语原文考纲、完整证明、模拟卷，按章节和编号查阅。">
+  <title>概率论期末复习 · Probabilités</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="reader.css">
+  <script src="reader.js" defer></script>
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap"><a href="../">← 课程首页</a><a href="../reader/">学期知识整合</a></div></header>
+<main class="wrap">
+  <header class="intro">
+    <p class="course">MA 7003 · <span lang="fr">Probabilités</span></p>
+    <h1>概率论期末复习</h1>
+    <p>第 9–13 章 · 法语原文</p>
+  </header>
+  <nav aria-label="期末复习资料"><ul class="documents"><li class="document-card">
+  <a class="document-title" href="#programme"><strong>考试范围</strong><span lang="fr">Énoncés à connaître</span></a>
+  <p>第 9–13 章的定义、命题、定理和推论，附原文例子与反例。</p>
+  <a class="pdf-link" href="pdf/Programme_Proba_Tous_Enonces_FR.pdf">原文 PDF · 20 页</a>
+</li>
+<li class="document-card">
+  <a class="document-title" href="#preuves"><strong>必掌握证明</strong><span lang="fr">Démonstrations à connaître</span></a>
+  <p>保留证明清单的原有顺序、条件与完整推导。</p>
+  <a class="pdf-link" href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf">原文 PDF · 11 页</a>
+</li>
+<li class="document-card">
+  <a class="document-title" href="#sujet"><strong>模拟卷</strong><span lang="fr">Sujet blanc</span></a>
+  <p>原卷标注为工作版（version de travail）。</p>
+  <a class="pdf-link" href="pdf/DS_Blanc_Proba_4A_Selection_5_FR.pdf">原文 PDF · 2 页</a>
+</li></ul></nav>
+  <section class="index" aria-labelledby="index-heading">
+    <div class="index-heading"><h2 id="index-heading">条目目录</h2>
+      <label id="search-control" hidden>按编号或法语标题查找<input type="search" id="heading-search" placeholder="9.57 / Borel–Cantelli"></label>
+    </div>
+    <p id="empty-results" role="status" hidden>没有匹配的条目。</p>
+    <div class="index-columns"><section class="index-document" aria-labelledby="index-programme">
+<h3 id="index-programme">考试范围</h3>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 9 – Variables aléatoires réelles (52 énoncés)</summary>
+  <p class="group-start"><a href="#programme-ch9">Début de la section</a></p>
+  <ul><li><a href="#programme-9-3">Propriété 9.3 – Probabilité de l’événement contraire</a></li>
+<li><a href="#programme-9-5">Propriété 9.5 – Formule du crible à deux événements – rappel</a></li>
+<li><a href="#programme-9-9">Définition 9.9 – Probabilité conditionnelle</a></li>
+<li><a href="#programme-9-12">Propriété 9.12 – Formule des probabilités totales et formule de Bayes</a></li>
+<li><a href="#programme-9-14">Définition 9.14 – Indépendance de deux événements</a></li>
+<li><a href="#programme-9-15">Propriété 9.15 – Caractérisations équivalentes de l’indépendance</a></li>
+<li><a href="#programme-9-19">Définition 9.19 – Variable aléatoire</a></li>
+<li><a href="#programme-9-24">Définition 9.24 – Loi d’une variable aléatoire</a></li>
+<li><a href="#programme-9-27">Définition 9.27 – Fonction de répartition et fonction de survie</a></li>
+<li><a href="#programme-9-29">Propriété 9.29 – Propriétés de la fonction de répartition</a></li>
+<li><a href="#programme-9-31">Propriété 9.31 – Construction probabiliste de la loi de Cantor</a></li>
+<li><a href="#programme-9-33">Propriété 9.33 – Caractérisation de la loi par la fonction de répartition</a></li>
+<li><a href="#programme-9-35">Définition 9.35 – Variable aléatoire discrète</a></li>
+<li><a href="#programme-9-37">Définition 9.37 – Variable aléatoire à densité</a></li>
+<li><a href="#programme-9-38">Propriété 9.38 – Construction d’une mesure de probabilité à partir d’une densité</a></li>
+<li><a href="#programme-9-39">Propriété 9.39 – Lien entre fonction de répartition et densité</a></li>
+<li><a href="#programme-9-40">Propriété 9.40 – Le théorème de Radon-Nikodym, en probabilités</a></li>
+<li><a href="#programme-9-47">Définition 9.47 – Espérance, moment, variance</a></li>
+<li><a href="#programme-9-48">Propriété 9.48 – Propriétés élémentaires de l’espérance et de la variance</a></li>
+<li><a href="#programme-9-50">Propriété 9.50 – Calcul de l’espérance selon la nature de la loi</a></li>
+<li><a href="#programme-9-53">Propriété 9.53 – Formule en couches (formule des queues)</a></li>
+<li><a href="#programme-9-55">Propriété 9.55 – Formule de Koenig–Huygens</a></li>
+<li><a href="#programme-9-57">Théorème 9.57 – Formule de transfert</a></li>
+<li><a href="#programme-9-58">Corollaire 9.58 – Formule de transfert pour une variable à densité</a></li>
+<li><a href="#programme-9-59">Propriété 9.59 – Moments et variance selon la nature de la loi</a></li>
+<li><a href="#programme-9-63">Propriété 9.63 – Inégalité de Markov – version probabiliste</a></li>
+<li><a href="#programme-9-64">Propriété 9.64 – Inégalité de Bienaymé-Tchebychev – version probabiliste</a></li>
+<li><a href="#programme-9-65">Propriété 9.65 – Inégalité de Cauchy–Schwarz – version probabiliste</a></li>
+<li><a href="#programme-9-66">Propriété 9.66 – Inégalité de Hölder – version probabiliste</a></li>
+<li><a href="#programme-9-67">Corollaire 9.67 – Inclusion des espaces de moments</a></li>
+<li><a href="#programme-9-68">Propriété 9.68 – Inégalité de Minkowski – version probabiliste</a></li>
+<li><a href="#programme-9-69">Propriété 9.69 – Inégalité de Jensen – version probabiliste</a></li>
+<li><a href="#programme-9-70">Théorème 9.70 – Théorème de convergence dominée – version probabiliste</a></li>
+<li><a href="#programme-9-75">Propriété 9.75 – Espérance et variance d’une loi binomiale par décomposition en Bernoulli</a></li>
+<li><a href="#programme-9-76">Propriété 9.76 – Approximation de Poisson : loi des événements rares</a></li>
+<li><a href="#programme-9-79">Définition 9.79 – Loi de Cauchy</a></li>
+<li><a href="#programme-9-80">Propriété 9.80 – La loi de Cauchy n’a pas d’espérance</a></li>
+<li><a href="#programme-9-82">Définition 9.82 – Loi Gamma : paramétrisation par le taux</a></li>
+<li><a href="#programme-9-83">Propriété 9.83 – Espérance et variance de la loi Gamma</a></li>
+<li><a href="#programme-9-85">Propriété 9.85 – Formules usuelles pour la loi normale</a></li>
+<li><a href="#programme-9-89">Propriété 9.89 – Propriété sans mémoire de la densité exponentielle</a></li>
+<li><a href="#programme-9-94">Propriété 9.94 – Transformation monotone d’une variable à densité</a></li>
+<li><a href="#programme-9-95">Corollaire 9.95 – Transformation affine</a></li>
+<li><a href="#programme-9-100">Définition 9.100 – Indépendance de deux variables aléatoires</a></li>
+<li><a href="#programme-9-101">Définition 9.101 – Indépendance deux à deux et indépendance mutuelle</a></li>
+<li><a href="#programme-9-102">Définition 9.102 – Variables indépendantes et identiquement distribuées (i.i.d.)</a></li>
+<li><a href="#programme-9-103">Propriété 9.103 – Loi du minimum de variables aléatoires indépendantes</a></li>
+<li><a href="#programme-9-107">Propriété 9.107 – Caractérisation de l’indépendance</a></li>
+<li><a href="#programme-9-108">Corollaire 9.108 – Espérance d’un produit, variance d’une somme de variables indépendantes</a></li>
+<li><a href="#programme-9-113">Définition 9.113 – Fonction génératrice</a></li>
+<li><a href="#programme-9-115">Propriété 9.115 – La fonction génératrice caractérise la loi</a></li>
+<li><a href="#programme-9-117">Propriété 9.117 – Propriétés de la fonction génératrice</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 10 – Vecteurs aléatoires (22 énoncés)</summary>
+  <p class="group-start"><a href="#programme-ch10">Début de la section</a></p>
+  <ul><li><a href="#programme-10-1">Définition 10.1 – Vecteur aléatoire</a></li>
+<li><a href="#programme-10-2">Propriété 10.2 – Caractérisation d’un vecteur aléatoire par ses composantes</a></li>
+<li><a href="#programme-10-3">Définition 10.3 – Loi jointe</a></li>
+<li><a href="#programme-10-4">Définition 10.4 – Fonction de répartition jointe</a></li>
+<li><a href="#programme-10-5">Propriété 10.5 – Caractérisation de la loi jointe par la fonction de répartition</a></li>
+<li><a href="#programme-10-6">Définition 10.6 – Vecteur discret, vecteur à densité</a></li>
+<li><a href="#programme-10-8">Définition 10.8 – Lois marginales</a></li>
+<li><a href="#programme-10-13">Définition 10.13 – Composantes indépendantes</a></li>
+<li><a href="#programme-10-14">Définition 10.14 – Indépendance de vecteurs aléatoires</a></li>
+<li><a href="#programme-10-16">Propriété 10.16 – Factorisation de la densité ou de la loi jointe</a></li>
+<li><a href="#programme-10-19">Propriété 10.19 – Des fonctions de variables indépendantes sont indépendantes</a></li>
+<li><a href="#programme-10-21">Définition 10.21 – Covariance, corrélation</a></li>
+<li><a href="#programme-10-22">Propriété 10.22 – Propriétés élémentaires de la covariance</a></li>
+<li><a href="#programme-10-24">Propriété 10.24 – Cauchy-Schwarz et corrélation</a></li>
+<li><a href="#programme-10-25">Propriété 10.25 – Indépendance et covariance</a></li>
+<li><a href="#programme-10-27">Définition 10.27 – Vecteur d’espérance, matrice de covariance</a></li>
+<li><a href="#programme-10-28">Définition 10.28 – Matrice de covariance croisée de deux vecteurs</a></li>
+<li><a href="#programme-10-30">Propriété 10.30 – Propriétés de la matrice de covariance</a></li>
+<li><a href="#programme-10-32">Propriété 10.32 – Espérance et covariance d’une transformation affine</a></li>
+<li><a href="#programme-10-33">Corollaire 10.33 – Covariance d’une somme de vecteurs indépendants</a></li>
+<li><a href="#programme-10-35">Propriété 10.35 – Convolution, cas discret</a></li>
+<li><a href="#programme-10-37">Théorème 10.37 – Convolution, cas à densité</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 11 – Lois et espérance conditionnelles (11 énoncés)</summary>
+  <p class="group-start"><a href="#programme-ch11">Début de la section</a></p>
+  <ul><li><a href="#programme-11-4">Théorème 11.4 – Existence et unicité de l’espérance conditionnelle</a></li>
+<li><a href="#programme-11-9">Propriété 11.9 – Sous-espace fermé des variables G-mesurables</a></li>
+<li><a href="#programme-11-11">Définition 11.11 – Espérance conditionnelle sachant une variable aléatoire</a></li>
+<li><a href="#programme-11-12">Définition 11.12 – Probabilité conditionnelle sachant une variable aléatoire</a></li>
+<li><a href="#programme-11-13">Propriété 11.13 – Deux formules à ne pas confondre : Y discrète</a></li>
+<li><a href="#programme-11-15">Propriété 11.15 – Propriété de mesurabilité pour une tribu finie</a></li>
+<li><a href="#programme-11-18">Propriété 11.18 – Calcul explicite de E(X | G) pour une tribu finie</a></li>
+<li><a href="#programme-11-23">Propriété 11.23 – Propriétés de l’espérance conditionnelle</a></li>
+<li><a href="#programme-11-30">Définition 11.30 – Loi conditionnelle, ou noyau de transition</a></li>
+<li><a href="#programme-11-32">Théorème 11.32 – Existence d’une loi conditionnelle</a></li>
+<li><a href="#programme-11-33">Propriété 11.33 – Formule de transfert conditionnelle</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 12 – Vecteurs aléatoires gaussiens (18 énoncés)</summary>
+  <p class="group-start"><a href="#programme-ch12">Début de la section</a></p>
+  <ul><li><a href="#programme-12-2">Définition 12.2 – Espérance d’une variable aléatoire complexe</a></li>
+<li><a href="#programme-12-3">Propriété 12.3 – Inégalité triangulaire pour l’espérance</a></li>
+<li><a href="#programme-12-4">Définition 12.4 – Fonction caractéristique</a></li>
+<li><a href="#programme-12-6">Propriété 12.6 – Fonction caractéristique d’une loi entière</a></li>
+<li><a href="#programme-12-7">Propriété 12.7 – Fonction caractéristique d’une variable à densité</a></li>
+<li><a href="#programme-12-12">Propriété 12.12 – Propriétés élémentaires</a></li>
+<li><a href="#programme-12-14">Propriété 12.14 – Fonction caractéristique d’une somme de variables indépendantes</a></li>
+<li><a href="#programme-12-16">Théorème 12.16 – Théorème d’inversion / unicité</a></li>
+<li><a href="#programme-12-23">Définition 12.23 – Vecteur gaussien</a></li>
+<li><a href="#programme-12-27">Définition 12.27 – Fonction caractéristique d’un vecteur aléatoire</a></li>
+<li><a href="#programme-12-29">Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien</a></li>
+<li><a href="#programme-12-30">Définition 12.30 – Vecteur gaussien standard</a></li>
+<li><a href="#programme-12-31">Propriété 12.31 – Vecteur gaussien standard</a></li>
+<li><a href="#programme-12-33">Théorème 12.33 – Construction d’un vecteur gaussien quelconque</a></li>
+<li><a href="#programme-12-39">Théorème 12.39 – Densité d’un vecteur gaussien non dégénéré</a></li>
+<li><a href="#programme-12-43">Théorème 12.43 – Décorrélation ⇔indépendance, pour un vecteur gaussien</a></li>
+<li><a href="#programme-12-50">Propriété 12.50 – Image affine d’un vecteur gaussien</a></li>
+<li><a href="#programme-12-52">Corollaire 12.52 – Somme de vecteurs gaussiens indépendants</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 13 – Convergences de variables aléatoires (24 énoncés)</summary>
+  <p class="group-start"><a href="#programme-ch13">Début de la section</a></p>
+  <ul><li><a href="#programme-13-2">Définition 13.2 – Convergence en moyenne à l’ordre p</a></li>
+<li><a href="#programme-13-3">Définition 13.3 – Convergence dans L∞</a></li>
+<li><a href="#programme-13-5">Définition 13.5 – Convergence presque sûre</a></li>
+<li><a href="#programme-13-6">Définition 13.6 – Convergence en probabilité</a></li>
+<li><a href="#programme-13-9">Théorème 13.9 – Lemmes de Borel–Cantelli – version probabiliste</a></li>
+<li><a href="#programme-13-14">Définition 13.14 – Convergence en loi</a></li>
+<li><a href="#programme-13-16">Propriété 13.16 – Caractérisation de la convergence en loi par la fonction de répartition</a></li>
+<li><a href="#programme-13-20">Propriété 13.20 – Inclusion des espaces Lp</a></li>
+<li><a href="#programme-13-22">Propriété 13.22 – Convergence dans Lq et dans Lp</a></li>
+<li><a href="#programme-13-23">Propriété 13.23 – Convergence dans L∞⇒convergence presque sûre</a></li>
+<li><a href="#programme-13-24">Propriété 13.24 – Convergence Lp ⇒convergence en probabilité</a></li>
+<li><a href="#programme-13-25">Propriété 13.25 – Convergence presque sûre ⇒convergence en probabilité</a></li>
+<li><a href="#programme-13-26">Propriété 13.26 – Convergence en probabilité ⇒convergence en loi</a></li>
+<li><a href="#programme-13-corollaire-classique">Corollaire classique – Convergence en loi vers une constante</a></li>
+<li><a href="#programme-13-27">Propriété 13.27 – Transformation continue d’une convergence en loi</a></li>
+<li><a href="#programme-13-27-complements">Compléments à la propriété 13.27 – Autres transformations continues</a></li>
+<li><a href="#programme-13-31">Théorème 13.31 – Théorème de Lévy</a></li>
+<li><a href="#programme-13-33-et-13-43">Théorèmes 13.33 et 13.43 – Loi faible des grands nombres (deux versions)</a></li>
+<li><a href="#programme-13-38-et-13-39">Théorèmes 13.38 et 13.39 – Loi forte des grands nombres (deux versions)</a></li>
+<li><a href="#programme-13-46">Théorème 13.46 – Théorème central limite</a></li>
+<li><a href="#programme-13-51">Théorème 13.51 – Théorème de Lévy, cas vectoriel – admis</a></li>
+<li><a href="#programme-13-52">Théorème 13.52 – Théorème de Cramér-Wold</a></li>
+<li><a href="#programme-13-53">Corollaire 13.53 – Convergence d’une suite de vecteurs gaussiens</a></li>
+<li><a href="#programme-13-55">Théorème 13.55 – Théorème central limite multidimensionnel</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Exemples et contre-exemples classiques</summary>
+  <p class="group-start"><a href="#programme-exemples">Début de la section</a></p>
+  <ul><li><a href="#programme-exemple-1">1. Une loi mixte</a></li>
+<li><a href="#programme-exemple-2">2. Loi singulière de Cantor</a></li>
+<li><a href="#programme-exemple-3">3. Indépendance deux à deux sans indépendance mutuelle</a></li>
+<li><a href="#programme-exemple-4">4. Marginales identiques, lois jointes distinctes</a></li>
+<li><a href="#programme-exemple-5">5. Covariance nulle sans indépendance</a></li>
+<li><a href="#programme-exemple-6">6. Vecteur gaussien dégénéré</a></li>
+<li><a href="#programme-exemple-7">7. Information conditionnelle</a></li>
+<li><a href="#programme-exemple-8">8. Convergence dans L∞</a></li>
+<li><a href="#programme-exemple-9">9. Convergences Lp et p.s. sans L∞</a></li>
+<li><a href="#programme-exemple-10">10. Convergence dans Lp sans convergence p.s.</a></li>
+<li><a href="#programme-exemple-11">11. Convergence p.s. sans convergence dans L1</a></li>
+<li><a href="#programme-exemple-12">12. Convergence en loi sans convergence en probabilité</a></li>
+<li><a href="#programme-exemple-13">13. Convergence p.s. et Lp sans convergence L∞</a></li>
+<li><a href="#programme-exemple-14">14. Loi de Cauchy et échec des grands nombres</a></li>
+<li><a href="#programme-exemple-15">15. Une loi qui se concentre vers une constante</a></li>
+<li><a href="#programme-exemple-16">16. Vecteurs : les seules coordonnées ne suffisent pas</a></li>
+<li><a href="#programme-exemple-17">17. Une transformation continue ne préserve pas nécessairement la convergence dans L1</a></li></ul>
+</details>
+</section>
+<section class="index-document" aria-labelledby="index-preuves">
+<h3 id="index-preuves">必掌握证明</h3>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 9 – Variables aléatoires réelles</summary>
+  <p class="group-start"><a href="#preuves-ch9">Début de la section</a></p>
+  <ul><li><a href="#preuves-9-29-i">Propriété 9.29 – Propriétés de la fonction de répartition (I) — croissance, limites et continuité à droite</a></li>
+<li><a href="#preuves-9-29-ii">Propriété 9.29 – Propriétés de la fonction de répartition (II) — limites à gauche et atomes</a></li>
+<li><a href="#preuves-9-33">Propriété 9.33 – Caractérisation de la loi par la fonction de répartition</a></li>
+<li><a href="#preuves-9-53">Propriété 9.53 – Formule en couches (formule des queues)</a></li>
+<li><a href="#preuves-9-38">Propriété 9.38 – Construction d’une mesure de probabilité à partir d’une densité</a></li>
+<li><a href="#preuves-9-57">Théorème 9.57 – Formule de transfert</a></li>
+<li><a href="#preuves-9-69">Propriété 9.69 – Inégalité de Jensen – version probabiliste</a></li>
+<li><a href="#preuves-9-70">Théorème 9.70 – Théorème de convergence dominée – version probabiliste</a></li>
+<li><a href="#preuves-9-76">Propriété 9.76 – Approximation de Poisson : loi des événements rares</a></li>
+<li><a href="#preuves-9-108-i">Corollaire 9.108 (I) – Espérance d’un produit de variables indépendantes</a></li>
+<li><a href="#preuves-9-108-ii">Corollaire 9.108 (II) – Variance d’une somme de variables indépendantes</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 10 – Vecteurs aléatoires</summary>
+  <p class="group-start"><a href="#preuves-ch10">Début de la section</a></p>
+  <ul><li><a href="#preuves-10-2">Propriété 10.2 – Caractérisation d’un vecteur aléatoire par ses composantes</a></li>
+<li><a href="#preuves-10-5">Propriété 10.5 – Caractérisation de la loi jointe par la fonction de répartition</a></li>
+<li><a href="#preuves-10-16">Propriété 10.16 – Factorisation de la densité ou de la loi jointe</a></li>
+<li><a href="#preuves-10-37">Théorème 10.37 – Convolution, cas à densité</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 12 – Vecteurs aléatoires gaussiens</summary>
+  <p class="group-start"><a href="#preuves-ch12">Début de la section</a></p>
+  <ul><li><a href="#preuves-12-12">Propriété 12.12 – Propriétés élémentaires</a></li>
+<li><a href="#preuves-12-29">Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien</a></li>
+<li><a href="#preuves-12-39">Théorème 12.39 – Densité d’un vecteur gaussien non dégénéré</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>Chapitre 13 – Convergences de variables aléatoires</summary>
+  <p class="group-start"><a href="#preuves-ch13">Début de la section</a></p>
+  <ul><li><a href="#preuves-13-9">Théorème 13.9 – Lemmes de Borel–Cantelli – version probabiliste</a></li>
+<li><a href="#preuves-13-26">Propriété 13.26 – Convergence en probabilité ⇒convergence en loi</a></li>
+<li><a href="#preuves-13-53">Corollaire 13.53 – Convergence d’une suite de vecteurs gaussiens</a></li></ul>
+</details>
+</section>
+<section class="index-document" aria-labelledby="index-sujet">
+<h3 id="index-sujet">模拟卷</h3>
+<details class="index-group" lang="fr">
+  <summary>A — Questions de cours</summary>
+  <p class="group-start"><a href="#sujet-partie-a">Début de la section</a></p>
+  <ul><li><a href="#sujet-question-1">Question 1</a></li>
+<li><a href="#sujet-question-2">Question 2</a></li>
+<li><a href="#sujet-question-3">Question 3</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>B — Démonstrations</summary>
+  <p class="group-start"><a href="#sujet-partie-b">Début de la section</a></p>
+  <ul><li><a href="#sujet-question-4">Question 4</a></li>
+<li><a href="#sujet-question-5">Question 5</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>C — Exercices fondamentaux</summary>
+  <p class="group-start"><a href="#sujet-partie-c">Début de la section</a></p>
+  <ul><li><a href="#sujet-question-6">Question 6</a></li>
+<li><a href="#sujet-question-7">Question 7</a></li>
+<li><a href="#sujet-question-8">Question 8</a></li>
+<li><a href="#sujet-question-9">Question 9</a></li>
+<li><a href="#sujet-question-10">Question 10</a></li>
+<li><a href="#sujet-question-11">Question 11</a></li></ul>
+</details>
+<details class="index-group" lang="fr">
+  <summary>D — Exercice adapté du Kaoyan</summary>
+  <p class="group-start"><a href="#sujet-partie-d">Début de la section</a></p>
+  <ul><li><a href="#sujet-question-12">Question 12</a></li></ul>
+</details>
+</section></div>
+  </section>
+  <div class="view-controls" id="view-controls" hidden><button type="button" id="zoom-toggle" aria-pressed="false">放大原页</button></div>
+  <section class="document" id="programme" aria-labelledby="heading-programme">
+  <header class="document-heading"><div><h2 id="heading-programme">考试范围</h2><p lang="fr">Énoncés à connaître</p></div>
+  <a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf">打开原文 PDF</a></header>
+  <figure class="pdf-page" id="programme-page-1">
+  <figcaption><span>第 1 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=1">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-ch9" style="top:20.2733%" tabindex="-1" lang="fr" aria-label="Chapitre 9 – Variables aléatoires réelles (52 énoncés)"></span>
+<span class="page-target" id="programme-9-3" style="top:23.7360%" tabindex="-1" lang="fr" aria-label="Propriété 9.3 – Probabilité de l’événement contraire"></span>
+<span class="page-target" id="programme-9-5" style="top:29.2028%" tabindex="-1" lang="fr" aria-label="Propriété 9.5 – Formule du crible à deux événements – rappel"></span>
+<span class="page-target" id="programme-9-9" style="top:37.2730%" tabindex="-1" lang="fr" aria-label="Définition 9.9 – Probabilité conditionnelle"></span>
+<span class="page-target" id="programme-9-12" style="top:46.5479%" tabindex="-1" lang="fr" aria-label="Propriété 9.12 – Formule des probabilités totales et formule de Bayes"></span>
+<span class="page-target" id="programme-9-14" style="top:64.2784%" tabindex="-1" lang="fr" aria-label="Définition 9.14 – Indépendance de deux événements"></span>
+<span class="page-target" id="programme-9-15" style="top:77.7264%" tabindex="-1" lang="fr" aria-label="Propriété 9.15 – Caractérisations équivalentes de l’indépendance"></span>
+    <img src="pages/programme-01.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 1" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-2">
+  <figcaption><span>第 2 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=2">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-19" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Définition 9.19 – Variable aléatoire"></span>
+<span class="page-target" id="programme-9-24" style="top:13.4688%" tabindex="-1" lang="fr" aria-label="Définition 9.24 – Loi d’une variable aléatoire"></span>
+<span class="page-target" id="programme-9-27" style="top:22.8474%" tabindex="-1" lang="fr" aria-label="Définition 9.27 – Fonction de répartition et fonction de survie"></span>
+<span class="page-target" id="programme-9-29" style="top:38.4253%" tabindex="-1" lang="fr" aria-label="Propriété 9.29 – Propriétés de la fonction de répartition"></span>
+<span class="page-target" id="programme-9-31" style="top:55.5351%" tabindex="-1" lang="fr" aria-label="Propriété 9.31 – Construction probabiliste de la loi de Cantor"></span>
+<span class="page-target" id="programme-9-33" style="top:69.4688%" tabindex="-1" lang="fr" aria-label="Propriété 9.33 – Caractérisation de la loi par la fonction de répartition"></span>
+<span class="page-target" id="programme-9-35" style="top:74.7975%" tabindex="-1" lang="fr" aria-label="Définition 9.35 – Variable aléatoire discrète"></span>
+<span class="page-target" id="programme-9-37" style="top:81.3940%" tabindex="-1" lang="fr" aria-label="Définition 9.37 – Variable aléatoire à densité"></span>
+    <img src="pages/programme-02.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 2" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-3">
+  <figcaption><span>第 3 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=3">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-38" style="top:14.5540%" tabindex="-1" lang="fr" aria-label="Propriété 9.38 – Construction d’une mesure de probabilité à partir d’une densité"></span>
+<span class="page-target" id="programme-9-39" style="top:31.8282%" tabindex="-1" lang="fr" aria-label="Propriété 9.39 – Lien entre fonction de répartition et densité"></span>
+<span class="page-target" id="programme-9-40" style="top:51.5767%" tabindex="-1" lang="fr" aria-label="Propriété 9.40 – Le théorème de Radon-Nikodym, en probabilités"></span>
+<span class="page-target" id="programme-9-47" style="top:69.3520%" tabindex="-1" lang="fr" aria-label="Définition 9.47 – Espérance, moment, variance"></span>
+<span class="page-target" id="programme-9-48" style="top:82.5161%" tabindex="-1" lang="fr" aria-label="Propriété 9.48 – Propriétés élémentaires de l’espérance et de la variance"></span>
+    <img src="pages/programme-03.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 3" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-4">
+  <figcaption><span>第 4 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=4">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-50" style="top:12.4941%" tabindex="-1" lang="fr" aria-label="Propriété 9.50 – Calcul de l’espérance selon la nature de la loi"></span>
+<span class="page-target" id="programme-9-53" style="top:46.4509%" tabindex="-1" lang="fr" aria-label="Propriété 9.53 – Formule en couches (formule des queues)"></span>
+<span class="page-target" id="programme-9-55" style="top:76.0310%" tabindex="-1" lang="fr" aria-label="Propriété 9.55 – Formule de Koenig–Huygens"></span>
+<span class="page-target" id="programme-9-57" style="top:84.7844%" tabindex="-1" lang="fr" aria-label="Théorème 9.57 – Formule de transfert"></span>
+    <img src="pages/programme-04.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 4" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-5">
+  <figcaption><span>第 5 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=5">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-58" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Corollaire 9.58 – Formule de transfert pour une variable à densité"></span>
+<span class="page-target" id="programme-9-59" style="top:15.9203%" tabindex="-1" lang="fr" aria-label="Propriété 9.59 – Moments et variance selon la nature de la loi"></span>
+<span class="page-target" id="programme-9-63" style="top:50.1767%" tabindex="-1" lang="fr" aria-label="Propriété 9.63 – Inégalité de Markov – version probabiliste"></span>
+<span class="page-target" id="programme-9-64" style="top:59.3070%" tabindex="-1" lang="fr" aria-label="Propriété 9.64 – Inégalité de Bienaymé-Tchebychev – version probabiliste"></span>
+<span class="page-target" id="programme-9-65" style="top:68.4372%" tabindex="-1" lang="fr" aria-label="Propriété 9.65 – Inégalité de Cauchy–Schwarz – version probabiliste"></span>
+<span class="page-target" id="programme-9-66" style="top:76.5534%" tabindex="-1" lang="fr" aria-label="Propriété 9.66 – Inégalité de Hölder – version probabiliste"></span>
+<span class="page-target" id="programme-9-67" style="top:86.3109%" tabindex="-1" lang="fr" aria-label="Corollaire 9.67 – Inclusion des espaces de moments"></span>
+    <img src="pages/programme-05.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 5" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-6">
+  <figcaption><span>第 6 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=6">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-68" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Propriété 9.68 – Inégalité de Minkowski – version probabiliste"></span>
+<span class="page-target" id="programme-9-69" style="top:15.5595%" tabindex="-1" lang="fr" aria-label="Propriété 9.69 – Inégalité de Jensen – version probabiliste"></span>
+<span class="page-target" id="programme-9-70" style="top:23.9847%" tabindex="-1" lang="fr" aria-label="Théorème 9.70 – Théorème de convergence dominée – version probabiliste"></span>
+<span class="page-target" id="programme-9-75" style="top:42.3461%" tabindex="-1" lang="fr" aria-label="Propriété 9.75 – Espérance et variance d’une loi binomiale par décomposition en Bernoulli"></span>
+<span class="page-target" id="programme-9-76" style="top:49.2330%" tabindex="-1" lang="fr" aria-label="Propriété 9.76 – Approximation de Poisson : loi des événements rares"></span>
+<span class="page-target" id="programme-9-79" style="top:63.8054%" tabindex="-1" lang="fr" aria-label="Définition 9.79 – Loi de Cauchy"></span>
+<span class="page-target" id="programme-9-80" style="top:77.1328%" tabindex="-1" lang="fr" aria-label="Propriété 9.80 – La loi de Cauchy n’a pas d’espérance"></span>
+<span class="page-target" id="programme-9-82" style="top:83.7238%" tabindex="-1" lang="fr" aria-label="Définition 9.82 – Loi Gamma : paramétrisation par le taux"></span>
+    <img src="pages/programme-06.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 6" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-7">
+  <figcaption><span>第 7 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=7">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-83" style="top:9.5555%" tabindex="-1" lang="fr" aria-label="Propriété 9.83 – Espérance et variance de la loi Gamma"></span>
+<span class="page-target" id="programme-9-85" style="top:18.4457%" tabindex="-1" lang="fr" aria-label="Propriété 9.85 – Formules usuelles pour la loi normale"></span>
+<span class="page-target" id="programme-9-89" style="top:52.8140%" tabindex="-1" lang="fr" aria-label="Propriété 9.89 – Propriété sans mémoire de la densité exponentielle"></span>
+<span class="page-target" id="programme-9-94" style="top:61.6877%" tabindex="-1" lang="fr" aria-label="Propriété 9.94 – Transformation monotone d’une variable à densité"></span>
+<span class="page-target" id="programme-9-95" style="top:72.1932%" tabindex="-1" lang="fr" aria-label="Corollaire 9.95 – Transformation affine"></span>
+<span class="page-target" id="programme-9-100" style="top:84.8058%" tabindex="-1" lang="fr" aria-label="Définition 9.100 – Indépendance de deux variables aléatoires"></span>
+    <img src="pages/programme-07.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 7" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-8">
+  <figcaption><span>第 8 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=8">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-101" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Définition 9.101 – Indépendance deux à deux et indépendance mutuelle"></span>
+<span class="page-target" id="programme-9-102" style="top:22.5727%" tabindex="-1" lang="fr" aria-label="Définition 9.102 – Variables indépendantes et identiquement distribuées (i.i.d.)"></span>
+<span class="page-target" id="programme-9-103" style="top:35.1398%" tabindex="-1" lang="fr" aria-label="Propriété 9.103 – Loi du minimum de variables aléatoires indépendantes"></span>
+<span class="page-target" id="programme-9-107" style="top:55.2977%" tabindex="-1" lang="fr" aria-label="Propriété 9.107 – Caractérisation de l’indépendance"></span>
+<span class="page-target" id="programme-9-108" style="top:66.7273%" tabindex="-1" lang="fr" aria-label="Corollaire 9.108 – Espérance d’un produit, variance d’une somme de variables indépendantes"></span>
+<span class="page-target" id="programme-9-113" style="top:78.6303%" tabindex="-1" lang="fr" aria-label="Définition 9.113 – Fonction génératrice"></span>
+    <img src="pages/programme-08.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 8" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-9">
+  <figcaption><span>第 9 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=9">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-9-115" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Propriété 9.115 – La fonction génératrice caractérise la loi"></span>
+<span class="page-target" id="programme-9-117" style="top:12.5747%" tabindex="-1" lang="fr" aria-label="Propriété 9.117 – Propriétés de la fonction génératrice"></span>
+<span class="page-target" id="programme-ch10" style="top:34.3479%" tabindex="-1" lang="fr" aria-label="Chapitre 10 – Vecteurs aléatoires (22 énoncés)"></span>
+<span class="page-target" id="programme-10-1" style="top:37.8106%" tabindex="-1" lang="fr" aria-label="Définition 10.1 – Vecteur aléatoire"></span>
+<span class="page-target" id="programme-10-2" style="top:44.4673%" tabindex="-1" lang="fr" aria-label="Propriété 10.2 – Caractérisation d’un vecteur aléatoire par ses composantes"></span>
+<span class="page-target" id="programme-10-3" style="top:51.2884%" tabindex="-1" lang="fr" aria-label="Définition 10.3 – Loi jointe"></span>
+<span class="page-target" id="programme-10-4" style="top:60.8970%" tabindex="-1" lang="fr" aria-label="Définition 10.4 – Fonction de répartition jointe"></span>
+<span class="page-target" id="programme-10-5" style="top:68.9672%" tabindex="-1" lang="fr" aria-label="Propriété 10.5 – Caractérisation de la loi jointe par la fonction de répartition"></span>
+<span class="page-target" id="programme-10-6" style="top:80.7584%" tabindex="-1" lang="fr" aria-label="Définition 10.6 – Vecteur discret, vecteur à densité"></span>
+    <img src="pages/programme-09.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 9" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-10">
+  <figcaption><span>第 10 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=10">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-10-8" style="top:13.2173%" tabindex="-1" lang="fr" aria-label="Définition 10.8 – Lois marginales"></span>
+<span class="page-target" id="programme-10-13" style="top:20.1041%" tabindex="-1" lang="fr" aria-label="Définition 10.13 – Composantes indépendantes"></span>
+<span class="page-target" id="programme-10-14" style="top:34.1205%" tabindex="-1" lang="fr" aria-label="Définition 10.14 – Indépendance de vecteurs aléatoires"></span>
+<span class="page-target" id="programme-10-16" style="top:50.1473%" tabindex="-1" lang="fr" aria-label="Propriété 10.16 – Factorisation de la densité ou de la loi jointe"></span>
+<span class="page-target" id="programme-10-19" style="top:70.5573%" tabindex="-1" lang="fr" aria-label="Propriété 10.19 – Des fonctions de variables indépendantes sont indépendantes"></span>
+<span class="page-target" id="programme-10-21" style="top:77.3718%" tabindex="-1" lang="fr" aria-label="Définition 10.21 – Covariance, corrélation"></span>
+    <img src="pages/programme-10.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 10" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-11">
+  <figcaption><span>第 11 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=11">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-10-22" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Propriété 10.22 – Propriétés élémentaires de la covariance"></span>
+<span class="page-target" id="programme-10-24" style="top:19.3956%" tabindex="-1" lang="fr" aria-label="Propriété 10.24 – Cauchy-Schwarz et corrélation"></span>
+<span class="page-target" id="programme-10-25" style="top:26.5014%" tabindex="-1" lang="fr" aria-label="Propriété 10.25 – Indépendance et covariance"></span>
+<span class="page-target" id="programme-10-27" style="top:32.0439%" tabindex="-1" lang="fr" aria-label="Définition 10.27 – Vecteur d’espérance, matrice de covariance"></span>
+<span class="page-target" id="programme-10-28" style="top:40.4693%" tabindex="-1" lang="fr" aria-label="Définition 10.28 – Matrice de covariance croisée de deux vecteurs"></span>
+<span class="page-target" id="programme-10-30" style="top:60.8336%" tabindex="-1" lang="fr" aria-label="Propriété 10.30 – Propriétés de la matrice de covariance"></span>
+<span class="page-target" id="programme-10-32" style="top:67.9559%" tabindex="-1" lang="fr" aria-label="Propriété 10.32 – Espérance et covariance d’une transformation affine"></span>
+<span class="page-target" id="programme-10-33" style="top:82.2063%" tabindex="-1" lang="fr" aria-label="Corollaire 10.33 – Covariance d’une somme de vecteurs indépendants"></span>
+    <img src="pages/programme-11.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 11" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-12">
+  <figcaption><span>第 12 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=12">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-10-35" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Propriété 10.35 – Convolution, cas discret"></span>
+<span class="page-target" id="programme-10-37" style="top:15.2656%" tabindex="-1" lang="fr" aria-label="Théorème 10.37 – Convolution, cas à densité"></span>
+<span class="page-target" id="programme-ch11" style="top:29.2065%" tabindex="-1" lang="fr" aria-label="Chapitre 11 – Lois et espérance conditionnelles (11 énoncés)"></span>
+<span class="page-target" id="programme-11-4" style="top:32.6692%" tabindex="-1" lang="fr" aria-label="Théorème 11.4 – Existence et unicité de l’espérance conditionnelle"></span>
+<span class="page-target" id="programme-11-9" style="top:45.9483%" tabindex="-1" lang="fr" aria-label="Propriété 11.9 – Sous-espace fermé des variables G-mesurables"></span>
+<span class="page-target" id="programme-11-11" style="top:58.8875%" tabindex="-1" lang="fr" aria-label="Définition 11.11 – Espérance conditionnelle sachant une variable aléatoire"></span>
+<span class="page-target" id="programme-11-12" style="top:68.6144%" tabindex="-1" lang="fr" aria-label="Définition 11.12 – Probabilité conditionnelle sachant une variable aléatoire"></span>
+    <img src="pages/programme-12.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 12" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-13">
+  <figcaption><span>第 13 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=13">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-11-13" style="top:5.6855%" tabindex="-1" lang="fr" aria-label="Propriété 11.13 – Deux formules à ne pas confondre : Y discrète"></span>
+<span class="page-target" id="programme-11-15" style="top:24.5887%" tabindex="-1" lang="fr" aria-label="Propriété 11.15 – Propriété de mesurabilité pour une tribu finie"></span>
+<span class="page-target" id="programme-11-18" style="top:36.9936%" tabindex="-1" lang="fr" aria-label="Propriété 11.18 – Calcul explicite de E(X | G) pour une tribu finie"></span>
+<span class="page-target" id="programme-11-23" style="top:50.6272%" tabindex="-1" lang="fr" aria-label="Propriété 11.23 – Propriétés de l’espérance conditionnelle"></span>
+<span class="page-target" id="programme-11-30" style="top:70.8861%" tabindex="-1" lang="fr" aria-label="Définition 11.30 – Loi conditionnelle, ou noyau de transition"></span>
+<span class="page-target" id="programme-11-32" style="top:85.8889%" tabindex="-1" lang="fr" aria-label="Théorème 11.32 – Existence d’une loi conditionnelle"></span>
+    <img src="pages/programme-13.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 13" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-14">
+  <figcaption><span>第 14 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=14">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-11-33" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Propriété 11.33 – Formule de transfert conditionnelle"></span>
+<span class="page-target" id="programme-ch12" style="top:21.8082%" tabindex="-1" lang="fr" aria-label="Chapitre 12 – Vecteurs aléatoires gaussiens (18 énoncés)"></span>
+<span class="page-target" id="programme-12-2" style="top:25.2708%" tabindex="-1" lang="fr" aria-label="Définition 12.2 – Espérance d’une variable aléatoire complexe"></span>
+<span class="page-target" id="programme-12-3" style="top:38.7243%" tabindex="-1" lang="fr" aria-label="Propriété 12.3 – Inégalité triangulaire pour l’espérance"></span>
+<span class="page-target" id="programme-12-4" style="top:49.9659%" tabindex="-1" lang="fr" aria-label="Définition 12.4 – Fonction caractéristique"></span>
+<span class="page-target" id="programme-12-6" style="top:58.2728%" tabindex="-1" lang="fr" aria-label="Propriété 12.6 – Fonction caractéristique d’une loi entière"></span>
+<span class="page-target" id="programme-12-7" style="top:63.9786%" tabindex="-1" lang="fr" aria-label="Propriété 12.7 – Fonction caractéristique d’une variable à densité"></span>
+<span class="page-target" id="programme-12-12" style="top:69.6604%" tabindex="-1" lang="fr" aria-label="Propriété 12.12 – Propriétés élémentaires"></span>
+<span class="page-target" id="programme-12-14" style="top:81.0900%" tabindex="-1" lang="fr" aria-label="Propriété 12.14 – Fonction caractéristique d’une somme de variables indépendantes"></span>
+<span class="page-target" id="programme-12-16" style="top:87.2203%" tabindex="-1" lang="fr" aria-label="Théorème 12.16 – Théorème d’inversion / unicité"></span>
+    <img src="pages/programme-14.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 14" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-15">
+  <figcaption><span>第 15 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=15">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-12-23" style="top:15.9430%" tabindex="-1" lang="fr" aria-label="Définition 12.23 – Vecteur gaussien"></span>
+<span class="page-target" id="programme-12-27" style="top:24.2499%" tabindex="-1" lang="fr" aria-label="Définition 12.27 – Fonction caractéristique d’un vecteur aléatoire"></span>
+<span class="page-target" id="programme-12-29" style="top:43.8580%" tabindex="-1" lang="fr" aria-label="Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien"></span>
+<span class="page-target" id="programme-12-30" style="top:54.9391%" tabindex="-1" lang="fr" aria-label="Définition 12.30 – Vecteur gaussien standard"></span>
+<span class="page-target" id="programme-12-31" style="top:61.7602%" tabindex="-1" lang="fr" aria-label="Propriété 12.31 – Vecteur gaussien standard"></span>
+<span class="page-target" id="programme-12-33" style="top:67.2270%" tabindex="-1" lang="fr" aria-label="Théorème 12.33 – Construction d’un vecteur gaussien quelconque"></span>
+<span class="page-target" id="programme-12-39" style="top:72.6938%" tabindex="-1" lang="fr" aria-label="Théorème 12.39 – Densité d’un vecteur gaussien non dégénéré"></span>
+<span class="page-target" id="programme-12-43" style="top:82.2558%" tabindex="-1" lang="fr" aria-label="Théorème 12.43 – Décorrélation ⇔indépendance, pour un vecteur gaussien"></span>
+    <img src="pages/programme-15.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 15" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-16">
+  <figcaption><span>第 16 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=16">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-12-50" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Propriété 12.50 – Image affine d’un vecteur gaussien"></span>
+<span class="page-target" id="programme-12-52" style="top:12.6174%" tabindex="-1" lang="fr" aria-label="Corollaire 12.52 – Somme de vecteurs gaussiens indépendants"></span>
+<span class="page-target" id="programme-ch13" style="top:19.1623%" tabindex="-1" lang="fr" aria-label="Chapitre 13 – Convergences de variables aléatoires (24 énoncés)"></span>
+<span class="page-target" id="programme-13-2" style="top:22.6227%" tabindex="-1" lang="fr" aria-label="Définition 13.2 – Convergence en moyenne à l’ordre p"></span>
+<span class="page-target" id="programme-13-3" style="top:34.9274%" tabindex="-1" lang="fr" aria-label="Définition 13.3 – Convergence dans L∞"></span>
+<span class="page-target" id="programme-13-5" style="top:44.0459%" tabindex="-1" lang="fr" aria-label="Définition 13.5 – Convergence presque sûre"></span>
+<span class="page-target" id="programme-13-6" style="top:52.7463%" tabindex="-1" lang="fr" aria-label="Définition 13.6 – Convergence en probabilité"></span>
+<span class="page-target" id="programme-13-9" style="top:61.4468%" tabindex="-1" lang="fr" aria-label="Théorème 13.9 – Lemmes de Borel–Cantelli – version probabiliste"></span>
+    <img src="pages/programme-16.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 16" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-17">
+  <figcaption><span>第 17 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=17">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-13-14" style="top:5.6879%" tabindex="-1" lang="fr" aria-label="Définition 13.14 – Convergence en loi"></span>
+<span class="page-target" id="programme-13-16" style="top:14.4641%" tabindex="-1" lang="fr" aria-label="Propriété 13.16 – Caractérisation de la convergence en loi par la fonction de répartition"></span>
+<span class="page-target" id="programme-13-20" style="top:19.7765%" tabindex="-1" lang="fr" aria-label="Propriété 13.20 – Inclusion des espaces Lp"></span>
+<span class="page-target" id="programme-13-22" style="top:26.4310%" tabindex="-1" lang="fr" aria-label="Propriété 13.22 – Convergence dans Lq et dans Lp"></span>
+<span class="page-target" id="programme-13-23" style="top:32.0241%" tabindex="-1" lang="fr" aria-label="Propriété 13.23 – Convergence dans L∞⇒convergence presque sûre"></span>
+<span class="page-target" id="programme-13-24" style="top:37.2089%" tabindex="-1" lang="fr" aria-label="Propriété 13.24 – Convergence Lp ⇒convergence en probabilité"></span>
+<span class="page-target" id="programme-13-25" style="top:43.1050%" tabindex="-1" lang="fr" aria-label="Propriété 13.25 – Convergence presque sûre ⇒convergence en probabilité"></span>
+<span class="page-target" id="programme-13-26" style="top:48.5719%" tabindex="-1" lang="fr" aria-label="Propriété 13.26 – Convergence en probabilité ⇒convergence en loi"></span>
+<span class="page-target" id="programme-13-corollaire-classique" style="top:54.0563%" tabindex="-1" lang="fr" aria-label="Corollaire classique – Convergence en loi vers une constante"></span>
+<span class="page-target" id="programme-13-27" style="top:62.3621%" tabindex="-1" lang="fr" aria-label="Propriété 13.27 – Transformation continue d’une convergence en loi"></span>
+<span class="page-target" id="programme-13-27-complements" style="top:67.9461%" tabindex="-1" lang="fr" aria-label="Compléments à la propriété 13.27 – Autres transformations continues"></span>
+<span class="page-target" id="programme-13-31" style="top:79.5652%" tabindex="-1" lang="fr" aria-label="Théorème 13.31 – Théorème de Lévy"></span>
+    <img src="pages/programme-17.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 17" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-18">
+  <figcaption><span>第 18 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=18">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-13-33-et-13-43" style="top:5.7481%" tabindex="-1" lang="fr" aria-label="Théorèmes 13.33 et 13.43 – Loi faible des grands nombres (deux versions)"></span>
+<span class="page-target" id="programme-13-38-et-13-39" style="top:16.8178%" tabindex="-1" lang="fr" aria-label="Théorèmes 13.38 et 13.39 – Loi forte des grands nombres (deux versions)"></span>
+<span class="page-target" id="programme-13-46" style="top:27.8271%" tabindex="-1" lang="fr" aria-label="Théorème 13.46 – Théorème central limite"></span>
+<span class="page-target" id="programme-13-51" style="top:37.3452%" tabindex="-1" lang="fr" aria-label="Théorème 13.51 – Théorème de Lévy, cas vectoriel – admis"></span>
+<span class="page-target" id="programme-13-52" style="top:50.5744%" tabindex="-1" lang="fr" aria-label="Théorème 13.52 – Théorème de Cramér-Wold"></span>
+<span class="page-target" id="programme-13-53" style="top:66.0895%" tabindex="-1" lang="fr" aria-label="Corollaire 13.53 – Convergence d’une suite de vecteurs gaussiens"></span>
+<span class="page-target" id="programme-13-55" style="top:72.9762%" tabindex="-1" lang="fr" aria-label="Théorème 13.55 – Théorème central limite multidimensionnel"></span>
+    <img src="pages/programme-18.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 18" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-19">
+  <figcaption><span>第 19 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=19">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-exemples" style="top:5.2430%" tabindex="-1" lang="fr" aria-label="Exemples et contre-exemples classiques"></span>
+<span class="page-target" id="programme-exemple-1" style="top:12.1783%" tabindex="-1" lang="fr" aria-label="1. Une loi mixte"></span>
+<span class="page-target" id="programme-exemple-2" style="top:18.7693%" tabindex="-1" lang="fr" aria-label="2. Loi singulière de Cantor"></span>
+<span class="page-target" id="programme-exemple-3" style="top:25.2880%" tabindex="-1" lang="fr" aria-label="3. Indépendance deux à deux sans indépendance mutuelle"></span>
+<span class="page-target" id="programme-exemple-4" style="top:32.2213%" tabindex="-1" lang="fr" aria-label="4. Marginales identiques, lois jointes distinctes"></span>
+<span class="page-target" id="programme-exemple-5" style="top:37.6880%" tabindex="-1" lang="fr" aria-label="5. Covariance nulle sans indépendance"></span>
+<span class="page-target" id="programme-exemple-6" style="top:43.2306%" tabindex="-1" lang="fr" aria-label="6. Vecteur gaussien dégénéré"></span>
+<span class="page-target" id="programme-exemple-7" style="top:48.7731%" tabindex="-1" lang="fr" aria-label="7. Information conditionnelle"></span>
+<span class="page-target" id="programme-exemple-8" style="top:55.2647%" tabindex="-1" lang="fr" aria-label="8. Convergence dans L∞"></span>
+<span class="page-target" id="programme-exemple-9" style="top:61.5914%" tabindex="-1" lang="fr" aria-label="9. Convergences Lp et p.s. sans L∞"></span>
+<span class="page-target" id="programme-exemple-10" style="top:67.0582%" tabindex="-1" lang="fr" aria-label="10. Convergence dans Lp sans convergence p.s."></span>
+<span class="page-target" id="programme-exemple-11" style="top:79.7337%" tabindex="-1" lang="fr" aria-label="11. Convergence p.s. sans convergence dans L1"></span>
+<span class="page-target" id="programme-exemple-12" style="top:85.4788%" tabindex="-1" lang="fr" aria-label="12. Convergence en loi sans convergence en probabilité"></span>
+    <img src="pages/programme-19.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 19" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="programme-page-20">
+  <figcaption><span>第 20 / 20 页</span><a href="pdf/Programme_Proba_Tous_Enonces_FR.pdf#page=20">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="programme-exemple-13" style="top:5.2584%" tabindex="-1" lang="fr" aria-label="13. Convergence p.s. et Lp sans convergence L∞"></span>
+<span class="page-target" id="programme-exemple-14" style="top:11.1546%" tabindex="-1" lang="fr" aria-label="14. Loi de Cauchy et échec des grands nombres"></span>
+<span class="page-target" id="programme-exemple-15" style="top:19.5373%" tabindex="-1" lang="fr" aria-label="15. Une loi qui se concentre vers une constante"></span>
+<span class="page-target" id="programme-exemple-16" style="top:26.4341%" tabindex="-1" lang="fr" aria-label="16. Vecteurs : les seules coordonnées ne suffisent pas"></span>
+<span class="page-target" id="programme-exemple-17" style="top:35.8478%" tabindex="-1" lang="fr" aria-label="17. Une transformation continue ne préserve pas nécessairement la convergence dans L1"></span>
+    <img src="pages/programme-20.svg" loading="lazy" decoding="async" width="595" height="842" alt="Énoncés à connaître · page 20" lang="fr">
+  </div></div>
+</figure>
+  <a class="back-link" href="#top">返回顶部 ↑</a>
+</section>
+<section class="document" id="preuves" aria-labelledby="heading-preuves">
+  <header class="document-heading"><div><h2 id="heading-preuves">必掌握证明</h2><p lang="fr">Démonstrations à connaître</p></div>
+  <a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf">打开原文 PDF</a></header>
+  <figure class="pdf-page" id="preuves-page-1">
+  <figcaption><span>第 1 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=1">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-ch9" style="top:12.4307%" tabindex="-1" lang="fr" aria-label="Chapitre 9 – Variables aléatoires réelles"></span>
+<span class="page-target" id="preuves-9-29-i" style="top:15.8325%" tabindex="-1" lang="fr" aria-label="Propriété 9.29 – Propriétés de la fonction de répartition (I) — croissance, limites et continuité à droite"></span>
+<span class="page-target" id="preuves-9-29-ii" style="top:53.3821%" tabindex="-1" lang="fr" aria-label="Propriété 9.29 – Propriétés de la fonction de répartition (II) — limites à gauche et atomes"></span>
+    <img src="pages/preuves-01.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 1" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-2">
+  <figcaption><span>第 2 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=2">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-9-33" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Propriété 9.33 – Caractérisation de la loi par la fonction de répartition"></span>
+<span class="page-target" id="preuves-9-53" style="top:34.6380%" tabindex="-1" lang="fr" aria-label="Propriété 9.53 – Formule en couches (formule des queues)"></span>
+    <img src="pages/preuves-02.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 2" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-3">
+  <figcaption><span>第 3 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=3">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-9-38" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Propriété 9.38 – Construction d’une mesure de probabilité à partir d’une densité"></span>
+<span class="page-target" id="preuves-9-57" style="top:35.8985%" tabindex="-1" lang="fr" aria-label="Théorème 9.57 – Formule de transfert"></span>
+    <img src="pages/preuves-03.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 3" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-4">
+  <figcaption><span>第 4 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=4">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-9-69" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Propriété 9.69 – Inégalité de Jensen – version probabiliste"></span>
+<span class="page-target" id="preuves-9-70" style="top:25.5710%" tabindex="-1" lang="fr" aria-label="Théorème 9.70 – Théorème de convergence dominée – version probabiliste"></span>
+<span class="page-target" id="preuves-9-76" style="top:59.3328%" tabindex="-1" lang="fr" aria-label="Propriété 9.76 – Approximation de Poisson : loi des événements rares"></span>
+    <img src="pages/preuves-04.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 4" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-5">
+  <figcaption><span>第 5 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=5">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-9-108-i" style="top:4.9968%" tabindex="-1" lang="fr" aria-label="Corollaire 9.108 (I) – Espérance d’un produit de variables indépendantes"></span>
+<span class="page-target" id="preuves-9-108-ii" style="top:40.4582%" tabindex="-1" lang="fr" aria-label="Corollaire 9.108 (II) – Variance d’une somme de variables indépendantes"></span>
+    <img src="pages/preuves-05.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 5" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-6">
+  <figcaption><span>第 6 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=6">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-ch10" style="top:4.5108%" tabindex="-1" lang="fr" aria-label="Chapitre 10 – Vecteurs aléatoires"></span>
+<span class="page-target" id="preuves-10-2" style="top:7.8589%" tabindex="-1" lang="fr" aria-label="Propriété 10.2 – Caractérisation d’un vecteur aléatoire par ses composantes"></span>
+<span class="page-target" id="preuves-10-5" style="top:33.9307%" tabindex="-1" lang="fr" aria-label="Propriété 10.5 – Caractérisation de la loi jointe par la fonction de répartition"></span>
+    <img src="pages/preuves-06.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 6" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-7">
+  <figcaption><span>第 7 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=7">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-10-16" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Propriété 10.16 – Factorisation de la densité ou de la loi jointe"></span>
+    <img src="pages/preuves-07.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 7" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-8">
+  <figcaption><span>第 8 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=8">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-10-37" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Théorème 10.37 – Convolution, cas à densité"></span>
+<span class="page-target" id="preuves-ch12" style="top:60.0301%" tabindex="-1" lang="fr" aria-label="Chapitre 12 – Vecteurs aléatoires gaussiens"></span>
+<span class="page-target" id="preuves-12-12" style="top:63.3782%" tabindex="-1" lang="fr" aria-label="Propriété 12.12 – Propriétés élémentaires"></span>
+    <img src="pages/preuves-08.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 8" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-9">
+  <figcaption><span>第 9 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=9">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-12-29" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien"></span>
+<span class="page-target" id="preuves-12-39" style="top:30.4122%" tabindex="-1" lang="fr" aria-label="Théorème 12.39 – Densité d’un vecteur gaussien non dégénéré"></span>
+    <img src="pages/preuves-09.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 9" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-10">
+  <figcaption><span>第 10 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=10">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-ch13" style="top:4.5108%" tabindex="-1" lang="fr" aria-label="Chapitre 13 – Convergences de variables aléatoires"></span>
+<span class="page-target" id="preuves-13-9" style="top:7.8589%" tabindex="-1" lang="fr" aria-label="Théorème 13.9 – Lemmes de Borel–Cantelli – version probabiliste"></span>
+<span class="page-target" id="preuves-13-26" style="top:52.2254%" tabindex="-1" lang="fr" aria-label="Propriété 13.26 – Convergence en probabilité ⇒convergence en loi"></span>
+    <img src="pages/preuves-10.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 10" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="preuves-page-11">
+  <figcaption><span>第 11 / 11 页</span><a href="pdf/Inventaire_Preuves_Completes_Proba_FR.pdf#page=11">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="preuves-13-53" style="top:4.9431%" tabindex="-1" lang="fr" aria-label="Corollaire 13.53 – Convergence d’une suite de vecteurs gaussiens"></span>
+    <img src="pages/preuves-11.svg" loading="lazy" decoding="async" width="595" height="842" alt="Démonstrations à connaître · page 11" lang="fr">
+  </div></div>
+</figure>
+  <a class="back-link" href="#top">返回顶部 ↑</a>
+</section>
+<section class="document" id="sujet" aria-labelledby="heading-sujet">
+  <header class="document-heading"><div><h2 id="heading-sujet">模拟卷</h2><p lang="fr">Sujet blanc</p></div>
+  <a href="pdf/DS_Blanc_Proba_4A_Selection_5_FR.pdf">打开原文 PDF</a></header>
+  <figure class="pdf-page" id="sujet-page-1">
+  <figcaption><span>第 1 / 2 页</span><a href="pdf/DS_Blanc_Proba_4A_Selection_5_FR.pdf#page=1">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="sujet-partie-a" style="top:17.2361%" tabindex="-1" lang="fr" aria-label="A — Questions de cours"></span>
+<span class="page-target" id="sujet-question-1" style="top:21.0052%" tabindex="-1" lang="fr" aria-label="Question 1"></span>
+<span class="page-target" id="sujet-question-2" style="top:24.7962%" tabindex="-1" lang="fr" aria-label="Question 2"></span>
+<span class="page-target" id="sujet-question-3" style="top:28.5772%" tabindex="-1" lang="fr" aria-label="Question 3"></span>
+<span class="page-target" id="sujet-partie-b" style="top:34.1479%" tabindex="-1" lang="fr" aria-label="B — Démonstrations"></span>
+<span class="page-target" id="sujet-question-4" style="top:37.9089%" tabindex="-1" lang="fr" aria-label="Question 4"></span>
+<span class="page-target" id="sujet-question-5" style="top:41.6969%" tabindex="-1" lang="fr" aria-label="Question 5"></span>
+<span class="page-target" id="sujet-partie-c" style="top:53.9234%" tabindex="-1" lang="fr" aria-label="C — Exercices fondamentaux"></span>
+<span class="page-target" id="sujet-question-6" style="top:57.6945%" tabindex="-1" lang="fr" aria-label="Question 6"></span>
+<span class="page-target" id="sujet-question-7" style="top:64.8943%" tabindex="-1" lang="fr" aria-label="Question 7"></span>
+<span class="page-target" id="sujet-question-8" style="top:75.3229%" tabindex="-1" lang="fr" aria-label="Question 8"></span>
+    <img src="pages/sujet-01.svg" loading="lazy" decoding="async" width="595" height="842" alt="Sujet blanc · page 1" lang="fr">
+  </div></div>
+</figure>
+  <figure class="pdf-page" id="sujet-page-2">
+  <figcaption><span>第 2 / 2 页</span><a href="pdf/DS_Blanc_Proba_4A_Selection_5_FR.pdf#page=2">原页 PDF</a></figcaption>
+  <div class="page-scroll"><div class="page-sheet">
+    <span class="page-target" id="sujet-question-9" style="top:7.3623%" tabindex="-1" lang="fr" aria-label="Question 9"></span>
+<span class="page-target" id="sujet-question-10" style="top:16.1766%" tabindex="-1" lang="fr" aria-label="Question 10"></span>
+<span class="page-target" id="sujet-question-11" style="top:21.7720%" tabindex="-1" lang="fr" aria-label="Question 11"></span>
+<span class="page-target" id="sujet-partie-d" style="top:29.1684%" tabindex="-1" lang="fr" aria-label="D — Exercice adapté du Kaoyan"></span>
+<span class="page-target" id="sujet-question-12" style="top:32.9294%" tabindex="-1" lang="fr" aria-label="Question 12"></span>
+    <img src="pages/sujet-02.svg" loading="lazy" decoding="async" width="595" height="842" alt="Sujet blanc · page 2" lang="fr">
+  </div></div>
+</figure>
+  <a class="back-link" href="#top">返回顶部 ↑</a>
+</section>
+</main>
+</body>
+</html>

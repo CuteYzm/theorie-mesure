@@ -13,8 +13,8 @@ const repo = remote.replace(/\.git$/, '').split('/').pop()
 process.env.DOCS_BASE = `/${repo}/`
 run('vitepress build docs')
 
-// Keep the semester reader and source PDFs when the original site is rebuilt.
-for (const directory of ['reader', 'origin', 'ds']) {
+// Keep the course readers and source PDFs when the original site is rebuilt.
+for (const directory of ['reader', 'origin', 'ds', 'final']) {
   if (existsSync(directory)) cpSync(directory, `${DIST}/${directory}`, { recursive: true })
 }
 

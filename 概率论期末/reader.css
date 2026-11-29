@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  color: #222d2a;
+  background: #f4f3ee;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+  --muted: #505e56;
+  --line: #d2d8cf;
+  --link: #155941;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { color: #0d3f2e; }
+:focus-visible { outline: 2px solid #136b4c; outline-offset: 3px; }
+
+.wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: #fbfcf8; }
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; padding-block: 0.8rem; }
+.site-header a { font-size: 0.9rem; }
+.intro { padding-block: clamp(2.4rem, 7vw, 4.8rem) 1.7rem; }
+.intro p { margin: 0; color: var(--muted); }
+.intro .course { color: var(--link); font-weight: 650; }
+h1 { margin: 0.35rem 0 0.3rem; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.25; }
+h2 { font-size: 1.45rem; line-height: 1.3; }
+.documents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.document-card { display: grid; align-content: start; padding: 1rem 1.15rem; border: 1px solid var(--line); border-top: 3px solid #568572; background: #fbfcf8; }
+.document-title { display: grid; gap: 0.08rem; text-decoration: none; }
+.document-title:hover strong { text-decoration: underline; text-underline-offset: 0.18em; }
+.document-title strong { font-size: 1.16rem; }
+.document-title span { font-family: Georgia, serif; font-size: 1.05rem; }
+.document-card p { margin: 0.68rem 0; font-size: 0.88rem; color: var(--muted); }
+.pdf-link { justify-self: start; font-size: 0.85rem; }
+
+.index { margin-block: 2rem; padding: 1.1rem; border: 1px solid var(--line); background: #fbfcf8; }
+.index-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem; }
+.index-heading h2 { margin: 0; }
+.index-heading label { display: grid; gap: 0.25rem; width: min(100%, 20rem); font-size: 0.82rem; color: var(--muted); }
+input, button { font: inherit; }
+input { min-width: 0; width: 100%; border: 1px solid #86948a; padding: 0.45rem 0.55rem; border-radius: 0.2rem; color: inherit; background: white; }
+.index-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+.index-document h3 { margin: 0.85rem 0 0.25rem; font-size: 1rem; }
+.index-group { border-bottom: 1px solid var(--line); font-size: 0.9rem; overflow-wrap: anywhere; }
+.index-group summary { padding-block: 0.45rem; cursor: pointer; }
+.index-group ul { margin: 0.3rem 0 0.75rem; padding-inline-start: 1.55rem; }
+.index-group li { margin-block: 0.35rem; }
+.group-start { margin: 0.35rem 0 0.45rem; font-size: 0.82rem; }
+
+.view-controls { position: sticky; top: 0; z-index: 1; display: flex; justify-content: end; width: max-content; margin-inline: auto 0; padding-block: 0.3rem; }
+.view-controls button { padding: 0.45rem 0.7rem; border: 1px solid #86948a; border-radius: 0.25rem; color: var(--link); background: #fbfcf8; cursor: pointer; }
+.view-controls button[aria-pressed="true"] { background: #e6f2e7; }
+.document { margin-block: 1.6rem 3rem; scroll-margin-block-start: 4rem; }
+.document-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 1rem; border-top: 1px solid var(--line); padding-block: 0.9rem; }
+.document-heading h2, .document-heading p { margin: 0; }
+.document-heading p { color: var(--muted); font-family: Georgia, serif; }
+.pdf-page { margin: 0 auto 1.1rem; max-width: 52rem; border: 1px solid var(--line); background: white; scroll-margin-block-start: 4rem; }
+.pdf-page figcaption { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.7rem; background: #ecf0e9; color: var(--muted); font-size: 0.82rem; }
+.page-scroll { overflow-x: auto; }
+.page-sheet { position: relative; }
+.page-sheet img { display: block; width: 100%; height: auto; }
+.enlarged .pdf-page { max-width: none; }
+.enlarged .page-sheet { min-width: 49rem; }
+.page-target { position: absolute; inset-inline: 0; scroll-margin-block-start: 4rem; }
+.page-target:target { height: 1.3rem; border-inline-start: 3px solid #568572; }
+.back-link { font-size: 0.9rem; }
+
+@media (max-width: 42rem) {
+  .documents, .index-columns { grid-template-columns: 1fr; }
+  .wrap { width: calc(100% - 1.25rem); }
+  .index { padding: 0.85rem; }
+}
