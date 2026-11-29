@@ -1,16 +1,45 @@
 """HTML shell and semantic navigation; course prose is rendered by XeLaTeX."""
 import base64,html,json
 import xml.etree.ElementTree as ET
+from final_summary import SOURCE_KEYS
 def esc(value):return html.escape(str(value),quote=True)
 LABELS={'definition':'定义','theorem':'定理','proposition':'性质','example':'例题','warning':'辨析','exercise':'习题'}
 FR_LABELS={'definition':'Définition','theorem':'Théorème','proposition':'Propriété','example':'Exemple','warning':'Attention','exercise':'Exercice'}
 def bi(zh,fr):
     return f'<span class="lang-zh">{esc(zh)}</span><span class="lang-fr" lang="fr">{esc(fr)}</span>'
 
-def final_review_guide():
-    return f'''<div class="ds-guide"><strong class="ds-badge">{bi("概率论期末 · 第 9–13 章","Examen de probabilités · Chapitres 9 à 13")}</strong><p>{bi("按法语原文查阅考试范围、完整证明和模拟卷。","Retrouvez les énoncés à connaître, les démonstrations et le sujet blanc.")}</p><div class="ds-guide-links"><a href="../final/">{bi("打开概率论期末复习","Ouvrir la révision de probabilités")} ↗</a></div></div>'''
+def final_review_markup(base, config):
+    scope = json.loads((base / 'final-summary.json').read_text(encoding='utf-8'))
+    chapters = {int(chapter['number']): chapter for chapter in config['chapters']}
+    nav = f'<a class="nav-link" href="#final-summary"><b aria-hidden="true">§</b><span>{bi("期末汇总", "Révision finale")}<small class="lang-zh">第 9–13 章</small></span></a>'
+    groups, jumps = [], []
+    for kind, zh, fr in [('statements', '需要掌握的命题／定理', 'Résultats à connaître'),
+                         ('proofs', '需要掌握的证明', 'Démonstrations à connaître')]:
+        source = config['sources'][SOURCE_KEYS[kind]]
+        pdf = esc(source['path'])
+        identifier = 'final-' + kind
+        jumps.append(f'<a href="#{identifier}">{bi(zh, fr)}</a>')
+        lists = []
+        for chapter in scope[kind]['chapters']:
+            number = chapter['number']
+            names = chapters[number]
+            heading = bi(f'第 {number} 章 · {names["title"]}', f'Chapitre {number} · {names["fr"]}')
+            items = []
+            for entry in chapter['entries']:
+                page = entry['page']
+                items.append(f'<li><a href="{pdf}#page={page}" target="_blank" rel="noopener"><span lang="fr">{esc(entry["title"])}</span><small>p. {page}</small></a></li>')
+            lists.append(f'<h3>{heading}</h3><ul>{"".join(items)}</ul>')
+        groups.append(f'''<section class="final-list" id="{identifier}" data-final-section aria-labelledby="{identifier}-title">
+<h2 id="{identifier}-title">{bi(zh, fr)}</h2><a class="final-pdf" href="{pdf}" target="_blank" rel="noopener">{bi("原文 PDF", "PDF original")} ↗</a>
+{"".join(lists)}</section>''')
+    section = f'''<section class="chapter final-summary" id="final-summary" hidden><header class="chapter-head">
+<h1>{bi("期末汇总", "Révision finale")}</h1><p class="chapter-fr lang-zh" lang="fr">Probabilités · Chapitres 9 à 13</p>
+<p class="chapter-intro">{bi("第 9–13 章。点击条目查看法语原文及其所在页。", "Chapitres 9 à 13. Chaque titre ouvre la page correspondante du PDF original.")}</p>
+<div class="final-jumps">{"".join(jumps)}</div></header><div class="final-lists">{"".join(groups)}</div></section>'''
+    return nav, section
 
 def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,web_dir=None):
+    final_nav, final_summary = final_review_markup(base, config) if web_dir else ('', '')
     index={c['id']:c for c in cards}
     payloads={ch['id']:{'ids':[],'templates':{},'contents':{}} for ch in config['chapters']}
     assets={};glyphs={}
@@ -125,7 +154,7 @@ def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,we
 <p class="chapter-intro">{bi(config.get('overview_intro','从集合的长度，到可测函数与 Lebesgue 积分。沿着定义、定理与证明，逐章建立本学期的知识结构。'),"Mesure, intégration, variables aléatoires et théorèmes limites : un parcours de lecture par définitions, résultats et preuves.")}</p>
 <div class="edition"><span class="live-dot"></span>{bi("已整合","Sources")} {bi(config['coverage'],config.get('coverage_fr',config['coverage']))} <i></i> v{config['version']} <i></i> {bi("更新于","Mise à jour")} {config['updated']}</div></header>
 <div class="reading-guide">{bi("顶部一键选择中文、Français 或中法对照。法语正文为原 PDF 的矢量摘录，保留措辞、公式和编号；重点加黑加粗。","Choisissez 中文, Français ou Comparer en haut. Le texte français provient directement des PDF : formulation, formules et numérotation conservées, avec mise en noir et en gras des points essentiels.")}</div>
-{final_review_guide() + chr(10) if web_dir else ''}{ds_guide}
+{ds_guide}
 <div class="section-label"><h2>{bi("从这里开始","Commencer ici")}</h2><span>Parcours de lecture</span></div><div class="chapter-tiles">{tiles}</div>
 <div class="guide-row"><div><span class="guide-num">01</span><h3>{bi("先确认条件","Vérifier les hypothèses")}</h3><p>{bi("区分外测度与测度、有限与 σ-有限，并留意可数性和可测性。","Distinguez mesure extérieure et mesure, finitude et σ-finitude ; vérifiez dénombrabilité et mesurabilité.")}</p></div><div><span class="guide-num">02</span><h3>{bi("顺着依据读证明","Suivre les preuves")}</h3><p>{bi("展开证明查看推理，点击“依赖”回到前置知识，点击页码核对原讲义。","Dépliez les preuves et extraits complémentaires ; les prérequis et pages sources permettent de revenir aux textes.")}</p></div><div><span class="guide-num">03</span><h3>{bi("对照原文巩固","Comparer les deux lectures")}</h3><p>{bi("切换语言保留当前条目位置；对照模式同时显示中文整理与法语原文。","Le changement de langue conserve la notion en cours ; la comparaison affiche les notes chinoises et le texte français original.")}</p></div></div>
 {roadmap_section}
@@ -165,8 +194,8 @@ def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,we
         noscript='本版需要 JavaScript 加载章节；可打开 <a href="测量理论_知识整合_v1.5.0_备份.html">v1.5.0 完整备份</a>阅读。' if lazy else 'JavaScript 未启用：全部正文仍可阅读，搜索和章节切换不可用。'
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="测量理论知识整合，中文 XeLaTeX 与法语原 PDF 矢量对照。"><title>测量理论 · 知识整合{' · 在线阅读' if web_dir else ' · 按需加载' if lazy else ''}</title>{head_styles}</head><body data-lang="zh"{' data-delivery="web"' if web_dir else ' data-delivery="lazy"' if lazy else ''}>{'' if web_dir else bank}<a class="skip-link" href="#main">{bi("跳到正文","Aller au contenu")}</a>
 <header class="topbar"><button id="menu" class="icon-button" aria-label="切换章节目录" aria-expanded="true" aria-controls="sidebar">☰</button><a class="brand" href="#overview"><span class="brand-symbol">μ</span>{bi("测量理论","Mesure")} <em>Théorie de la mesure</em></a><div class="tools"><div class="language-switch" role="group" aria-label="阅读语言 / Langue"><button type="button" data-reading-mode="zh" aria-pressed="true" title="中文整合">中文</button><button type="button" data-reading-mode="fr" aria-pressed="false" title="Français · Texte original">Français</button><button type="button" data-reading-mode="compare" aria-pressed="false" title="中法对照 / Comparaison">对照</button></div><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索中文、法语或 LaTeX…" aria-label="搜索全部知识正文" autocomplete="off"><kbd>/</kbd></label><button id="print">{bi("打印提纲","Imprimer")}</button></div></header>
-<button class="scrim" id="scrim" aria-label="关闭章节目录" hidden></button><aside id="sidebar" class="sidebar"><div class="sidebar-label">SOMMAIRE <span class="lang-zh">目录</span></div><nav aria-label="章节目录"><a class="nav-link" href="#overview"><b>§</b><span>{bi("学期概览","Vue d’ensemble")}<small class="lang-zh">Vue d’ensemble</small></span></a>{nav}<a class="nav-link" href="#resources"><b>↗</b><span>{bi("资料与版本","Sources & éditions")}<small class="lang-zh">Sources & éditions</small></span></a></nav><div class="sidebar-bottom"><div class="legend">{''.join(f'<span class="{kind}">{bi(LABELS[kind],FR_LABELS[kind])}</span>' for kind in ['definition','theorem','proposition','example','warning'])}</div><p>v{config['version']}<br>{config['updated']} · {bi(config['coverage'],config.get('coverage_fr',config['coverage']))}</p></div></aside>
-<main id="main" class="main" tabindex="-1">{'<div id="reader-loading" class="reader-notice" role="status" hidden></div><div id="reader-error" class="reader-notice reader-error" role="alert" hidden><p></p><button id="reader-retry">重试 / Réessayer</button></div>' if web_dir else ''}<div id="search-status" class="search-status" role="status" hidden></div><div id="search-empty" class="empty-state" hidden><h2>{bi("没有找到匹配内容","Aucun résultat")}</h2><p>{bi("试试“可测”“continuité”或公式中的 LaTeX 命令。","Essayez « mesurable », « continuité » ou « intégrable ».")}</p><button id="reset-search">{bi("清除搜索","Effacer")}</button></div>{'<section id="search-results" class="chapter search-results" hidden></section>' if lazy else ''}{overview}{''.join(chapters)}{resources}</main>
+<button class="scrim" id="scrim" aria-label="关闭章节目录" hidden></button><aside id="sidebar" class="sidebar"><div class="sidebar-label">SOMMAIRE <span class="lang-zh">目录</span></div><nav aria-label="章节目录"><a class="nav-link" href="#overview"><b>§</b><span>{bi("学期概览","Vue d’ensemble")}<small class="lang-zh">Vue d’ensemble</small></span></a>{final_nav}{nav}<a class="nav-link" href="#resources"><b>↗</b><span>{bi("资料与版本","Sources & éditions")}<small class="lang-zh">Sources & éditions</small></span></a></nav><div class="sidebar-bottom"><div class="legend">{''.join(f'<span class="{kind}">{bi(LABELS[kind],FR_LABELS[kind])}</span>' for kind in ['definition','theorem','proposition','example','warning'])}</div><p>v{config['version']}<br>{config['updated']} · {bi(config['coverage'],config.get('coverage_fr',config['coverage']))}</p></div></aside>
+<main id="main" class="main" tabindex="-1">{'<div id="reader-loading" class="reader-notice" role="status" hidden></div><div id="reader-error" class="reader-notice reader-error" role="alert" hidden><p></p><button id="reader-retry">重试 / Réessayer</button></div>' if web_dir else ''}<div id="search-status" class="search-status" role="status" hidden></div><div id="search-empty" class="empty-state" hidden><h2>{bi("没有找到匹配内容","Aucun résultat")}</h2><p>{bi("试试“可测”“continuité”或公式中的 LaTeX 命令。","Essayez « mesurable », « continuité » ou « intégrable ».")}</p><button id="reset-search">{bi("清除搜索","Effacer")}</button></div>{'<section id="search-results" class="chapter search-results" hidden></section>' if lazy else ''}{overview}{final_summary}{''.join(chapters)}{resources}</main>
 <noscript><style>.topbar .tools{{display:none}}{'.resources[hidden]{display:block!important}' if web_dir else ''}</style><p class="noscript-note">{noscript}</p></noscript>
 {scripts}</body></html>'''
 

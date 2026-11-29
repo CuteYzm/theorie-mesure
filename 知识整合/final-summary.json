@@ -1,0 +1,501 @@
+{
+  "statements": {
+    "sha256": "91470d88c080299dfd52cd6b76c564ded364284ccfaf72a4c5ef8fb1a4be9ae7",
+    "chapters": [
+      {
+        "number": 9,
+        "entries": [
+          {
+            "title": "Propriété 9.3 – Probabilité de l’événement contraire",
+            "page": 1
+          },
+          {
+            "title": "Propriété 9.5 – Formule du crible à deux événements – rappel",
+            "page": 1
+          },
+          {
+            "title": "Propriété 9.12 – Formule des probabilités totales et formule de Bayes",
+            "page": 1
+          },
+          {
+            "title": "Propriété 9.15 – Caractérisations équivalentes de l’indépendance",
+            "page": 1
+          },
+          {
+            "title": "Propriété 9.29 – Propriétés de la fonction de répartition",
+            "page": 2
+          },
+          {
+            "title": "Propriété 9.31 – Construction probabiliste de la loi de Cantor",
+            "page": 2
+          },
+          {
+            "title": "Propriété 9.33 – Caractérisation de la loi par la fonction de répartition",
+            "page": 2
+          },
+          {
+            "title": "Propriété 9.38 – Construction d’une mesure de probabilité à partir d’une densité",
+            "page": 3
+          },
+          {
+            "title": "Propriété 9.39 – Lien entre fonction de répartition et densité",
+            "page": 3
+          },
+          {
+            "title": "Propriété 9.40 – Le théorème de Radon-Nikodym, en probabilités",
+            "page": 3
+          },
+          {
+            "title": "Propriété 9.48 – Propriétés élémentaires de l’espérance et de la variance",
+            "page": 3
+          },
+          {
+            "title": "Propriété 9.50 – Calcul de l’espérance selon la nature de la loi",
+            "page": 4
+          },
+          {
+            "title": "Propriété 9.53 – Formule en couches (formule des queues)",
+            "page": 4
+          },
+          {
+            "title": "Propriété 9.55 – Formule de Koenig–Huygens",
+            "page": 4
+          },
+          {
+            "title": "Théorème 9.57 – Formule de transfert",
+            "page": 4
+          },
+          {
+            "title": "Corollaire 9.58 – Formule de transfert pour une variable à densité",
+            "page": 5
+          },
+          {
+            "title": "Propriété 9.59 – Moments et variance selon la nature de la loi",
+            "page": 5
+          },
+          {
+            "title": "Propriété 9.63 – Inégalité de Markov – version probabiliste",
+            "page": 5
+          },
+          {
+            "title": "Propriété 9.64 – Inégalité de Bienaymé-Tchebychev – version probabiliste",
+            "page": 5
+          },
+          {
+            "title": "Propriété 9.65 – Inégalité de Cauchy–Schwarz – version probabiliste",
+            "page": 5
+          },
+          {
+            "title": "Propriété 9.66 – Inégalité de Hölder – version probabiliste",
+            "page": 5
+          },
+          {
+            "title": "Corollaire 9.67 – Inclusion des espaces de moments",
+            "page": 5
+          },
+          {
+            "title": "Propriété 9.68 – Inégalité de Minkowski – version probabiliste",
+            "page": 6
+          },
+          {
+            "title": "Propriété 9.69 – Inégalité de Jensen – version probabiliste",
+            "page": 6
+          },
+          {
+            "title": "Théorème 9.70 – Théorème de convergence dominée – version probabiliste",
+            "page": 6
+          },
+          {
+            "title": "Propriété 9.75 – Espérance et variance d’une loi binomiale par décomposition en Bernoulli",
+            "page": 6
+          },
+          {
+            "title": "Propriété 9.76 – Approximation de Poisson : loi des événements rares",
+            "page": 6
+          },
+          {
+            "title": "Propriété 9.80 – La loi de Cauchy n’a pas d’espérance",
+            "page": 6
+          },
+          {
+            "title": "Propriété 9.83 – Espérance et variance de la loi Gamma",
+            "page": 7
+          },
+          {
+            "title": "Propriété 9.85 – Formules usuelles pour la loi normale",
+            "page": 7
+          },
+          {
+            "title": "Propriété 9.89 – Propriété sans mémoire de la densité exponentielle",
+            "page": 7
+          },
+          {
+            "title": "Propriété 9.94 – Transformation monotone d’une variable à densité",
+            "page": 7
+          },
+          {
+            "title": "Corollaire 9.95 – Transformation affine",
+            "page": 7
+          },
+          {
+            "title": "Propriété 9.103 – Loi du minimum de variables aléatoires indépendantes",
+            "page": 8
+          },
+          {
+            "title": "Propriété 9.107 – Caractérisation de l’indépendance",
+            "page": 8
+          },
+          {
+            "title": "Corollaire 9.108 – Espérance d’un produit, variance d’une somme de variables indépendantes",
+            "page": 8
+          },
+          {
+            "title": "Propriété 9.115 – La fonction génératrice caractérise la loi",
+            "page": 9
+          },
+          {
+            "title": "Propriété 9.117 – Propriétés de la fonction génératrice",
+            "page": 9
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "entries": [
+          {
+            "title": "Propriété 10.2 – Caractérisation d’un vecteur aléatoire par ses composantes",
+            "page": 9
+          },
+          {
+            "title": "Propriété 10.5 – Caractérisation de la loi jointe par la fonction de répartition",
+            "page": 9
+          },
+          {
+            "title": "Propriété 10.16 – Factorisation de la densité ou de la loi jointe",
+            "page": 10
+          },
+          {
+            "title": "Propriété 10.19 – Des fonctions de variables indépendantes sont indépendantes",
+            "page": 10
+          },
+          {
+            "title": "Propriété 10.22 – Propriétés élémentaires de la covariance",
+            "page": 11
+          },
+          {
+            "title": "Propriété 10.24 – Cauchy-Schwarz et corrélation",
+            "page": 11
+          },
+          {
+            "title": "Propriété 10.25 – Indépendance et covariance",
+            "page": 11
+          },
+          {
+            "title": "Propriété 10.30 – Propriétés de la matrice de covariance",
+            "page": 11
+          },
+          {
+            "title": "Propriété 10.32 – Espérance et covariance d’une transformation affine",
+            "page": 11
+          },
+          {
+            "title": "Corollaire 10.33 – Covariance d’une somme de vecteurs indépendants",
+            "page": 11
+          },
+          {
+            "title": "Propriété 10.35 – Convolution, cas discret",
+            "page": 12
+          },
+          {
+            "title": "Théorème 10.37 – Convolution, cas à densité",
+            "page": 12
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "entries": [
+          {
+            "title": "Théorème 11.4 – Existence et unicité de l’espérance conditionnelle",
+            "page": 12
+          },
+          {
+            "title": "Propriété 11.9 – Sous-espace fermé des variables G-mesurables",
+            "page": 12
+          },
+          {
+            "title": "Propriété 11.13 – Deux formules à ne pas confondre : Y discrète",
+            "page": 13
+          },
+          {
+            "title": "Propriété 11.15 – Propriété de mesurabilité pour une tribu finie",
+            "page": 13
+          },
+          {
+            "title": "Propriété 11.18 – Calcul explicite de E(X | G) pour une tribu finie",
+            "page": 13
+          },
+          {
+            "title": "Propriété 11.23 – Propriétés de l’espérance conditionnelle",
+            "page": 13
+          },
+          {
+            "title": "Théorème 11.32 – Existence d’une loi conditionnelle",
+            "page": 13
+          },
+          {
+            "title": "Propriété 11.33 – Formule de transfert conditionnelle",
+            "page": 14
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "entries": [
+          {
+            "title": "Propriété 12.3 – Inégalité triangulaire pour l’espérance",
+            "page": 14
+          },
+          {
+            "title": "Propriété 12.6 – Fonction caractéristique d’une loi entière",
+            "page": 14
+          },
+          {
+            "title": "Propriété 12.7 – Fonction caractéristique d’une variable à densité",
+            "page": 14
+          },
+          {
+            "title": "Propriété 12.12 – Propriétés élémentaires",
+            "page": 14
+          },
+          {
+            "title": "Propriété 12.14 – Fonction caractéristique d’une somme de variables indépendantes",
+            "page": 14
+          },
+          {
+            "title": "Théorème 12.16 – Théorème d’inversion / unicité",
+            "page": 14
+          },
+          {
+            "title": "Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien",
+            "page": 15
+          },
+          {
+            "title": "Propriété 12.31 – Vecteur gaussien standard",
+            "page": 15
+          },
+          {
+            "title": "Théorème 12.33 – Construction d’un vecteur gaussien quelconque",
+            "page": 15
+          },
+          {
+            "title": "Théorème 12.39 – Densité d’un vecteur gaussien non dégénéré",
+            "page": 15
+          },
+          {
+            "title": "Théorème 12.43 – Décorrélation ⇔indépendance, pour un vecteur gaussien",
+            "page": 15
+          },
+          {
+            "title": "Propriété 12.50 – Image affine d’un vecteur gaussien",
+            "page": 16
+          },
+          {
+            "title": "Corollaire 12.52 – Somme de vecteurs gaussiens indépendants",
+            "page": 16
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "entries": [
+          {
+            "title": "Théorème 13.9 – Lemmes de Borel–Cantelli – version probabiliste",
+            "page": 16
+          },
+          {
+            "title": "Propriété 13.16 – Caractérisation de la convergence en loi par la fonction de répartition",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.20 – Inclusion des espaces Lp",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.22 – Convergence dans Lq et dans Lp",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.23 – Convergence dans L∞⇒convergence presque sûre",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.24 – Convergence Lp ⇒convergence en probabilité",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.25 – Convergence presque sûre ⇒convergence en probabilité",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.26 – Convergence en probabilité ⇒convergence en loi",
+            "page": 17
+          },
+          {
+            "title": "Corollaire classique – Convergence en loi vers une constante",
+            "page": 17
+          },
+          {
+            "title": "Propriété 13.27 – Transformation continue d’une convergence en loi",
+            "page": 17
+          },
+          {
+            "title": "Compléments à la propriété 13.27 – Autres transformations continues",
+            "page": 17
+          },
+          {
+            "title": "Théorème 13.31 – Théorème de Lévy",
+            "page": 17
+          },
+          {
+            "title": "Théorèmes 13.33 et 13.43 – Loi faible des grands nombres (deux versions)",
+            "page": 18
+          },
+          {
+            "title": "Théorèmes 13.38 et 13.39 – Loi forte des grands nombres (deux versions)",
+            "page": 18
+          },
+          {
+            "title": "Théorème 13.46 – Théorème central limite",
+            "page": 18
+          },
+          {
+            "title": "Théorème 13.51 – Théorème de Lévy, cas vectoriel – admis",
+            "page": 18
+          },
+          {
+            "title": "Théorème 13.52 – Théorème de Cramér-Wold",
+            "page": 18
+          },
+          {
+            "title": "Corollaire 13.53 – Convergence d’une suite de vecteurs gaussiens",
+            "page": 18
+          },
+          {
+            "title": "Théorème 13.55 – Théorème central limite multidimensionnel",
+            "page": 18
+          }
+        ]
+      }
+    ]
+  },
+  "proofs": {
+    "sha256": "03de5b8bf428fa282293d1acfa5e21e7fad7552a04ff40981a2e43c0478453e5",
+    "chapters": [
+      {
+        "number": 9,
+        "entries": [
+          {
+            "title": "Propriété 9.29 – Propriétés de la fonction de répartition (I) — croissance, limites et continuité à droite",
+            "page": 1
+          },
+          {
+            "title": "Propriété 9.29 – Propriétés de la fonction de répartition (II) — limites à gauche et atomes",
+            "page": 1
+          },
+          {
+            "title": "Propriété 9.33 – Caractérisation de la loi par la fonction de répartition",
+            "page": 2
+          },
+          {
+            "title": "Propriété 9.53 – Formule en couches (formule des queues)",
+            "page": 2
+          },
+          {
+            "title": "Propriété 9.38 – Construction d’une mesure de probabilité à partir d’une densité",
+            "page": 3
+          },
+          {
+            "title": "Théorème 9.57 – Formule de transfert",
+            "page": 3
+          },
+          {
+            "title": "Propriété 9.69 – Inégalité de Jensen – version probabiliste",
+            "page": 4
+          },
+          {
+            "title": "Théorème 9.70 – Théorème de convergence dominée – version probabiliste",
+            "page": 4
+          },
+          {
+            "title": "Propriété 9.76 – Approximation de Poisson : loi des événements rares",
+            "page": 4
+          },
+          {
+            "title": "Corollaire 9.108 (I) – Espérance d’un produit de variables indépendantes",
+            "page": 5
+          },
+          {
+            "title": "Corollaire 9.108 (II) – Variance d’une somme de variables indépendantes",
+            "page": 5
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "entries": [
+          {
+            "title": "Propriété 10.2 – Caractérisation d’un vecteur aléatoire par ses composantes",
+            "page": 6
+          },
+          {
+            "title": "Propriété 10.5 – Caractérisation de la loi jointe par la fonction de répartition",
+            "page": 6
+          },
+          {
+            "title": "Propriété 10.16 – Factorisation de la densité ou de la loi jointe",
+            "page": 7
+          },
+          {
+            "title": "Théorème 10.37 – Convolution, cas à densité",
+            "page": 8
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "entries": [
+          {
+            "title": "Propriété 12.12 – Propriétés élémentaires",
+            "page": 8
+          },
+          {
+            "title": "Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien",
+            "page": 9
+          },
+          {
+            "title": "Théorème 12.39 – Densité d’un vecteur gaussien non dégénéré",
+            "page": 9
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "entries": [
+          {
+            "title": "Théorème 13.9 – Lemmes de Borel–Cantelli – version probabiliste",
+            "page": 10
+          },
+          {
+            "title": "Propriété 13.26 – Convergence en probabilité ⇒convergence en loi",
+            "page": 10
+          },
+          {
+            "title": "Corollaire 13.53 – Convergence d’une suite de vecteurs gaussiens",
+            "page": 11
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -234,6 +234,22 @@
       "kind": "官方考试范围",
       "fr_label": "Programme officiel du DS",
       "fr_kind": "Programme du DS"
+    },
+    "final-programme": {
+      "label": "概率论期末考纲",
+      "path": "origin/概率论期末/Programme_Proba_Tous_Enonces_FR.pdf",
+      "pages": 20,
+      "kind": "期末复习资料",
+      "fr_label": "Catalogue des énoncés à connaître",
+      "fr_kind": "Révision de probabilités"
+    },
+    "final-proofs": {
+      "label": "概率论期末证明清单",
+      "path": "origin/概率论期末/Inventaire_Preuves_Completes_Proba_FR.pdf",
+      "pages": 11,
+      "kind": "期末复习资料",
+      "fr_label": "Programme des démonstrations à connaître",
+      "fr_kind": "Révision de probabilités"
     }
   },
   "roadmap": [],

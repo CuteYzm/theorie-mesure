@@ -1,4 +1,4 @@
-概率论期末复习（第 9–13 章） · [在线考纲、完整证明与模拟卷](https://n1cola5f.github.io/theorie-mesure/final/) · [维护说明](概率论期末/README.md)
+概率论期末汇总（第 9–13 章） · [学期阅读器的期末汇总](https://n1cola5f.github.io/theorie-mesure/reader/#final-summary) · [维护说明](知识整合/README.md)
 
 <!-- ds-reader -->
 DS 期中知识复习：[在线入口](https://n1cola5f.github.io/theorie-mesure/ds/) · [源文件与维护](期中复习/README.md) · 100 个知识条目与 15 个指定证明。

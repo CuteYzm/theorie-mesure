@@ -163,9 +163,13 @@
     if (printing) return;
     let id=location.hash.slice(1) || 'overview';try{id=decodeURIComponent(id);}catch{id='overview';}
     if (id==='main') { main.focus();return; }
-    const item=byId.get(id); const chapter=item?.chapter || (chapterById.has(id) ? id : 'overview');
+    const item=byId.get(id);
+    const section=document.getElementById(id);
+    const finalTarget=section?.hasAttribute('data-final-section') ? section.id : null;
+    const chapter=item?.chapter || (finalTarget ? 'final-summary' : chapterById.has(id) ? id : 'overview');
     search.value='';clearTimeout(timer);closeMobile();
-    await showChapter(chapter,{saved:item ? null : positions.get(chapter),cardId:item?.id});
+    const target=item?.id || finalTarget;
+    await showChapter(chapter,{saved:target ? null : positions.get(chapter),cardId:target});
   }
   window.addEventListener('hashchange',()=>act(route));
   document.addEventListener('click',event=>{

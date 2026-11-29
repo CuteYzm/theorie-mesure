@@ -2,8 +2,8 @@
   "version": "1.7.0",
   "date": "2026-10-11",
   "html_file": "site/reader/index.html",
-  "html_bytes": 67111,
-  "html_sha256": "94a4ed86a1cb674db98553cf9bea0586fa857b9474ab54a45459afaa2b7ad1a2",
+  "html_bytes": 97790,
+  "html_sha256": "0961725ace2eaec979f0ad06efe71054267f5293a3d2cf80713c6df23a2323a7",
   "cards": 122,
   "chapters": 13,
   "proofs": 75,
@@ -218,6 +218,24 @@
       "fr_label": "CM05_FR_espaces-Lp_et_decomposition-des-mesures.pdf",
       "kind": "原始资料",
       "fr_kind": "Document original"
+    },
+    {
+      "path": "origin/概率论期末/Programme_Proba_Tous_Enonces_FR.pdf",
+      "sha256": "91470d88c080299dfd52cd6b76c564ded364284ccfaf72a4c5ef8fb1a4be9ae7",
+      "bytes": 391809,
+      "label": "概率论期末考纲",
+      "fr_label": "Catalogue des énoncés à connaître",
+      "kind": "期末复习资料",
+      "fr_kind": "Révision de probabilités"
+    },
+    {
+      "path": "origin/概率论期末/Inventaire_Preuves_Completes_Proba_FR.pdf",
+      "sha256": "03de5b8bf428fa282293d1acfa5e21e7fad7552a04ff40981a2e43c0478453e5",
+      "bytes": 375780,
+      "label": "概率论期末证明清单",
+      "fr_label": "Programme des démonstrations à connaître",
+      "kind": "期末复习资料",
+      "fr_kind": "Révision de probabilités"
     }
   ],
   "runtime_tex_compilation": false,
