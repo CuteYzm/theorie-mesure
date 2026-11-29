@@ -4,6 +4,7 @@
   const main = document.getElementById('main');
   const chapters = [...document.querySelectorAll('.chapter:not(#search-results)')];
   const chapterById = new Map(chapters.map(ch => [ch.id, ch]));
+  const finalSummary = chapterById.get('final-summary');
   const byId = new Map(boot.cards.map(card => [card.id, card]));
   const navigation = [...document.querySelectorAll('.nav-link')];
   const search = document.getElementById('search');
@@ -19,6 +20,7 @@
   const narrow = matchMedia('(max-width:640px)');
   const chapterCache = new Map(), detailState = new Map(), positions = new Map();
   let currentData, normalizedIndex, indexPromise, lastChapter = 'overview';
+  let finalRequest, finalLoaded = false;
   let readingMode = 'zh', timer, revision = 0, positionRevision = 0, printing = false, printPosition;
 
   function normalize(text) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
@@ -37,6 +39,15 @@
       if (chapterCache.size > 4 && !printing) chapterCache.delete(chapterCache.keys().next().value);
     }
     return chapterCache.get(id);
+  }
+  function loadFinalSummary() {
+    if (!finalRequest) finalRequest = fetchJSON(finalSummary.dataset.finalResource).then(data => {
+      const groups = [...finalSummary.querySelectorAll('[data-final-section]')];
+      if (groups.some(group => typeof data[group.id] !== 'string')) throw new Error('Incomplete final review');
+      groups.forEach(group => { group.querySelector('[data-final-cards]').innerHTML = data[group.id]; });
+      finalLoaded = true;
+    }).catch(error => { finalRequest = null; throw error; });
+    return finalRequest;
   }
   function searchData() {
     if (normalizedIndex) return Promise.resolve(normalizedIndex);
@@ -150,10 +161,11 @@
     document.body.classList.remove('search-mode'); results.hidden=true; results.replaceChildren(); status.hidden=true; empty.hidden=true;
     chapters.forEach(ch=>ch.hidden=ch.id!==id);
     navigation.forEach(a=>a.hash==='#'+id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
-    setBusy(!!boot.chapters[id] || id==='resources');
+    setBusy(!!boot.chapters[id] || id==='resources' || (id==='final-summary' && !finalLoaded));
     try {
       const data=await chapterData(id);
       const sourceRows=id==='resources' ? await sourceCatalog() : null;
+      if (id==='final-summary') await loadFinalSummary();
       if (ticket!==revision) return;
       if(sourceRows){const table=document.getElementById('source-catalog');table.tBodies[0].innerHTML=sourceRows;table.tHead.rows[0].cells[2].textContent='KiB';}
       currentData=data; mountChapter(id,data); setBusy(false); errorBox.hidden=true; restorePosition(saved,cardId);
@@ -172,6 +184,14 @@
     await showChapter(chapter,{saved:target ? null : positions.get(chapter),cardId:target});
   }
   window.addEventListener('hashchange',()=>act(route));
+  finalSummary?.addEventListener('click',event=>{
+    const button=event.target.closest('.final-zoom');
+    if (!button) return;
+    const before=button.getBoundingClientRect().top;
+    const expanded=button.closest('.final-card').classList.toggle('final-expanded');
+    button.setAttribute('aria-pressed',String(expanded));
+    window.scrollBy({top:button.getBoundingClientRect().top-before,behavior:'instant'});
+  });
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[href^="#"]');
     if (a && a.hash===location.hash) {event.preventDefault();act(route);}

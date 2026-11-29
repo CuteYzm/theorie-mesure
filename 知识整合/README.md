@@ -26,7 +26,9 @@ CM04 的当前课堂内容是多重积分；其余新主题以“W4 手册”标
 
 ## 概率论期末汇总
 
-在线阅读器侧边栏的「期末汇总」按第 9–13 章列出命题、定理与推论，另列必掌握证明。法语标题和 PDF 页码取自考纲与证明清单。更新原件后，用 PyMuPDF 运行 `python 知识整合/final_summary.py` 更新目录数据，再按在线版流程构建。构建源文件中记录两份 PDF 的路径和总页数。
+在线阅读器侧边栏的「期末汇总」按第 9–13 章显示中法对照卡片。命题、定理与推论和必掌握证明分为两个板块。中文正文位于 `content/final-statements.md` 和 `content/final-proofs.md`，法语正文从两份 PDF 提取矢量片段。跨页条目保留相应的各页内容和页码。
+
+更新原件后，用 PyMuPDF 运行 `python 知识整合/final_summary.py` 更新清单数据，并同步中文正文。在线构建使用 Node.js 和仓库的 KaTeX 预编译中文公式为 MathML。可在 GitHub 仓库根目录安装锁定的 npm 依赖，也可将环境变量 `FINAL_KATEX_MODULE` 指向已有的 KaTeX 模块目录。
 
 ## 阅读与分享
 

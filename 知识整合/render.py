@@ -1,18 +1,20 @@
 """HTML shell and semantic navigation; course prose is rendered by XeLaTeX."""
 import base64,html,json
 import xml.etree.ElementTree as ET
-from final_summary import SOURCE_KEYS
+from final_summary import SOURCE_KEYS,prepare_cards
 def esc(value):return html.escape(str(value),quote=True)
 LABELS={'definition':'定义','theorem':'定理','proposition':'性质','example':'例题','warning':'辨析','exercise':'习题'}
 FR_LABELS={'definition':'Définition','theorem':'Théorème','proposition':'Propriété','example':'Exemple','warning':'Attention','exercise':'Exercice'}
 def bi(zh,fr):
     return f'<span class="lang-zh">{esc(zh)}</span><span class="lang-fr" lang="fr">{esc(fr)}</span>'
 
-def final_review_markup(base, config):
-    scope = json.loads((base / 'final-summary.json').read_text(encoding='utf-8'))
+def final_review_markup(base, config, output):
+    from web_export import json_resource
+
+    scope = prepare_cards(base, config, output)
     chapters = {int(chapter['number']): chapter for chapter in config['chapters']}
     nav = f'<a class="nav-link" href="#final-summary"><b aria-hidden="true">§</b><span>{bi("期末汇总", "Révision finale")}<small class="lang-zh">第 9–13 章</small></span></a>'
-    groups, jumps = [], []
+    groups, jumps, content = [], [], {}
     for kind, zh, fr in [('statements', '需要掌握的命题／定理', 'Résultats à connaître'),
                          ('proofs', '需要掌握的证明', 'Démonstrations à connaître')]:
         source = config['sources'][SOURCE_KEYS[kind]]
@@ -20,26 +22,48 @@ def final_review_markup(base, config):
         identifier = 'final-' + kind
         jumps.append(f'<a href="#{identifier}">{bi(zh, fr)}</a>')
         lists = []
-        for chapter in scope[kind]['chapters']:
+        for index, chapter in enumerate(scope[kind]['chapters']):
             number = chapter['number']
             names = chapters[number]
             heading = bi(f'第 {number} 章 · {names["title"]}', f'Chapitre {number} · {names["fr"]}')
-            items = []
+            cards = []
             for entry in chapter['entries']:
-                page = entry['page']
-                items.append(f'<li><a href="{pdf}#page={page}" target="_blank" rel="noopener"><span lang="fr">{esc(entry["title"])}</span><small>p. {page}</small></a></li>')
-            lists.append(f'<h3>{heading}</h3><ul>{"".join(items)}</ul>')
-        groups.append(f'''<section class="final-list" id="{identifier}" data-final-section aria-labelledby="{identifier}-title">
-<h2 id="{identifier}-title">{bi(zh, fr)}</h2><a class="final-pdf" href="{pdf}" target="_blank" rel="noopener">{bi("原文 PDF", "PDF original")} ↗</a>
-{"".join(lists)}</section>''')
-    section = f'''<section class="chapter final-summary" id="final-summary" hidden><header class="chapter-head">
+                key = entry['key'].replace('.', '-')
+                card_id = f'{identifier}-{key}'
+                label = entry['title'].split(' – ', 1)[0]
+                chinese = entry['chinese']
+                fragments = []
+                page_links = []
+                for fragment in entry['french']:
+                    page = fragment['page']
+                    crop = f'aspect-ratio:{fragment["width"]} / {fragment["height"]}'
+                    image = f'width:{fragment["image_width"]:.6f}%;left:{fragment["left"]:.6f}%;top:{fragment["top"]:.6f}%'
+                    alt = f'{entry["title"]} · p. {page}'
+                    fragments.append(f'<figure class="final-clip" style="{crop}"><img src="{esc(fragment["url"])}" alt="{esc(alt)}" style="{image}" loading="lazy" decoding="async"></figure>')
+                    page_links.append(f'<a href="{pdf}#page={page}" target="_blank" rel="noopener">PDF · p. {page}</a>')
+                cards.append(f'''<article class="card proposition final-card" id="{card_id}">
+<div class="card-kicker"><span lang="fr">{esc(label)}</span></div><h4>{esc(chinese["title"])}</h4>
+<div class="final-columns">
+<div class="final-zh" lang="zh-CN"><div class="final-language">中文</div>{chinese["html"]}</div>
+<div class="final-fr" lang="fr"><div class="final-language"><span>Français · Texte original</span>
+<button type="button" class="final-zoom" lang="zh-CN" aria-pressed="false"><span class="final-magnify">{bi("放大原文", "Agrandir l’original")}</span><span class="final-fit">{bi("恢复对照", "Rétablir les colonnes")}</span></button></div>
+<div class="final-fr-scroll">{"".join(fragments)}</div></div>
+</div><footer class="final-pdf-links">{"".join(page_links)}</footer></article>''')
+            opened = ' open' if index == 0 else ''
+            lists.append(f'<details class="final-chapter"{opened}><summary>{heading}</summary>{"".join(cards)}</details>')
+        content[identifier] = ''.join(lists)
+        groups.append(f'''<section class="final-group" id="{identifier}" data-final-section aria-labelledby="{identifier}-title">
+<div class="section-label"><h2 id="{identifier}-title">{bi(zh, fr)}</h2><a class="final-pdf" href="{pdf}" target="_blank" rel="noopener">{bi("原文 PDF", "PDF original")} ↗</a></div>
+<div data-final-cards></div></section>''')
+    resource = json_resource(output, 'final-cards', content)['url']
+    section = f'''<section class="chapter final-summary" id="final-summary" data-final-resource="{resource}" hidden><header class="chapter-head">
 <h1>{bi("期末汇总", "Révision finale")}</h1><p class="chapter-fr lang-zh" lang="fr">Probabilités · Chapitres 9 à 13</p>
-<p class="chapter-intro">{bi("第 9–13 章。点击条目查看法语原文及其所在页。", "Chapitres 9 à 13. Chaque titre ouvre la page correspondante du PDF original.")}</p>
-<div class="final-jumps">{"".join(jumps)}</div></header><div class="final-lists">{"".join(groups)}</div></section>'''
+<p class="chapter-intro">{bi("每张卡片并列呈现中文与法语原文。", "Chaque fiche présente la version chinoise et le texte original en français.")}</p>
+<div class="final-jumps">{"".join(jumps)}</div></header>{"".join(groups)}</section>'''
     return nav, section
 
 def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,web_dir=None):
-    final_nav, final_summary = final_review_markup(base, config) if web_dir else ('', '')
+    final_nav, final_summary = final_review_markup(base, config, web_dir) if web_dir else ('', '')
     index={c['id']:c for c in cards}
     payloads={ch['id']:{'ids':[],'templates':{},'contents':{}} for ch in config['chapters']}
     assets={};glyphs={}
