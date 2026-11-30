@@ -26,7 +26,7 @@ function inline(text) {
   return text.split(/\$([^$\r\n]+)\$/).map((part, index) => {
     if (index % 2) return math(part, false);
     if (part.includes('$')) throw new Error('Unclosed inline math: ' + part);
-    return escapeHtml(part);
+    return escapeHtml(part).replace(/\*\*([^*\r\n]+)\*\*/g, '<strong>$1</strong>');
   }).join('');
 }
 

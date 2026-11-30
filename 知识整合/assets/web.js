@@ -184,14 +184,6 @@
     await showChapter(chapter,{saved:target ? null : positions.get(chapter),cardId:target});
   }
   window.addEventListener('hashchange',()=>act(route));
-  finalSummary?.addEventListener('click',event=>{
-    const button=event.target.closest('.final-zoom');
-    if (!button) return;
-    const before=button.getBoundingClientRect().top;
-    const expanded=button.closest('.final-card').classList.toggle('final-expanded');
-    button.setAttribute('aria-pressed',String(expanded));
-    window.scrollBy({top:button.getBoundingClientRect().top-before,behavior:'instant'});
-  });
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[href^="#"]');
     if (a && a.hash===location.hash) {event.preventDefault();act(route);}

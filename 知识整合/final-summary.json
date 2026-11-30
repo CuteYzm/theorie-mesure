@@ -47,7 +47,8 @@
           },
           {
             "title": "Propriété 9.48 – Propriétés élémentaires de l’espérance et de la variance",
-            "page": 3
+            "page": 3,
+            "end_page": 4
           },
           {
             "title": "Propriété 9.50 – Calcul de l’espérance selon la nature de la loi",
@@ -274,7 +275,8 @@
           },
           {
             "title": "Théorème 12.16 – Théorème d’inversion / unicité",
-            "page": 14
+            "page": 14,
+            "end_page": 15
           },
           {
             "title": "Théorème 12.29 – Fonction caractéristique d’un vecteur gaussien",

@@ -11,7 +11,7 @@ def bi(zh,fr):
 def final_review_markup(base, config, output):
     from web_export import json_resource
 
-    scope = prepare_cards(base, config, output)
+    scope = prepare_cards(base, config)
     chapters = {int(chapter['number']): chapter for chapter in config['chapters']}
     nav = f'<a class="nav-link" href="#final-summary"><b aria-hidden="true">§</b><span>{bi("期末汇总", "Révision finale")}<small class="lang-zh">第 9–13 章</small></span></a>'
     groups, jumps, content = [], [], {}
@@ -30,25 +30,15 @@ def final_review_markup(base, config, output):
             for entry in chapter['entries']:
                 key = entry['key'].replace('.', '-')
                 card_id = f'{identifier}-{key}'
-                label = entry['title'].split(' – ', 1)[0]
-                chinese = entry['chinese']
-                fragments = []
-                page_links = []
-                for fragment in entry['french']:
-                    page = fragment['page']
-                    crop = f'aspect-ratio:{fragment["width"]} / {fragment["height"]}'
-                    image = f'width:{fragment["image_width"]:.6f}%;left:{fragment["left"]:.6f}%;top:{fragment["top"]:.6f}%'
-                    alt = f'{entry["title"]} · p. {page}'
-                    fragments.append(f'<figure class="final-clip" style="{crop}"><img src="{esc(fragment["url"])}" alt="{esc(alt)}" style="{image}" loading="lazy" decoding="async"></figure>')
-                    page_links.append(f'<a href="{pdf}#page={page}" target="_blank" rel="noopener">PDF · p. {page}</a>')
+                label, french_title = entry['title'].split(' – ', 1)
+                pages = range(entry['page'], entry.get('end_page', entry['page']) + 1)
+                page_links = ''.join(f'<a href="{pdf}#page={page}" target="_blank" rel="noopener">PDF · p. {page}</a>' for page in pages)
                 cards.append(f'''<article class="card proposition final-card" id="{card_id}">
-<div class="card-kicker"><span lang="fr">{esc(label)}</span></div><h4>{esc(chinese["title"])}</h4>
+<div class="card-kicker"><span lang="fr">{esc(label)}</span></div>
 <div class="final-columns">
-<div class="final-zh" lang="zh-CN"><div class="final-language">中文</div>{chinese["html"]}</div>
-<div class="final-fr" lang="fr"><div class="final-language"><span>Français · Texte original</span>
-<button type="button" class="final-zoom" lang="zh-CN" aria-pressed="false"><span class="final-magnify">{bi("放大原文", "Agrandir l’original")}</span><span class="final-fit">{bi("恢复对照", "Rétablir les colonnes")}</span></button></div>
-<div class="final-fr-scroll">{"".join(fragments)}</div></div>
-</div><footer class="final-pdf-links">{"".join(page_links)}</footer></article>''')
+<div class="final-prose final-zh" lang="zh-CN"><div class="final-language">中文</div><h4>{esc(entry["zh_title"])}</h4>{entry["zh"]}</div>
+<div class="final-prose final-fr" lang="fr"><div class="final-language">Français</div><h4>{esc(french_title)}</h4>{entry["fr"]}</div>
+</div><footer class="final-pdf-links">{page_links}</footer></article>''')
             opened = ' open' if index == 0 else ''
             lists.append(f'<details class="final-chapter"{opened}><summary>{heading}</summary>{"".join(cards)}</details>')
         content[identifier] = ''.join(lists)

@@ -28,24 +28,16 @@ body[data-delivery=web] .lazy-asset:empty{display:none}
 .final-pdf{font-size:13px}
 .final-chapter>summary{cursor:pointer;padding:11px 12px;margin-bottom:12px;border:1px solid var(--line);background:var(--cream);color:var(--navy);font-weight:700}
 .final-summary article.final-card{width:100%;max-width:none;margin-bottom:14px}
-.final-card h4{font-size:20px;line-height:1.4;margin:5px 0 15px}
+.final-card h4{font-size:1.2rem;line-height:1.4;margin:0 0 12px}
 .final-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
-.final-fr{border-left:1px solid var(--line);padding-left:20px}
+.final-fr{border-left:1px solid var(--line);padding-left:20px;hyphens:auto}
 .final-language{font-size:12px;font-weight:bold;color:var(--navy);margin-bottom:8px}
-.final-fr .final-language{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.final-zoom{color:var(--navy);background:transparent;border:1px solid var(--line);border-radius:3px;padding:2px 6px;font:inherit;cursor:pointer}
-.final-zoom[aria-pressed=false] .final-fit,.final-zoom[aria-pressed=true] .final-magnify{display:none}
-.final-zh{font-size:15px;line-height:1.75;overflow-wrap:anywhere}
-.final-zh p,.final-zh ol{margin:0 0 9px}
-.final-zh ol{padding-inline-start:1.5em}
-.final-zh li+li{margin-top:5px}
+.final-prose{font-size:1rem;line-height:1.7;overflow-wrap:anywhere}
+.final-prose p,.final-prose ol{margin:0 0 9px}
+.final-prose ol{padding-inline-start:1.5em}
+.final-prose li+li{margin-top:5px}
 .final-equation{overflow-x:auto;margin:5px 0 9px;padding-block:3px}
-.final-clip{position:relative;overflow:hidden;margin:0 0 8px;background:#fff}
-.final-clip img{position:absolute;display:block;max-width:none;height:auto}
-.final-expanded .final-columns{grid-template-columns:minmax(0,1fr)}
-.final-expanded .final-fr{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}
-.final-expanded .final-fr-scroll{overflow-x:auto}
-.final-expanded .final-clip{min-width:36rem}
+.final-prose p .katex,.final-prose li .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .final-pdf-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--navy)}
 @media(max-width:1000px){
   .final-columns{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -57,7 +49,6 @@ body[data-delivery=web] .lazy-asset:empty{display:none}
   body[data-delivery=web] .chapter[hidden]{display:none!important}
   body[data-delivery=web].printing .chapter[hidden]{display:block!important}
   body[data-delivery=web].printing .final-summary[hidden]{display:none!important}
-  .final-zoom{display:none!important}
   body[data-delivery=web] .compiled{display:block;max-width:455px;margin-left:0;margin-right:auto}
   body[data-delivery=web] .search-results{display:none!important}
   body[data-delivery=web] .source-extra:not([open]){display:none!important}

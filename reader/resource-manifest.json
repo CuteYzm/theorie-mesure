@@ -5399,13 +5399,13 @@
     "bytes": 415316
   },
   "style": {
-    "url": "styles/8e99b3e851e072cc5a419674.css",
-    "sha256": "8e99b3e851e072cc5a41967419a2f7f1470826210cccb4731048e1182260e15b",
-    "bytes": 24199
+    "url": "styles/7897fe3244ce69ceded18efe.css",
+    "sha256": "7897fe3244ce69ceded18efe5f10529d8cf34e3096f912ab68469570d8e1996c",
+    "bytes": 23538
   },
   "script": {
-    "url": "scripts/d6e99a4c8c7e6b232b79812d.js",
-    "sha256": "d6e99a4c8c7e6b232b79812d4f1dfdaf3a4748b7c0344ebf4a0a3eeb05dcd763",
-    "bytes": 18001
+    "url": "scripts/df5b09a72ff9c801c1c5e42d.js",
+    "sha256": "df5b09a72ff9c801c1c5e42da190a490d6cbf1058ff8b9444c38dd661d891000",
+    "bytes": 17581
   }
 }
