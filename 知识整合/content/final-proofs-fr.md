@@ -54,11 +54,13 @@ $$\PP_X(]-\infty,a])=F_X(a)=F_Y(a)=\PP_Y(]-\infty,a]).$$
 Ainsi les deux mesures de probabilité $\PP_X$ et $\PP_Y$ coïncident sur le $\pi$-système générateur $\mathcal C$. Le « Lemme des classes monotones », conséquence du théorème $\pi$–$\lambda$ de Dynkin, donne alors $\PP_X=\PP_Y$ sur $\mathcal B(\RR)$. $\blacksquare$
 
 ## 9.53
-Soit $X\ge0$ une variable aléatoire réelle, non nécessairement intégrable. On entend $\EE(X)=\int_\Omega X\,\mathrm d\PP$ au sens étendu, dans $[0,+\infty]$. Sa fonction de survie est $t\mapsto\PP(X>t)$. La formule en couches donne
-$$\EE(X)=\int_0^{+\infty}\PP(X>t)\,\mathrm dt.$$
+Soit $X\ge0$ une variable aléatoire réelle, non nécessairement intégrable. On entend $\EE(X)=\int_\Omega X\,\mathrm d\PP$ au sens étendu, dans $[0,+\infty]$. Sa ==fonction de survie== est $t\mapsto\PP(X>t)$. La ==formule en couches== donne
+$$\boxed{\EE(X)=\int_0^{+\infty}\PP(X>t)\,\mathrm dt.}$$
 Plus généralement, pour tout $p>0$,
-$$\EE(X^p)=p\int_0^{+\infty}t^{p-1}\PP(X>t)\,\mathrm dt.$$
-Si $X$ prend ses valeurs dans $\NN$, la version discrète s’écrit $\EE(X)=\sum_{n=0}^{+\infty}\PP(X>n)$. Toutes ces égalités restent valables lorsque l’espérance est infinie.
+$$\boxed{\EE(X^p)=p\int_0^{+\infty}t^{p-1}\PP(X>t)\,\mathrm dt.}$$
+Si $X$ prend ses valeurs dans $\NN$, la ==version discrète== s’écrit
+$$\boxed{\EE(X)=\sum_{n=0}^{+\infty}\PP(X>n).}$$
+Toutes ces égalités restent valables lorsque l’espérance est infinie.
 
 **Démonstration.** Pour tout $x\ge0$, on a l’identité ponctuelle $x=\int_0^{+\infty}\ind_{\{t<x\}}\,\mathrm dt$. En l’appliquant à $x=X(\omega)$, puis en utilisant le théorème de Fubini–Tonelli pour la fonction positive mesurable $(\omega,t)\mapsto\ind_{\{0\le t<X(\omega)\}}$, on obtient
 $$\begin{aligned}
@@ -163,7 +165,9 @@ Ainsi $X_1X_2$ est intégrable. Par la formule de transfert appliquée au couple
 $$\EE(X_1X_2)=\int_{\RR^2}x_1x_2\,\mathrm d(\PP_{X_1}\otimes\PP_{X_2}).$$
 L’intégrabilité établie ci-dessus permet d’appliquer le théorème de Fubini. On obtient
 $$\EE(X_1X_2)=\left(\int_{\RR}x_1\,\mathrm d\PP_{X_1}\right)\left(\int_{\RR}x_2\,\mathrm d\PP_{X_2}\right).$$
-Une nouvelle application de la formule de transfert, séparément à $X_1$ et à $X_2$, donne $\EE(X_1X_2)=\EE(X_1)\EE(X_2)$. $\blacksquare$
+Une nouvelle application de la formule de transfert, séparément à $X_1$ et à $X_2$, donne
+$$\boxed{\EE(X_1X_2)=\EE(X_1)\EE(X_2).}$$
+$\blacksquare$
 
 ## 9.108-II
 Soient $X_1,X_2$ deux variables aléatoires réelles indépendantes et de carré intégrable. Alors $X_1X_2$ est intégrable, $\EE(X_1X_2)=\EE(X_1)\EE(X_2)$ et $\Var(X_1+X_2)=\Var(X_1)+\Var(X_2)$.

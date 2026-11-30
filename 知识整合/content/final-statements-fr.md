@@ -42,8 +42,10 @@ est une mesure de probabilité sur $(\RR,\mathcal B(\RR))$. Lorsqu’une variabl
 
 ## 9.39
 Soit $X$ une variable aléatoire réelle admettant une densité $f_X$ par rapport à la mesure de Lebesgue $\lambda$. Alors, pour tout $a\in\RR$,
-$$F_X(a)=\PP(X\le a)=\int_{]-\infty,a]}f_X(t)\,\mathrm d\lambda(t).$$
-Si $f_X$ est continue en un point $a\in\RR$, alors $F_X$ est dérivable en $a$ et $F'_X(a)=f_X(a)$. De plus, $F_X$ est absolument continue et $F'_X=f_X$ $\lambda$-presque partout. Réciproquement, si $F_X$ est absolument continue, alors $X$ admet une densité, dont $F'_X$ est une version définie $\lambda$-presque partout.
+$$\boxed{F_X(a)=\PP(X\le a)=\int_{]-\infty,a]}f_X(t)\,\mathrm d\lambda(t).}$$
+Si $f_X$ est **continue en un point** $a\in\RR$, alors $F_X$ est **dérivable** en $a$ et
+$$\boxed{F'_X(a)=f_X(a).}$$
+De plus, $F_X$ est absolument continue et $F'_X=f_X$ $\lambda$-presque partout. Réciproquement, si $F_X$ est absolument continue, alors $X$ admet une densité, dont $F'_X$ est une version définie $\lambda$-presque partout.
 
 ## 9.40
 Soit $X$ une variable aléatoire réelle, $\PP_X$ sa loi, $\lambda$ la mesure de Lebesgue sur $\RR$. Les deux assertions suivantes sont équivalentes.
@@ -64,24 +66,30 @@ Soient $X,Y$ des variables aléatoires intégrables et $a,b\in\RR$.
 Si de plus $X\in L^2(\PP)$, alors $\Var(X)\ge0$, $\Var(aX+b)=a^2\Var(X)$ et $\Var(X)=0$ si et seulement si $X=\EE(X)$ $\PP$-p.p.
 
 ## 9.50
-Soit $X$ intégrable. Si $X(\Omega)$ est fini ou dénombrable, alors
-$$\EE(X)=\sum_{x\in X(\Omega)}\PP(X=x)x$$
+Soit $X$ intégrable.
+
+1. Si $X(\Omega)$ est fini ou dénombrable, alors
+$$\boxed{\EE(X)=\sum_{x\in X(\Omega)}\PP(X=x)x}$$
 (la série converge absolument, puisque $X$ est intégrable). Plus généralement, si $\PP(X\in S)=1$ pour un ensemble dénombrable $S$ (même lorsque l’image $X(\Omega)$ est plus grande), on peut sommer sur $S$. Pour tout événement $A\in\mathcal T$, on a de même
 $$\begin{aligned}
-\EE(X\ind_A)&=\sum_{x\in X(\Omega)}\PP(X\ind_A=x)x\\
-&=\sum_{x\in X(A)}\PP(A\cap\{X=x\})x.
+\boxed{\EE(X\ind_A)}&=\sum_{x\in X(\Omega)}\PP(X\ind_A=x)x\\
+&=\boxed{\sum_{x\in X(A)}\PP(A\cap\{X=x\})x}.
 \end{aligned}$$
-Si $X$ admet une densité $f_X$ par rapport à $\lambda$, alors $\EE(X)=\int_{\RR}xf_X(x)\,\mathrm dx$.
+2. Si $X$ admet une densité $f_X$ par rapport à $\lambda$, alors
+$$\boxed{\EE(X)=\int_{\RR}xf_X(x)\,\mathrm dx.}$$
 
 ## 9.53
-Soit $X\ge0$ une variable aléatoire réelle, non nécessairement intégrable. Pour un tel $X$, on entend $\EE(X)=\int_\Omega X\,\mathrm d\PP$ au sens étendu, dans $[0,+\infty]$. Sa fonction de survie est $t\mapsto\PP(X>t)$. La formule en couches donne l’égalité dans $[0,+\infty]$ :
-$$\EE(X)=\int_0^{+\infty}\PP(X>t)\,\mathrm dt.$$
+Soit $X\ge0$ une variable aléatoire réelle, non nécessairement intégrable. Pour un tel $X$, on entend $\EE(X)=\int_\Omega X\,\mathrm d\PP$ au sens étendu, dans $[0,+\infty]$. Sa ==fonction de survie== est $t\mapsto\PP(X>t)$. La ==formule en couches== donne l’égalité dans $[0,+\infty]$ :
+$$\boxed{\EE(X)=\int_0^{+\infty}\PP(X>t)\,\mathrm dt.}$$
 Plus généralement, pour tout $p>0$,
-$$\EE(X^p)=p\int_0^{+\infty}t^{p-1}\PP(X>t)\,\mathrm dt.$$
-Si $X$ prend ses valeurs dans $\NN$, la version discrète s’écrit $\EE(X)=\sum_{n=0}^{+\infty}\PP(X>n)$. Toutes ces égalités restent valables lorsque l’espérance est infinie.
+$$\boxed{\EE(X^p)=p\int_0^{+\infty}t^{p-1}\PP(X>t)\,\mathrm dt.}$$
+Si $X$ prend ses valeurs dans $\NN$, la ==version discrète== s’écrit
+$$\boxed{\EE(X)=\sum_{n=0}^{+\infty}\PP(X>n).}$$
+Toutes ces égalités restent valables lorsque l’espérance est infinie.
 
 ## 9.55
-Si $X$ admet un moment d’ordre $2$, alors $\Var(X)=\EE(X^2)-\EE(X)^2$.
+Si $X$ admet un moment d’ordre $2$, alors
+$$\boxed{\Var(X)=\EE(X^2)-\EE(X)^2.}$$
 
 ## 9.57
 Soit $(\Omega,\mathcal T,\PP)$ un espace probabilisé, $X:\Omega\to\RR$ une variable aléatoire, $g:\RR\to\RR$ mesurable. Alors, dès que l’un des membres est bien défini,
@@ -89,7 +97,7 @@ $$\EE(g(X))=\int_{\RR}g(x)\,\mathrm d\PP_X(x).$$
 
 ## 9.58
 Si $X\sim\mu_{f_X}$ et si $g:\RR\to\RR$ est mesurable, alors, dès que l’un des membres est bien défini,
-$$\EE(g(X))=\int_{\RR}g(x)f_X(x)\,\mathrm dx.$$
+$$\boxed{\EE(g(X))=\int_{\RR}g(x)f_X(x)\,\mathrm dx.}$$
 
 ## 9.59
 Soit $k\ge1$ et supposons les moments considérés finis.
@@ -159,19 +167,20 @@ Soit $X\sim\mathcal N(\mu,\sigma^2)$ avec $\sigma>0$.
 
 1. La variable centrée réduite $Z:=(X-\mu)/\sigma$ suit la loi $\mathcal N(0,1)$. En particulier, pour tout $t\in\RR$, $F_X(t)=\Phi((t-\mu)/\sigma)$.
 2. La loi normale est sans atome : pour tout $a\in\RR$, $\PP(X=a)=0$. Ainsi $\PP(X<a)=\PP(X\le a)$ et $\PP(X\ge a)=\PP(X>a)$.
-3. Si $\mu=0$, alors $X$ et $-X$ ont la même loi. En particulier, pour tout $t\in\RR$, $F_X(-t)=1-F_X(t)$. Pour la loi normale centrée réduite, cela s’écrit $\Phi(-t)=1-\Phi(t)$.
+3. Si $\mu=0$, alors $X$ et $-X$ ont la même loi. En particulier, pour tout $t\in\RR$, $F_X(-t)=1-F_X(t)$. Pour la loi normale centrée réduite, cela s’écrit
+$$\boxed{\Phi(-t)=1-\Phi(t).}$$
 
 ## 9.89
 Si $T$ possède la densité $f_T(t)=\lambda e^{-\lambda t}\ind_{\{t>0\}}$, alors pour tous $s,t\ge0$,
-$$\PP(T>s+t\mid T>s)=\PP(T>t).$$
+$$\boxed{\PP(T>s+t\mid T>s)=\PP(T>t).}$$
 
 ## 9.94
 Soit $X$ de densité $f_X$. Soit $h:I\to J$ un $C^1$-difféomorphisme entre deux intervalles, et supposons $\PP(X\in I)=1$. Alors $Y=h(X)$ possède sur $J$ la densité
-$$f_Y(y)=f_X(h^{-1}(y))\left|(h^{-1})'(y)\right|.$$
+$$\boxed{f_Y(y)=f_X(h^{-1}(y))\left|(h^{-1})'(y)\right|.}$$
 
 ## 9.95
 Si $Y=aX+b$ avec $a\ne0$ et $X$ de densité $f_X$, alors
-$$f_Y(y)=\frac1{|a|}f_X\left(\frac{y-b}a\right).$$
+$$\boxed{f_Y(y)=\frac1{|a|}f_X\left(\frac{y-b}a\right).}$$
 En particulier, si $X\sim\mathcal N(m,\sigma^2)$, alors $(X-m)/\sigma\sim\mathcal N(0,1)$.
 
 ## 9.103
@@ -180,7 +189,8 @@ $$\begin{aligned}
 \PP(M>t)&=\prod_{i=1}^n \PP(X_i>t)\\
 &=\prod_{i=1}^n(1-F_{X_i}(t)),
 \end{aligned}$$
-et donc $F_M(t)=1-\prod_{i=1}^n(1-F_{X_i}(t))$.
+et donc
+$$\boxed{F_M(t)=1-\prod_{i=1}^n(1-F_{X_i}(t)).}$$
 
 ## 9.107
 Soient $X_1,X_2$ deux variables aléatoires réelles. Les trois propositions suivantes sont équivalentes.
@@ -245,12 +255,15 @@ $$a^\top\Sigma_X a=\Var\left(\sum_i a_iX_i\right)\ge0.$$
 
 ## 10.32
 Soit $X=(X_1,\ldots,X_n)\in L^2(\Omega;\RR^n)$, de vecteur d’espérance $m_X$ et de matrice de covariance $\Sigma_X$. Soient $A\in M_{p,n}(\RR)$ et $b\in\RR^p$ déterministes. Alors $Y=AX+b$ est un vecteur aléatoire de carré intégrable et
-$$\EE(Y)=A\EE(X)+b,\qquad \Sigma_Y=A\Sigma_XA^\top.$$
+$$\boxed{\EE(Y)=A\EE(X)+b,\qquad \Sigma_Y=A\Sigma_XA^\top.}$$
 Ces deux formules sont valables sans hypothèse d’indépendance entre les composantes de $X$, et sans hypothèse gaussienne.
 
 ## 10.33
 Si $X,Y\in L^2(\Omega;\RR^n)$ sont deux vecteurs aléatoires indépendants, alors
-$$\EE(X+Y)=\EE(X)+\EE(Y),\qquad\Sigma_{X+Y}=\Sigma_X+\Sigma_Y.$$
+$$\boxed{\begin{gathered}
+\EE(X+Y)=\EE(X)+\EE(Y),\\
+\Sigma_{X+Y}=\Sigma_X+\Sigma_Y.
+\end{gathered}}$$
 
 ## 10.35
 Soient $X,Y$ deux variables aléatoires indépendantes, à valeurs dans $\mathbb Z$. Alors, pour tout $k\in\mathbb Z$,
@@ -268,21 +281,25 @@ On note $Z=\EE(X\mid\mathcal G)$, appelée espérance conditionnelle de $X$ sach
 
 ## 11.9
 Soient $(\Omega,\mathcal T,\PP)$ un espace probabilisé et $\mathcal G\subseteq\mathcal T$ une sous-tribu. Alors l’inclusion naturelle
-$$L^2(\Omega,\mathcal G,\PP|_{\mathcal G})\subseteq L^2(\Omega,\mathcal T,\PP)$$
+$$\boxed{L^2(\Omega,\mathcal G,\PP|_{\mathcal G})\subseteq L^2(\Omega,\mathcal T,\PP)}$$
 identifie le premier espace à un sous-espace vectoriel fermé du second, pour la même norme $\|Z\|_2=(\int_\Omega |Z|^2\,\mathrm d\PP)^{1/2}$.
 
 ## 11.13
 Soit $X$ intégrable et $Y(\Omega)$ fini ou dénombrable. On a
-$$\EE(X\mid Y)=\sum_{\substack{y\in Y(\Omega)\\\PP(Y=y)>0}}\EE(X\mid Y=y)\ind_{\{Y=y\}}\quad\text{p.s.},$$
-$$\EE(X)=\sum_{\substack{y\in Y(\Omega)\\\PP(Y=y)>0}}\EE(X\mid Y=y)\PP(Y=y).$$
-La première expression est une variable aléatoire, la seconde est un nombre : c’est la formule de l’espérance totale.
+$$\boxed{\EE(X\mid Y)}=\sum_{\substack{y\in Y(\Omega)\\\PP(Y=y)>0}}\EE(X\mid Y=y)\ind_{\{Y=y\}}\quad\text{p.s.},$$
+$$\boxed{\EE(X)}=\sum_{\substack{y\in Y(\Omega)\\\PP(Y=y)>0}}\EE(X\mid Y=y)\PP(Y=y).$$
+La première expression est une **variable aléatoire**, la seconde est un **nombre** : c’est la formule de l’espérance totale.
 
 ## 11.15
-Soit $\mathcal G$ une tribu finie sur $\Omega$ et $C_1,\ldots,C_r$ ses atomes non vides, qui forment une partition de $\Omega$. Une fonction $Z:\Omega\to\RR$ est $\mathcal G$-mesurable si et seulement si elle est constante sur chaque atome $C_j$. Autrement dit, $Z$ est $\mathcal G$-mesurable si et seulement si $Z=\sum_{j=1}^r z_j\ind_{C_j}$ pour certains $z_j\in\RR$.
+Soit $\mathcal G$ une **tribu finie** sur $\Omega$ et $C_1,\ldots,C_r$ ses atomes non vides, qui forment une partition de $\Omega$. Une fonction $Z:\Omega\to\RR$ est $\mathcal G$-mesurable **si et seulement si** elle est constante sur chaque atome $C_j$. Autrement dit,
+$$\boxed{\begin{gathered}
+Z\text{ est }\mathcal G\text{-mesurable}\iff Z=\sum_{j=1}^r z_j\ind_{C_j}\\
+\text{pour certains }z_j\in\RR.
+\end{gathered}}$$
 
 ## 11.18
 Soit $\mathcal G$ une tribu finie d’atomes $C_1,\ldots,C_r$ et $X$ une variable aléatoire intégrable. En ne retenant que les atomes de probabilité strictement positive,
-$$\EE(X\mid\mathcal G)=\sum_{\substack{1\le j\le r\\\PP(C_j)>0}}\frac{\EE(X\ind_{C_j})}{\PP(C_j)}\ind_{C_j}\quad\text{p.s.}$$
+$$\boxed{\EE(X\mid\mathcal G)=\sum_{\substack{1\le j\le r\\\PP(C_j)>0}}\frac{\EE(X\ind_{C_j})}{\PP(C_j)}\ind_{C_j}}\quad\text{p.s.}$$
 
 ## 11.23
 Soient $(\Omega,\mathcal T,\PP)$, $\mathcal G,\mathcal H$ des sous-tribus avec $\mathcal H\subset\mathcal G\subset\mathcal T$, $X,Y$ intégrables et $\lambda\in\RR$.
@@ -304,7 +321,9 @@ $$\EE(\varphi(X)\mid Y)=h(Y)\qquad\text{presque sûrement}.$$
 En particulier, $\EE(X\mid Y=y)=\int_{\RR}x\,\mathrm d\PP_{X\mid Y=y}(x)$ et $\PP(X\in A\mid Y=y)=\PP_{X\mid Y=y}(A)$, lorsque ces expressions sont définies.
 
 ## 12.3
-Pour toute variable aléatoire (réelle ou complexe) intégrable $Z$, $|\EE(Z)|\le\EE(|Z|)$. En particulier, toute variable complexe bornée est intégrable sur un espace probabilisé, et $|\EE(Z)|\le\sup|Z|$.
+Pour toute variable aléatoire (réelle ou complexe) intégrable $Z$,
+$$\boxed{|\EE(Z)|\le\EE(|Z|).}$$
+En particulier, toute variable complexe bornée est intégrable sur un espace probabilisé, et $|\EE(Z)|\le\sup|Z|$.
 
 ## 12.6
 Si $X:\Omega\to\mathbb Z$, alors $\varphi_X(t)=\sum_{k\in\mathbb Z}\PP(X=k)e^{itk}$.

@@ -115,6 +115,11 @@ def render_transcripts(base, scope):
                 qualified = f"{kind}/{key}"
                 if language == "zh":
                     titles[qualified] = title.strip()
+                if language == "fr" and kind == "proofs":
+                    body, marker, proof = body.partition("**Démonstration.**")
+                    if not body.strip() or not marker or not proof.strip():
+                        raise ValueError(f"Missing statement or proof boundary in {path.name}: {key}")
+                    prose[f"{qualified}/fr-proof"] = marker + proof
                 prose[f"{qualified}/{language}"] = body
 
     command = ["node", str(base / "final_math.cjs")]
@@ -129,7 +134,8 @@ def render_transcripts(base, scope):
     if result.returncode:
         raise RuntimeError(f"Cannot typeset final review formulas:\n{result.stderr}")
     markup = json.loads(result.stdout)
-    return {key: {"zh_title": title, "zh": markup[key + "/zh"], "fr": markup[key + "/fr"]}
+    return {key: {"zh_title": title, "zh": markup[key + "/zh"], "fr": markup[key + "/fr"],
+                  "fr_proof": markup.get(key + "/fr-proof")}
             for key, title in titles.items()}
 
 

@@ -30,14 +30,18 @@ def final_review_markup(base, config, output):
             for entry in chapter['entries']:
                 key = entry['key'].replace('.', '-')
                 card_id = f'{identifier}-{key}'
-                label, french_title = entry['title'].split(' – ', 1)
+                label = entry['title'].split(' – ', 1)[0]
                 pages = range(entry['page'], entry.get('end_page', entry['page']) + 1)
                 page_links = ''.join(f'<a href="{pdf}#page={page}" target="_blank" rel="noopener">PDF · p. {page}</a>' for page in pages)
+                palette = 'final-source-proof' if kind == 'proofs' else 'final-source-result'
+                proof = f'<div class="final-proof-steps">{entry["fr_proof"]}</div>' if entry['fr_proof'] else ''
                 cards.append(f'''<article class="card proposition final-card" id="{card_id}">
 <div class="card-kicker"><span lang="fr">{esc(label)}</span></div>
 <div class="final-columns">
 <div class="final-prose final-zh" lang="zh-CN"><div class="final-language">中文</div><h4>{esc(entry["zh_title"])}</h4>{entry["zh"]}</div>
-<div class="final-prose final-fr" lang="fr"><div class="final-language">Français</div><h4>{esc(french_title)}</h4>{entry["fr"]}</div>
+<div class="final-prose final-fr" lang="fr"><div class="final-language">Français</div>
+<div class="final-source-box {palette}"><h4 class="final-source-heading">{esc(entry["title"])}</h4>
+<div class="final-source-statement">{entry["fr"]}</div></div>{proof}</div>
 </div><footer class="final-pdf-links">{page_links}</footer></article>''')
             opened = ' open' if index == 0 else ''
             lists.append(f'<details class="final-chapter"{opened}><summary>{heading}</summary>{"".join(cards)}</details>')

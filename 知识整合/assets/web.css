@@ -38,6 +38,19 @@ body[data-delivery=web] .lazy-asset:empty{display:none}
 .final-prose li+li{margin-top:5px}
 .final-equation{overflow-x:auto;margin:5px 0 9px;padding-block:3px}
 .final-prose p .katex,.final-prose li .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.final-source-box{color:#000}
+.final-source-result{background:#fcfcfc;border:1px solid #988ab2;border-radius:.35rem;overflow:hidden}
+.final-fr .final-source-heading{margin:0;padding:.26em .65em}
+.final-source-result .final-source-heading{background:#988ab2;color:#fff}
+.final-source-statement{padding:.65em .8em}
+.final-source-statement>:last-child,.final-proof-steps>:last-child{margin-bottom:0}
+.final-source-proof{border:2px solid #6e1428;background:#f5dce1}
+.final-source-proof .final-source-heading{color:#6e1428;padding:.4em .66em 0}
+.final-source-proof .final-source-statement{padding-top:.35em}
+.final-proof-steps{color:#000;background:#fff;padding:.55em 0 0}
+.final-source-emphasis{color:#bf0040}
+.final-math-frame{border:.06em solid currentColor;padding:.13em .24em}
+.final-fr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .final-pdf-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--navy)}
 @media(max-width:1000px){
   .final-columns{grid-template-columns:minmax(0,1fr);gap:12px}

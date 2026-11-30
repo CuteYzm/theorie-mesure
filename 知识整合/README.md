@@ -28,6 +28,8 @@ CM04 的当前课堂内容是多重积分；其余新主题以“W4 手册”标
 
 在线阅读器侧边栏的「期末汇总」按第 9–13 章显示中法对照卡片。中文正文位于 `content/final-statements.md` 和 `content/final-proofs.md`，法语转写位于相应的 `*-fr.md`。正文使用可选取、可换行的 HTML。跨页条目保留各来源页的链接。
 
+法语栏复现考纲的紫色标题框和证明清单的粉底酒红框。证明正文从 `**Démonstration.**` 起置于框下。法语正文用 `==词语==` 标出原件的红字，用 `\boxed{…}` 保留原件的细线公式框。
+
 更新原件后，用 PyMuPDF 运行 `python 知识整合/final_summary.py` 更新清单数据，并同步中法正文。在线构建使用 Node.js 和仓库的 KaTeX 将两栏公式预编译为 MathML。可在 GitHub 仓库根目录安装锁定的 npm 依赖，也可将环境变量 `FINAL_KATEX_MODULE` 指向已有的 KaTeX 模块目录。
 
 ## 阅读与分享
