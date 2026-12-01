@@ -1,0 +1,65 @@
+{
+  "version": "1.8.0",
+  "date": "2026-12-01",
+  "scope": {
+    "proof_blocks": 21,
+    "difficulty": {
+      "A": 9,
+      "B": 11,
+      "C": 1
+    },
+    "priority": {
+      "core": 11,
+      "next": 8,
+      "defer": 2
+    },
+    "methods": 8,
+    "mock_questions": "A–C, 1–11",
+    "kaoyan": "excluded",
+    "source_pdf_hashes_verified": true
+  },
+  "github": {
+    "url": "https://n1cola5f.github.io/theorie-mesure/reader/#final-sprint",
+    "main_commit": "d6396de56411c721632881f8e8e98dfdd275b51f",
+    "pages_commit": "5f17b8fd7d784c0f5054b21be2a5750d4f567f03",
+    "pages_status": "built",
+    "live_entry_matches": true,
+    "live_hashed_assets_match": true,
+    "live_pdf_http_status": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ]
+  },
+  "site": {
+    "project_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca",
+    "version_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca~appgver_a1063d38c47c819182f0edeac1f9b00f",
+    "version_number": 2,
+    "source_commit": "fb7d98cc16a0cb79364eda70e75d15382447ee82",
+    "deployment_id": "appgdep_6b0ee6cb3d748191962e81f760381c76",
+    "status": "succeeded",
+    "url": "https://measure-theory-reader.workspace-149047.chatgpt.site"
+  },
+  "browser": {
+    "desktop_width": 1280,
+    "mobile_width": 390,
+    "mobile_scroll_width": 390,
+    "formula_height_font_scaling": [
+      15,
+      22
+    ],
+    "images_in_final_review": 0,
+    "console_errors": [],
+    "passed": [
+      "priority_and_difficulty_filters",
+      "A_only_including_BC_I",
+      "deep_links_and_reload",
+      "new_content_search",
+      "zh_fr_compare_modes",
+      "sidebar_persistence_and_mobile_drawer",
+      "five_source_PDF_links"
+    ]
+  }
+}
