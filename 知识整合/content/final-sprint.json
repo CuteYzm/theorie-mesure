@@ -1,0 +1,777 @@
+{
+  "version": "1.8.0",
+  "updated": "2026-12-01",
+  "scope": {
+    "zh": "先按证明的前置工具、推理结构和技术细节分难度，再按基础题中的实用性、复现和基础重要性排复习顺序。模拟卷仅用来观察题型，不参与证明优先级判定。四份 TD 的 Kaoyan 部分与模拟卷 D 部分已明确排除。“低复现”只描述本次资料，不等于官方删除该知识点。",
+    "fr": "La difficulté est classée d’abord selon les prérequis, la structure et les détails techniques ; l’ordre de révision dépend ensuite de l’utilité dans les exercices élémentaires, de la récurrence et du rôle fondamental. Le sujet blanc renseigne seulement le format et ne décide pas des priorités des preuves. Les parties Kaoyan des quatre TD et la partie D du sujet blanc sont explicitement exclues. Une faible récurrence ici n’est pas une suppression officielle du résultat.",
+    "reviewed": "逐题筛读四份 TD 的第一部分：14 + 11 + 13 + 24 = 62 题；以每份前 10 题共 40 题为主要复现样本，拆分难小问，补看普通部分的相关题型。Kaoyan 部分不计入依据。",
+    "reviewed_fr": "Les premières parties ont été examinées : 14 + 11 + 13 + 24 = 62 exercices. Les dix premiers de chaque TD, soit 40 exercices, forment l’échantillon principal, avec séparation des sous-questions difficiles et compléments issus des parties ordinaires. Les parties Kaoyan sont exclues des références."
+  },
+  "methods": [
+    {
+      "id": "density",
+      "zh_title": "先画取值域，再算分布与密度",
+      "fr_title": "Support, répartition et densité",
+      "tier": "core",
+      "refs": [
+        "07:1.1",
+        "07:1.3",
+        "07:1.6",
+        "07:1.7",
+        "08:1.2",
+        "08:1.8"
+      ],
+      "mock": [
+        6,
+        8
+      ],
+      "zh": "**必须会的定义。** 分布函数 $F_X(t)=\\PP(X\\le t)$；密度满足 $f\\ge0$、$\\int_{\\RR}f=1$，且 $\\PP(X\\in A)=\\int_A f$。联合密度先归一化，再沿另一变量的实际截面积分求边缘：$f_X(x)=\\int_{\\RR}f_{X,Y}(x,y)\\,dy$。\n\n**固定步骤。** 先写取值域；归一化求常数；求边缘或目标事件积分；最后检查总质量为 1。三角形 $x,y\\ge0,\\ x+y\\le1$ 中，对固定 $x\\in[0,1]$，内层范围是 $0\\le y\\le1-x$，不能把积分区域当成正方形。\n\n**变量变换。** 优先从 $\\PP(g(X)\\le y)$ 入手。单调可逆且导数不为零时才直接用 $f_Y(y)=f_X(g^{-1}(y))|(g^{-1})'(y)|$；平方函数在跨过 0 的区间上必须分支。原子与连续密度要分开写；仅对 CDF 求导可能漏掉跳跃。",
+      "fr": "**Définitions.** $F_X(t)=\\PP(X\\le t)$. Une densité vérifie $f\\ge0$, $\\int_{\\RR}f=1$ et $\\PP(X\\in A)=\\int_A f$. Pour une densité jointe, normaliser puis intégrer suivant l’autre variable sur la section réelle du support : $f_X(x)=\\int_{\\RR}f_{X,Y}(x,y)\\,dy$.\n\n**Procédure.** Décrire le support, déterminer la constante, calculer marginales ou probabilités, puis vérifier la masse totale. Sur $x,y\\ge0,\\ x+y\\le1$, la section est $0\\le y\\le1-x$ pour $x\\in[0,1]$ ; ce n’est pas un carré.\n\n**Transformation.** Partir de $\\PP(g(X)\\le y)$. La formule $f_Y(y)=f_X(g^{-1}(y))|(g^{-1})'(y)|$ s’emploie directement sur une branche monotone inversible avec dérivée non nulle. Un carré sur un intervalle traversant 0 exige plusieurs branches. Séparer atomes et densité ; dériver la répartition peut perdre ses sauts.",
+      "results": [
+        "9.29",
+        "9.38",
+        "9.39",
+        "9.50",
+        "9.57",
+        "9.58",
+        "9.94",
+        "9.95"
+      ],
+      "practice": "07:1.3"
+    },
+    {
+      "id": "independence",
+      "zh_title": "联合表、独立性与协方差",
+      "fr_title": "Loi jointe, indépendance et covariance",
+      "tier": "core",
+      "refs": [
+        "07:1.1",
+        "07:1.2",
+        "07:1.4",
+        "07:1.5",
+        "07:1.9",
+        "07:1.10",
+        "08:1.9",
+        "09:1.4",
+        "09:1.6",
+        "09:1.10"
+      ],
+      "mock": [
+        5,
+        7,
+        10
+      ],
+      "zh": "**定义和判据。** 独立要求对所有 Borel 集 $A,B$ 有 $\\PP(X\\in A,Y\\in B)=\\PP(X\\in A)\\PP(Y\\in B)$。离散表逐格比较 $p_{ij}$ 与 $p_{i\\cdot}p_{\\cdot j}$；密度情形比较 $f_{X,Y}$ 与 $f_Xf_Y$，结论是 Lebesgue 几乎处处成立。否定密度分解时应指出正测度区域上的差异，不能只比较一个点。\n\n**计算模板。** 行列求和得边缘，再算 $\\EE X,\\EE Y,\\EE(XY)$，最后 $\\Cov(X,Y)=\\EE(XY)-\\EE X\\EE Y$。协方差双线性，且\n$$\\Var(aX+bY)=a^2\\Var X+b^2\\Var Y+2ab\\Cov(X,Y).$$\n独立且有二阶矩推出不相关；反向一般错误。反例：对称 $X\\sim\\mathcal U([-1,1])$，$Y=X^2$，协方差为 0 但 $Y$ 由 $X$ 决定。只有已知**联合高斯**时，零协方差才能推出独立。",
+      "fr": "**Définition et critères.** L’indépendance signifie $\\PP(X\\in A,Y\\in B)=\\PP(X\\in A)\\PP(Y\\in B)$ pour tous boréliens $A,B$. Dans un tableau discret, comparer chaque $p_{ij}$ à $p_{i\\cdot}p_{\\cdot j}$ ; pour les densités, comparer $f_{X,Y}$ à $f_Xf_Y$ presque partout au sens de Lebesgue. Une différence en un seul point ne suffit pas à réfuter la factorisation des densités.\n\n**Calcul.** Sommer lignes et colonnes, calculer $\\EE X,\\EE Y,\\EE(XY)$ puis $\\Cov(X,Y)=\\EE(XY)-\\EE X\\EE Y$. Utiliser la bilinéarité et\n$$\\Var(aX+bY)=a^2\\Var X+b^2\\Var Y+2ab\\Cov(X,Y).$$\nAvec des moments d’ordre 2, indépendance implique décorrélation, mais pas la réciproque en général : $X\\sim\\mathcal U([-1,1])$, $Y=X^2$ donne une covariance nulle et une dépendance. La réciproque exige ici le caractère **jointement gaussien**.",
+      "results": [
+        "9.15",
+        "9.107",
+        "9.108",
+        "10.16",
+        "10.19",
+        "10.22",
+        "10.24",
+        "10.25",
+        "10.30",
+        "10.32"
+      ],
+      "practice": "07:1.5"
+    },
+    {
+      "id": "conditional",
+      "zh_title": "条件期望：先分清已知的信息",
+      "fr_title": "Conditionnement : identifier l’information",
+      "tier": "core",
+      "refs": [
+        "08:1.1",
+        "08:1.2",
+        "08:1.5",
+        "08:1.6",
+        "08:1.7",
+        "08:1.8",
+        "08:1.9",
+        "08:1.10"
+      ],
+      "mock": [
+        2,
+        8
+      ],
+      "zh": "**定义。** 对 $X\\in L^1$，$Z=\\EE(X\\mid\\mathcal G)$ 必须 $\\mathcal G$-可测、可积，并满足每个 $A\\in\\mathcal G$ 上 $\\EE(Z\\ind_A)=\\EE(X\\ind_A)$；只在几乎处处意义下唯一。\n\n**有限信息。** 若 $\\mathcal G$ 的正概率原子为 $A_1,\\ldots,A_r$，则\n$$\\EE(X\\mid\\mathcal G)=\\sum_{j=1}^r\\frac{\\EE(X\\ind_{A_j})}{\\PP(A_j)}\\ind_{A_j}.$$\n先列原子，再在每个原子内按条件概率加权平均。$\\EE(X\\mid A)$ 是一个数，而 $\\EE(X\\mid\\sigma(A))$ 通常是在 $A,A^c$ 上取两值的随机变量。零概率原子上的值任取。\n\n**连续信息。** 在 $f_X(x)>0$ 处，\n$$f_{Y\\mid X=x}(y)=\\frac{f_{X,Y}(x,y)}{f_X(x)},\\qquad \\EE(Y\\mid X=x)=\\int y f_{Y\\mid X=x}(y)\\,dy.$$\n条件密度对 $y$ 积分为 1。会用全期望 $\\EE\\EE(X\\mid\\mathcal G)=\\EE X$、信息嵌套的塔式公式；已知的可测因子可提出，但须保证相应乘积可积。若 $X$ 与 $\\mathcal G$ 独立，条件期望为 $\\EE X$。",
+      "fr": "**Définition.** Pour $X\\in L^1$, $Z=\\EE(X\\mid\\mathcal G)$ est intégrable, $\\mathcal G$-mesurable et vérifie $\\EE(Z\\ind_A)=\\EE(X\\ind_A)$ pour tout $A\\in\\mathcal G$ ; l’unicité est presque sûre.\n\n**Information finie.** Si $A_1,\\ldots,A_r$ sont les atomes de probabilité positive de $\\mathcal G$,\n$$\\EE(X\\mid\\mathcal G)=\\sum_{j=1}^r\\frac{\\EE(X\\ind_{A_j})}{\\PP(A_j)}\\ind_{A_j}.$$\nLister les atomes puis calculer la moyenne pondérée dans chaque atome. $\\EE(X\\mid A)$ est un nombre, tandis que $\\EE(X\\mid\\sigma(A))$ est généralement une variable prenant deux valeurs sur $A,A^c$. Sur un atome négligeable, la valeur est arbitraire.\n\n**Information continue.** Pour $f_X(x)>0$,\n$$f_{Y\\mid X=x}(y)=\\frac{f_{X,Y}(x,y)}{f_X(x)},\\qquad \\EE(Y\\mid X=x)=\\int y f_{Y\\mid X=x}(y)\\,dy.$$\nLa densité conditionnelle s’intègre à 1 en $y$. Savoir utiliser l’espérance totale, la propriété de la tour pour des tribus emboîtées et l’extraction d’un facteur mesurable sous les conditions d’intégrabilité nécessaires. Si $X$ est indépendante de $\\mathcal G$, son espérance conditionnelle vaut $\\EE X$.",
+      "results": [
+        "11.4",
+        "11.13",
+        "11.15",
+        "11.18",
+        "11.23",
+        "11.33"
+      ],
+      "practice": "08:1.2"
+    },
+    {
+      "id": "characteristic",
+      "zh_title": "特征函数：识别律、混合与独立和",
+      "fr_title": "Fonctions caractéristiques : mélange et somme",
+      "tier": "core",
+      "refs": [
+        "09:1.1",
+        "09:1.2",
+        "09:1.3",
+        "09:1.4",
+        "09:1.8",
+        "09:1.9",
+        "09:1.10"
+      ],
+      "mock": [
+        9,
+        10
+      ],
+      "zh": "**定义。** $\\varphi_X(t)=\\EE(e^{itX})$。离散用求和，密度用积分；$\\varphi_X(0)=1$、$|\\varphi_X(t)|\\le1$、$\\varphi_X(-t)=\\overline{\\varphi_X(t)}$。若 $\\EE|X|^2<\\infty$，则 $\\varphi_X'(0)=i\\EE X$、$\\varphi_X''(0)=-\\EE X^2$。\n\n**必记小表。** Bernoulli$(p)$：$1-p+pe^{it}$；Poisson$(\\lambda)$：$\\exp(\\lambda(e^{it}-1))$；$\\mathcal N(m,\\sigma^2)$：$\\exp(imt-\\sigma^2t^2/2)$；指数率参数 $\\lambda$：$\\lambda/(\\lambda-it)$；$\\mathcal U([a,b])$：$(e^{itb}-e^{ita})/(it(b-a))$（$t\\ne0$，$t=0$ 补 1）。\n\n**三种组合别混。** 仿射变换：$\\varphi_{aX+b}(t)=e^{itb}\\varphi_X(at)$；独立相加：$\\varphi_{X+Y}=\\varphi_X\\varphi_Y$；按概率选分布：特征函数加权相加。特别地 $X=BU$，$B\\sim\\mathrm{Bernoulli}(p)$ 与连续 $U$ 独立时，$P_X=(1-p)\\delta_0+pP_U$，且 $\\varphi_X=1-p+p\\varphi_U$。乘积 $BU$ 不是独立和，不能套乘法公式。",
+      "fr": "**Définition.** $\\varphi_X(t)=\\EE(e^{itX})$. Utiliser une somme dans le cas discret, une intégrale dans le cas à densité. $\\varphi_X(0)=1$, $|\\varphi_X(t)|\\le1$ et $\\varphi_X(-t)=\\overline{\\varphi_X(t)}$. Si $\\EE|X|^2<\\infty$, $\\varphi_X'(0)=i\\EE X$ et $\\varphi_X''(0)=-\\EE X^2$.\n\n**Table minimale.** Bernoulli$(p)$ : $1-p+pe^{it}$ ; Poisson$(\\lambda)$ : $\\exp(\\lambda(e^{it}-1))$ ; $\\mathcal N(m,\\sigma^2)$ : $\\exp(imt-\\sigma^2t^2/2)$ ; exponentielle de taux $\\lambda$ : $\\lambda/(\\lambda-it)$ ; $\\mathcal U([a,b])$ : $(e^{itb}-e^{ita})/(it(b-a))$ pour $t\\ne0$, prolongée par 1 en 0.\n\n**Trois opérations distinctes.** Image affine : $\\varphi_{aX+b}(t)=e^{itb}\\varphi_X(at)$ ; somme indépendante : $\\varphi_{X+Y}=\\varphi_X\\varphi_Y$ ; mélange : moyenne pondérée des fonctions caractéristiques. Pour $X=BU$, avec $B\\sim\\mathrm{Bernoulli}(p)$ indépendante de $U$ continue, $P_X=(1-p)\\delta_0+pP_U$ et $\\varphi_X=1-p+p\\varphi_U$. Le produit $BU$ n’est pas une somme indépendante.",
+      "results": [
+        "12.3",
+        "12.6",
+        "12.7",
+        "12.12",
+        "12.14",
+        "12.16"
+      ],
+      "practice": "09:1.2"
+    },
+    {
+      "id": "gaussian",
+      "zh_title": "高斯向量：矩阵计算替代长积分",
+      "fr_title": "Vecteurs gaussiens : calcul matriciel",
+      "tier": "core",
+      "refs": [
+        "07:1.9",
+        "09:1.4",
+        "09:1.5",
+        "09:1.6",
+        "09:1.10"
+      ],
+      "mock": [
+        10
+      ],
+      "zh": "**定义。** 任意线性组合均服从一维正态分布（允许方差 0），才是高斯向量；仅各分量分别正态不够。独立标准正态组成标准高斯向量。\n\n若 $Z\\sim\\mathcal N_d(m,\\Sigma)$、$X=AZ+b$，则\n$$X\\sim\\mathcal N_k(Am+b,A\\Sigma A^{\\mathsf T}),\\qquad\n\\varphi_X(t)=\\exp\\left(i\\,t^{\\mathsf T}(Am+b)-\\tfrac12t^{\\mathsf T}A\\Sigma A^{\\mathsf T}t\\right).$$\n**固定步骤。** 写 $A$，算均值，再算协方差矩阵；确认联合高斯后，非对角块为零即可得相应子向量独立。同一高斯向量的各分量独立，当且仅当协方差矩阵对角。\n\n奇异协方差仍定义高斯分布，但没有整个空间上的 Lebesgue 密度。先算协方差即可解决模拟卷第 10 题，无须求逆矩阵或做二维换元。",
+      "fr": "**Définition.** Un vecteur est gaussien lorsque toute combinaison linéaire est normale, y compris de variance nulle. Des marginales normales ne suffisent pas. Des normales standard indépendantes forment un vecteur gaussien standard.\n\nSi $Z\\sim\\mathcal N_d(m,\\Sigma)$ et $X=AZ+b$,\n$$X\\sim\\mathcal N_k(Am+b,A\\Sigma A^{\\mathsf T}),\\qquad\n\\varphi_X(t)=\\exp\\left(i\\,t^{\\mathsf T}(Am+b)-\\tfrac12t^{\\mathsf T}A\\Sigma A^{\\mathsf T}t\\right).$$\n**Procédure.** Écrire $A$, calculer moyenne puis covariance, établir le caractère jointement gaussien, puis utiliser les blocs croisés nuls pour conclure à l’indépendance. Les composantes d’un même vecteur gaussien sont indépendantes si et seulement si sa covariance est diagonale.\n\nUne covariance singulière définit encore une loi gaussienne, mais sans densité de Lebesgue sur tout l’espace. Pour la question 10 du sujet blanc, le calcul de covariance suffit ; aucune inversion ni changement de variables bidimensionnel n’est nécessaire.",
+      "results": [
+        "10.32",
+        "12.29",
+        "12.31",
+        "12.33",
+        "12.39",
+        "12.43",
+        "12.50",
+        "12.52"
+      ],
+      "practice": "09:1.10"
+    },
+    {
+      "id": "convergence",
+      "zh_title": "四种收敛：按定义验证，不能互相混用",
+      "fr_title": "Quatre convergences : vérifier les définitions",
+      "tier": "core",
+      "refs": [
+        "10:1.1",
+        "10:1.3",
+        "10:1.4",
+        "10:1.5",
+        "10:1.7",
+        "10:1.8",
+        "10:1.9"
+      ],
+      "mock": [
+        11
+      ],
+      "zh": "**定义。** 几乎处处：除去一个固定零概率集后，$X_n(\\omega)\\to X(\\omega)$；依概率：每个 $\\varepsilon>0$，$\\PP(|X_n-X|>\\varepsilon)\\to0$；$L^p$（此处 $1\\le p<\\infty$）：$\\EE|X_n-X|^p\\to0$；依分布：$F_{X_n}(x)\\to F_X(x)$ 只要求在 $F_X$ 的连续点。$L^\\infty$ 用本质上确界，区别于逐点确界。\n\n**可用箭头。** $L^q\\Rightarrow L^p\\Rightarrow$ 依概率 $\\Rightarrow$ 依分布（$q\\ge p\\ge1$）；几乎处处 $\\Rightarrow$ 依概率；$L^\\infty\\Rightarrow$ 几乎处处。一般逆向不成立。依分布收敛到**常数**是例外：可推出依概率收敛。若 $\\sum_n\\PP(|X_n-X|>\\varepsilon)<\\infty$ 对每个 $\\varepsilon>0$ 成立，第一 Borel–Cantelli 引理给出几乎处处收敛，不需独立；第二引理需要独立事件。\n\n**题型模板。** 对 $X_n(u)=u^n$，先逐点，再求超水平集概率，再算 $\\int_0^1u^{np}du$，最后单独查一致收敛和 $L^\\infty$。尖峰 $n^a\\ind_{(0,n^{-b}]}$（$a,b>0$）有 $p$ 阶矩 $n^{ap-b}$，所以 $L^p\\to0$ 当且仅当 $ap<b$；虽几乎处处、依概率趋零，未必在 $L^p$ 中趋零。",
+      "fr": "**Définitions.** Presque sûrement : $X_n(\\omega)\\to X(\\omega)$ hors d’un ensemble négligeable fixé ; en probabilité : $\\PP(|X_n-X|>\\varepsilon)\\to0$ pour tout $\\varepsilon>0$ ; dans $L^p$ ($1\\le p<\\infty$ ici) : $\\EE|X_n-X|^p\\to0$ ; en loi : $F_{X_n}(x)\\to F_X(x)$ aux points de continuité de $F_X$. $L^\\infty$ utilise le supremum essentiel, à distinguer du supremum ponctuel.\n\n**Implications.** $L^q\\Rightarrow L^p\\Rightarrow$ probabilité $\\Rightarrow$ loi pour $q\\ge p\\ge1$ ; presque sûr $\\Rightarrow$ probabilité ; $L^\\infty\\Rightarrow$ presque sûr. Les réciproques sont fausses en général. Une limite en loi **constante** implique toutefois la convergence en probabilité. La sommabilité de $\\PP(|X_n-X|>\\varepsilon)$ pour chaque $\\varepsilon>0$ donne la convergence presque sûre par Borel–Cantelli I, sans indépendance ; Borel–Cantelli II exige des événements indépendants.\n\n**Méthode.** Pour $X_n(u)=u^n$, commencer point par point, calculer la probabilité de dépassement puis $\\int_0^1u^{np}du$, et étudier séparément l’uniforme et $L^\\infty$. Pour un pic $n^a\\ind_{(0,n^{-b}]}$, $a,b>0$, le moment d’ordre $p$ vaut $n^{ap-b}$ : convergence $L^p$ vers 0 exactement si $ap<b$, malgré la convergence presque sûre et en probabilité.",
+      "results": [
+        "13.9",
+        "13.16",
+        "13.20",
+        "13.22",
+        "13.23",
+        "13.24",
+        "13.25",
+        "13.26",
+        "13.constant"
+      ],
+      "practice": "10:1.4"
+    },
+    {
+      "id": "lln-clt",
+      "zh_title": "大数定律、TCL 与正态近似",
+      "fr_title": "LGN, TCL et approximation normale",
+      "tier": "core",
+      "refs": [
+        "10:1.2",
+        "10:1.6",
+        "10:1.9",
+        "10:1.10"
+      ],
+      "mock": [
+        3
+      ],
+      "zh": "**先查条件。** 对 i.i.d.、$\\EE|X_1|<\\infty$，强大数定律给 $\\bar X_n\\to m=\\EE X_1$ 几乎处处。若另有有限方差 $\\sigma^2$，$\\EE|\\bar X_n-m|^2=\\sigma^2/n$，故也在 $L^2$ 与依概率意义下收敛。不能只由 $L^2$ 收敛一般性地推出几乎处处收敛。\n\n若 $0<\\sigma^2<\\infty$，TCL 是\n$$\\frac{\\sqrt n(\\bar X_n-m)}{\\sigma}\n=\\frac{S_n-nm}{\\sigma\\sqrt n}\\ \\xrightarrow{\\mathcal L}\\ \\mathcal N(0,1).$$\n标准化时分母是和的标准差 $\\sigma\\sqrt n$，不是 $n\\sigma$。有了近似才能写 $\\PP(\\bar X_n\\le a)\\approx\\Phi(\\sqrt n(a-m)/\\sigma)$；这不是有限 $n$ 的严格误差保证。指数样本先认清率参数：$m=1/\\lambda,\\ \\sigma^2=1/\\lambda^2$。\n\n$\\sigma^2=0$ 时，$X_1=m$ 几乎处处；单独处理，不把 0 填进 TCL 分母。",
+      "fr": "**Hypothèses d’abord.** Pour des variables i.i.d. avec $\\EE|X_1|<\\infty$, la LGN forte donne $\\bar X_n\\to m=\\EE X_1$ presque sûrement. Si la variance $\\sigma^2$ est finie, $\\EE|\\bar X_n-m|^2=\\sigma^2/n$, d’où convergence $L^2$ et en probabilité. La convergence $L^2$ seule n’implique pas en général la convergence presque sûre.\n\nSi $0<\\sigma^2<\\infty$, le TCL s’écrit\n$$\\frac{\\sqrt n(\\bar X_n-m)}{\\sigma}\n=\\frac{S_n-nm}{\\sigma\\sqrt n}\\ \\xrightarrow{\\mathcal L}\\ \\mathcal N(0,1).$$\nLe dénominateur est l’écart type de la somme $\\sigma\\sqrt n$, pas $n\\sigma$. On en déduit l’approximation $\\PP(\\bar X_n\\le a)\\approx\\Phi(\\sqrt n(a-m)/\\sigma)$, sans garantie d’erreur finie fournie par ce seul théorème. Pour une exponentielle de taux $\\lambda$, $m=1/\\lambda$, $\\sigma^2=1/\\lambda^2$.\n\nSi $\\sigma^2=0$, alors $X_1=m$ presque sûrement ; traiter ce cas séparément au lieu de diviser par 0.",
+      "results": [
+        "9.75",
+        "9.83",
+        "9.85",
+        "13.31",
+        "13.33",
+        "13.38",
+        "13.46"
+      ],
+      "practice": "10:1.6"
+    },
+    {
+      "id": "bounds",
+      "zh_title": "期望、方差与 Chebyshev 控制误差",
+      "fr_title": "Espérance, variance et contrôle d’erreur",
+      "tier": "core",
+      "refs": [
+        "07:1.9",
+        "07:1.10",
+        "10:1.6",
+        "10:1.9",
+        "10:1.10",
+        "10:1.17",
+        "10:1.18",
+        "10:1.19"
+      ],
+      "mock": [
+        7,
+        9
+      ],
+      "zh": "**最常用公式。** $\\Var X=\\EE X^2-(\\EE X)^2$。对独立且平方可积的 $X_i$，$\\Var(\\sum a_iX_i)=\\sum a_i^2\\Var X_i$。Markov：$Y\\ge0$、$a>0$ 时 $\\PP(Y\\ge a)\\le\\EE Y/a$；对 $(X-\\EE X)^2$ 用 Markov 得 Chebyshev：\n$$\\PP(|X-\\EE X|\\ge\\varepsilon)\\le\\frac{\\Var X}{\\varepsilon^2}.$$\n若中心是目标 $m$ 而非 $\\EE X$，先写 $\\EE(X-m)^2=\\Var X+(\\EE X-m)^2$，不能漏掉偏差平方。\n\n**普通 TD 的基础应用。** 对 i.i.d. 平方可积样本，$\\EE\\bar X_n=m$、$\\Var(\\bar X_n)=\\sigma^2/n$。因此 $n\\ge\\sigma^2/(\\alpha\\varepsilon^2)$ 时，均值误差至少 $\\varepsilon$ 的概率不超过 $\\alpha$。未知 Bernoulli 参数可用 $p(1-p)\\le1/4$，得到 $n\\ge1/(4\\alpha\\varepsilon^2)$。这对应 TD10 1.17–1.19，不依赖已排除的 Kaoyan 题。\n\n**严格界与近似不同。** Chebyshev 给出有限样本保证；TCL 通常给更紧的近似，但仅凭 TCL 不能把近似写成严格概率界。",
+      "fr": "**Formules essentielles.** $\\Var X=\\EE X^2-(\\EE X)^2$. Si les $X_i$ sont indépendantes et de carré intégrable, $\\Var(\\sum a_iX_i)=\\sum a_i^2\\Var X_i$. Pour $Y\\ge0$ et $a>0$, Markov donne $\\PP(Y\\ge a)\\le\\EE Y/a$. Appliqué à $(X-\\EE X)^2$, il donne Chebyshev :\n$$\\PP(|X-\\EE X|\\ge\\varepsilon)\\le\\frac{\\Var X}{\\varepsilon^2}.$$\nSi l’on vise $m$ plutôt que $\\EE X$, utiliser $\\EE(X-m)^2=\\Var X+(\\EE X-m)^2$, sans oublier le biais.\n\n**Application dans les TD ordinaires.** Pour un échantillon i.i.d. de carré intégrable, $\\EE\\bar X_n=m$ et $\\Var(\\bar X_n)=\\sigma^2/n$. Le choix $n\\ge\\sigma^2/(\\alpha\\varepsilon^2)$ garantit une probabilité d’erreur au plus $\\alpha$. Pour Bernoulli avec paramètre inconnu, $p(1-p)\\le1/4$ donne $n\\ge1/(4\\alpha\\varepsilon^2)$. Références : TD10 1.17–1.19, indépendamment des exercices Kaoyan exclus.\n\n**Borne et approximation.** Chebyshev fournit une garantie finie. Le TCL donne souvent une approximation plus fine, mais sa seule convergence ne fournit pas une borne stricte à taille finie.",
+      "results": [
+        "9.48",
+        "9.55",
+        "9.59",
+        "9.63",
+        "9.64",
+        "9.65",
+        "9.108"
+      ],
+      "practice": "10:1.18"
+    }
+  ],
+  "deferred": [
+    {
+      "zh": "Cantor、概率生成函数的完整理论、Poisson 近似的完整证明",
+      "fr": "Construction de Cantor, théorie complète des fonctions génératrices, preuve de l’approximation de Poisson",
+      "reason": "这 40 题和模拟卷没有直接要求；优先记常见律与特征函数。",
+      "reason_fr": "Pas de demande directe dans les 40 exercices et le sujet blanc ; privilégier les lois usuelles et leurs fonctions caractéristiques.",
+      "results": [
+        "9.31",
+        "9.115",
+        "9.117"
+      ],
+      "proofs": [
+        "9.76"
+      ]
+    },
+    {
+      "zh": "Radon–Nikodym 构造条件期望、Hilbert 投影与正则条件分布的完整证明",
+      "fr": "Construction de l’espérance conditionnelle par Radon–Nikodym, projection hilbertienne et lois conditionnelles régulières",
+      "reason": "TD8 2.4、2.6 等属于理论补充；基础题更需要原子平均、条件密度和塔式公式。存在唯一性的陈述仍要知道。",
+      "reason_fr": "Les TD8 2.4 et 2.6 approfondissent la théorie. Le parcours de base utilise les atomes, les densités conditionnelles et la tour. Conserver l’énoncé d’existence et d’unicité.",
+      "refs": [
+        "08:2.4",
+        "08:2.6"
+      ],
+      "results": [
+        "9.40",
+        "11.9",
+        "11.32"
+      ],
+      "proofs": []
+    },
+    {
+      "zh": "谱分解构造高斯、一般高斯密度的完整推导、多维 Jacobien",
+      "fr": "Construction spectrale gaussienne, preuve générale de sa densité et jacobiens multidimensionnels",
+      "reason": "TD9 1.7 整题、1.6 的长密度计算和 1.10(5) 本轮暂缓；保留 1.6(3–4)、1.10(1–3) 的协方差与独立性。",
+      "reason_fr": "Différer TD9 1.7, le long calcul de densité de 1.6 et 1.10(5). Garder covariance et indépendance dans 1.6(3–4) et 1.10(1–3).",
+      "refs": [
+        "09:1.7",
+        "09:1.6",
+        "09:1.10"
+      ],
+      "results": [
+        "12.33",
+        "12.39"
+      ],
+      "proofs": [
+        "12.39"
+      ]
+    },
+    {
+      "zh": "同边缘不同耦合、构造不依概率收敛的反例",
+      "fr": "Couplages de mêmes marginales et contre-exemples à la convergence en probabilité",
+      "reason": "即使题号靠前，TD10 1.2(2–3)、1.8(3) 也超出本轮基本计算；保留 1.2(1) 的 TCL 与 1.8(1–2) 的高斯识别及 Lévy。",
+      "reason_fr": "Malgré leurs numéros précoces, TD10 1.2(2–3) et 1.8(3) dépassent ce parcours. Garder le TCL de 1.2(1) et l’identification gaussienne avec Lévy de 1.8(1–2).",
+      "refs": [
+        "10:1.2",
+        "10:1.8"
+      ],
+      "results": [],
+      "proofs": []
+    },
+    {
+      "zh": "无穷混合密度、奇偶概率技巧与专门的向量极限应用",
+      "fr": "Mélanges infinis, astuce de parité et limites vectorielles spécialisées",
+      "reason": "TD9 1.3(4) 暂缓，1.3(2) 的 φ(π) 奇偶技巧有余力再看。13.53 是 B 档而非高难，只因用途较专门放在第二轮；不要为它重证向量 Lévy。",
+      "reason_fr": "Différer TD9 1.3(4) ; réserver l’astuce de parité de 1.3(2) au temps restant. 13.53 est B, non difficile : son usage spécialisé justifie un second passage, sans redémontrer Lévy vectoriel.",
+      "refs": [
+        "09:1.3"
+      ],
+      "results": [
+        "13.51",
+        "13.52",
+        "13.55"
+      ],
+      "proofs": [
+        "13.53"
+      ]
+    }
+  ],
+  "proof_core": [
+    "9.29-I",
+    "9.29-II",
+    "9.38",
+    "9.57",
+    "9.70",
+    "9.108-I",
+    "9.108-II",
+    "10.16",
+    "12.12",
+    "12.29",
+    "13.9"
+  ],
+  "proof_next": [
+    "9.33",
+    "9.53",
+    "9.69",
+    "10.2",
+    "10.5",
+    "10.37",
+    "13.26",
+    "13.53"
+  ],
+  "mock": [
+    {
+      "n": 1,
+      "title": "转移公式 / Théorème de transfert",
+      "topic": "density",
+      "zh": "**要写条件。** 对 Borel 可测 $g$，若 $g\\ge0$，等式允许为 $+\\infty$；若 $\\EE|g(X)|<\\infty$，则为有限积分：\n$$\\EE[g(X)]=\\int_{\\RR}g(x)\\,P_X(dx).$$\n有密度时右边为 $\\int g(x)f_X(x)\\,dx$。此题要求陈述；完整证明在 9.57，先指标函数，再非负简单函数、单调收敛，最后正负部分。",
+      "fr": "**Préciser les hypothèses.** Pour $g$ borélienne non négative, l’égalité peut valoir $+\\infty$ ; si $\\EE|g(X)|<\\infty$, les intégrales sont finies :\n$$\\EE[g(X)]=\\int_{\\RR}g(x)\\,P_X(dx).$$\nAvec une densité, écrire $\\int g(x)f_X(x)\\,dx$. La question demande l’énoncé. Pour la preuve complète 9.57 : indicatrices, fonctions simples positives, convergence monotone, puis parties positive et négative."
+    },
+    {
+      "n": 2,
+      "title": "有限信息上的两值条件期望 / Deux valeurs conditionnelles",
+      "topic": "conditional",
+      "zh": "取等概率 $\\Omega=\\{1,2,3,4\\}$，$A=\\{1,2\\}$，$\\mathcal G=\\{\\varnothing,A,A^c,\\Omega\\}$，$X=(0,2,4,6)$。则\n$$\\EE(X\\mid\\mathcal G)=1\\ind_A+5\\ind_{A^c}.$$\n说明它在两个原子上常值，并逐个原子验证积分相同。只给两个平均数而不写随机变量与信息集不完整。",
+      "fr": "Prendre $\\Omega=\\{1,2,3,4\\}$ équiprobable, $A=\\{1,2\\}$, $\\mathcal G=\\{\\varnothing,A,A^c,\\Omega\\}$ et $X=(0,2,4,6)$. Alors\n$$\\EE(X\\mid\\mathcal G)=1\\ind_A+5\\ind_{A^c}.$$\nLa variable est constante sur chaque atome ; ses intégrales coïncident avec celles de $X$ sur chaque atome. Deux moyennes sans la variable et la tribu ne suffisent pas."
+    },
+    {
+      "n": 3,
+      "title": "TCL 的精确标准化 / Normalisation du TCL",
+      "topic": "lln-clt",
+      "zh": "写清 $X_i$ i.i.d.，$m=\\EE X_1$，$0<\\sigma^2=\\Var X_1<\\infty$，再写 $(S_n-nm)/(\\sigma\\sqrt n)\\xrightarrow{\\mathcal L}\\mathcal N(0,1)$。不是几乎处处收敛，也不是不标准化的 $S_n$ 趋于标准正态。",
+      "fr": "Énoncer : $X_i$ i.i.d., $m=\\EE X_1$, $0<\\sigma^2=\\Var X_1<\\infty$, puis $(S_n-nm)/(\\sigma\\sqrt n)\\xrightarrow{\\mathcal L}\\mathcal N(0,1)$. Il s’agit d’une convergence en loi, avec centrage et normalisation."
+    },
+    {
+      "n": 4,
+      "title": "密度构造概率 / Construire une probabilité par densité",
+      "topic": "density",
+      "zh": "$\\mu(A)=\\int\\ind_Af$ 非负且 $\\mu(\\varnothing)=0$；$\\mu(\\RR)=1$。对两两不交 $A_n$，$\\sum_{k=1}^n\\ind_{A_k}f$ 非负递增到 $\\ind_{\\cup A_k}f$。单调收敛给出 $\\mu(\\cup_nA_n)=\\sum_n\\mu(A_n)$。必须说出可测性、非负性及单调收敛，不能直接把可数和搬进积分而不说明依据。",
+      "fr": "$\\mu(A)=\\int\\ind_Af$ est positive, $\\mu(\\varnothing)=0$ et $\\mu(\\RR)=1$. Pour des $A_n$ disjoints, $\\sum_{k=1}^n\\ind_{A_k}f$ croît vers $\\ind_{\\cup A_k}f$. La convergence monotone donne $\\mu(\\cup_nA_n)=\\sum_n\\mu(A_n)$. Mentionner mesurabilité, positivité et convergence monotone justifie le passage à la somme infinie."
+    },
+    {
+      "n": 5,
+      "title": "密度与独立性的双向证明 / Deux sens du critère",
+      "topic": "independence",
+      "zh": "**分解推出独立。** 对任意 Borel $A,B$，Tonelli 给 $\\int_{A\\times B}f_X(x)f_Y(y)\\,dx\\,dy=P_X(A)P_Y(B)$。\n\n**独立推出分解。** 由 $f_Xf_Y$ 定义的概率测度与联合律在所有 Borel 矩形上相同。矩形构成生成 $\\mathcal B(\\RR^2)$ 的 π-系统，有限测度唯一性推出两测度相同；再由密度唯一性得 $f_{X,Y}=f_Xf_Y$ Lebesgue 几乎处处。此处**不能**只写“独立显然密度相乘”；要保留矩形上的唯一性这一步。",
+      "fr": "**Factorisation vers indépendance.** Pour tous boréliens $A,B$, Tonelli donne $\\int_{A\\times B}f_X(x)f_Y(y)\\,dx\\,dy=P_X(A)P_Y(B)$.\n\n**Indépendance vers factorisation.** La probabilité de densité $f_Xf_Y$ et la loi jointe coïncident sur les rectangles boréliens. Ces rectangles forment un π-système engendrant $\\mathcal B(\\RR^2)$ ; l’unicité des mesures finies donne l’égalité des mesures. L’unicité de la densité donne ensuite $f_{X,Y}=f_Xf_Y$ presque partout pour Lebesgue. Ne pas remplacer ce sens par une simple affirmation."
+    },
+    {
+      "n": 6,
+      "title": "跨零平方：必须分段 / Carré sur un intervalle traversant 0",
+      "topic": "density",
+      "zh": "$X\\sim\\mathcal U([-1,3])$，$Y=X^2$ 的取值域为 $[0,9]$。\n$$F_Y(y)=\\begin{cases}0&y<0,\\\\ \\sqrt y/2&0\\le y\\le1,\\\\(1+\\sqrt y)/4&1<y<9,\\\\1&y\\ge9.\\end{cases}$$\n$$f_Y(y)=\\frac{\\ind_{(0,1)}(y)}{4\\sqrt y}+\\frac{\\ind_{(1,9)}(y)}{8\\sqrt y},\\qquad \\PP(Y\\le4)=\\frac34.$$\n在 $y=1$ 处，两条公式衔接。端点上的密度取值不影响分布；不要漏掉 $[0,1]$ 的负根分支。",
+      "fr": "Pour $X\\sim\\mathcal U([-1,3])$, $Y=X^2$ prend ses valeurs dans $[0,9]$.\n$$F_Y(y)=\\begin{cases}0&y<0,\\\\ \\sqrt y/2&0\\le y\\le1,\\\\(1+\\sqrt y)/4&1<y<9,\\\\1&y\\ge9.\\end{cases}$$\n$$f_Y(y)=\\frac{\\ind_{(0,1)}(y)}{4\\sqrt y}+\\frac{\\ind_{(1,9)}(y)}{8\\sqrt y},\\qquad \\PP(Y\\le4)=\\frac34.$$\nLes expressions se raccordent en 1. Les valeurs de la densité aux bornes sont arbitraires ; la branche négative intervient pour $0<y<1$."
+    },
+    {
+      "n": 7,
+      "title": "二维离散表 / Tableau discret",
+      "topic": "independence",
+      "zh": "按原题的四格概率 $(0,0):0.15$、$(0,1):0.35$、$(1,0):0.25$、$(1,1):0.25$：\n$$\\PP(X=1)=\\tfrac12,\\quad \\PP(Y=1)=\\tfrac35,\\quad \\EE(XY)=\\tfrac14,\\quad \\Cov(X,Y)=-\\tfrac1{20}.$$\n故不独立；也可用 $\\PP(X=0,Y=0)=0.15\\ne0.5\\times0.4$。不要颠倒表格的行列。",
+      "fr": "Avec les masses $(0,0):0.15$, $(0,1):0.35$, $(1,0):0.25$, $(1,1):0.25$ :\n$$\\PP(X=1)=\\tfrac12,\\quad \\PP(Y=1)=\\tfrac35,\\quad \\EE(XY)=\\tfrac14,\\quad \\Cov(X,Y)=-\\tfrac1{20}.$$\nLes variables ne sont pas indépendantes. On peut aussi comparer $0.15$ à $0.5\\times0.4$. Respecter l’ordre des coordonnées."
+    },
+    {
+      "n": 8,
+      "title": "联合密度到条件密度 / De la loi jointe au conditionnement",
+      "topic": "conditional",
+      "zh": "对 $f_{X,Y}=c(2x+y)\\ind_{[0,1]^2}$，总积分为 $3c/2$，故 $c=2/3$。当 $0<x<1$，\n$$f_X(x)=\\frac{4x+1}{3},\\qquad\nf_{Y\\mid X=x}(y)=\\frac{2x+y}{2x+1/2}\\ind_{[0,1]}(y),\\qquad\n\\EE(Y\\mid X=x)=\\frac{x+1/3}{2x+1/2}.$$\n先归一化再求条件密度；分母取 $f_X$，不要错用 $f_Y$。",
+      "fr": "Pour $f_{X,Y}=c(2x+y)\\ind_{[0,1]^2}$, l’intégrale vaut $3c/2$, donc $c=2/3$. Pour $0<x<1$,\n$$f_X(x)=\\frac{4x+1}{3},\\qquad\nf_{Y\\mid X=x}(y)=\\frac{2x+y}{2x+1/2}\\ind_{[0,1]}(y),\\qquad\n\\EE(Y\\mid X=x)=\\frac{x+1/3}{2x+1/2}.$$\nNormaliser d’abord ; conditionner par $X=x$ exige le dénominateur $f_X(x)$."
+    },
+    {
+      "n": 9,
+      "title": "原子＋连续部分 / Atome et partie continue",
+      "topic": "characteristic",
+      "zh": "$B\\sim\\mathrm{Bernoulli}(3/5)$ 与 $U\\sim\\mathcal U([-1,2])$ 独立，$X=BU$：\n$$P_X=\\tfrac25\\delta_0+\\tfrac15\\ind_{[-1,2]}(x)\\,dx,\\qquad \\PP(X=0)=\\tfrac25.$$\n$$\\varphi_X(t)=\\tfrac25+\\frac{e^{2it}-e^{-it}}{5it}\\ (t\\ne0),\\qquad \\varphi_X(0)=1,\\qquad \\EE X=\\tfrac3{10}.$$\n连续部分的密度积分为 $3/5$，加原子才是 1。$U=0$ 的概率为 0，不额外增加原子。",
+      "fr": "Si $B\\sim\\mathrm{Bernoulli}(3/5)$ et $U\\sim\\mathcal U([-1,2])$ sont indépendantes, $X=BU$ vérifie :\n$$P_X=\\tfrac25\\delta_0+\\tfrac15\\ind_{[-1,2]}(x)\\,dx,\\qquad \\PP(X=0)=\\tfrac25.$$\n$$\\varphi_X(t)=\\tfrac25+\\frac{e^{2it}-e^{-it}}{5it}\\ (t\\ne0),\\qquad \\varphi_X(0)=1,\\qquad \\EE X=\\tfrac3{10}.$$\nLa partie continue a une masse $3/5$ ; l’atome complète à 1. L’événement $U=0$ est négligeable."
+    },
+    {
+      "n": 10,
+      "title": "高斯＋协方差为零 / Gaussianité et covariance nulle",
+      "topic": "gaussian",
+      "zh": "$A=\\begin{pmatrix}1&2\\\\2&-1\\end{pmatrix}$，$X=AZ$，故 $\\EE X=0$ 且\n$$\\Sigma_X=AA^{\\mathsf T}=\\begin{pmatrix}5&0\\\\0&5\\end{pmatrix}.$$\n$X$ 是标准高斯向量的线性像，故联合高斯；两分量协方差为 0，因此独立，且各为 $\\mathcal N(0,5)$。必须补“联合高斯”这一依据。",
+      "fr": "Avec $A=\\begin{pmatrix}1&2\\\\2&-1\\end{pmatrix}$ et $X=AZ$, $\\EE X=0$ et\n$$\\Sigma_X=AA^{\\mathsf T}=\\begin{pmatrix}5&0\\\\0&5\\end{pmatrix}.$$\nL’image linéaire du vecteur gaussien standard est jointement gaussienne. Ses deux composantes décorrélées sont donc indépendantes, chacune de loi $\\mathcal N(0,5)$. Citer explicitement la gaussianité jointe."
+    },
+    {
+      "n": 11,
+      "title": "uⁿ 的五项判断 / Les convergences de uⁿ",
+      "topic": "convergence",
+      "zh": "逐点极限是 $g(u)=0$（$u<1$）、$g(1)=1$。因此 $X_n\\to0$ 几乎处处，也逐点趋于 $g$。不在 $[0,1]$ 上一致收敛到 $g$，因为 $\\sup|X_n-g|=1$。\n\n对 $0<\\varepsilon<1$，\n$$\\PP(X_n>\\varepsilon)=1-\\varepsilon^{1/n}\\to0,\\qquad \\EE|X_n|^p=\\frac1{np+1}\\to0.$$\n所以依概率、在每个有限 $p\\ge1$ 的 $L^p$ 中趋于 0；$L^\\infty$ 本质上确界仍为 1，故不趋于 0。点 $u=1$ 不影响几乎处处或积分，却影响逐点极限；靠近 1 的正测度区域也使 $L^\\infty$ 失败。",
+      "fr": "La limite ponctuelle est $g(u)=0$ pour $u<1$ et $g(1)=1$. Ainsi $X_n\\to0$ presque sûrement et $X_n\\to g$ point par point. La convergence vers $g$ n’est pas uniforme sur $[0,1]$ : $\\sup|X_n-g|=1$.\n\nPour $0<\\varepsilon<1$,\n$$\\PP(X_n>\\varepsilon)=1-\\varepsilon^{1/n}\\to0,\\qquad \\EE|X_n|^p=\\frac1{np+1}\\to0.$$\nIl y a convergence en probabilité et dans chaque $L^p$ fini, $p\\ge1$, vers 0. Le supremum essentiel vaut encore 1, donc pas de convergence $L^\\infty$. Le point 1 change la limite ponctuelle, sans changer la limite presque sûre ; son voisinage de mesure positive empêche aussi $L^\\infty$."
+    }
+  ],
+  "proof_assessment": [
+    {
+      "key": "9.29-I",
+      "difficulty": "A",
+      "tier": "core",
+      "tools": "事件嵌套与概率的单调连续性，按性质逐项验证。",
+      "tools_fr": "Événements emboîtés et continuité monotone de la probabilité.",
+      "reason": "CDF 与取值变换的基础；证明只用一套事件方法。",
+      "reason_fr": "Fondement des répartitions et transformations ; une même méthode d’événements.",
+      "refs": [
+        "07:1.4",
+        "07:1.6",
+        "10:1.4"
+      ],
+      "evidence": "结论反复使用；不把应用次数算成完整证明被考次数。",
+      "evidence_fr": "Résultat récurrent ; ce ne sont pas des demandes de preuve complète."
+    },
+    {
+      "key": "9.29-II",
+      "difficulty": "A",
+      "tier": "core",
+      "tools": "从下连续性给左极限，再做一次概率相减得到跳跃。",
+      "tools_fr": "Continuité croissante, puis différence de deux probabilités.",
+      "reason": "混合律中辨认原子，承接 9.29(I)，新增负担小。",
+      "reason_fr": "Repérer les atomes des lois mixtes ; prolongement court de 9.29(I).",
+      "refs": [
+        "09:1.2",
+        "09:1.9"
+      ],
+      "evidence": "原子判断出现；完整证明不是这些题的直接要求。",
+      "evidence_fr": "Repérage d’atomes ; la preuve complète n’est pas directement demandée."
+    },
+    {
+      "key": "9.33",
+      "difficulty": "B",
+      "tier": "next",
+      "tools": "半直线生成 Borel 集，再用 π–λ / 有限测度唯一性。",
+      "tools_fr": "Demi-droites génératrices, puis unicité des mesures finies.",
+      "reason": "可迁移到 10.5、10.16；先掌握唯一性的用法，不重证一般 π–λ 定理。",
+      "reason_fr": "Transférable à 10.5 et 10.16 ; utiliser l’unicité sans redémontrer le théorème général.",
+      "refs": [
+        "07:1.4"
+      ],
+      "evidence": "作为辨认分布的后台工具；基础题很少要求独立重证。",
+      "evidence_fr": "Outil de caractérisation ; rarement redémontré séparément dans la base."
+    },
+    {
+      "key": "9.53",
+      "difficulty": "A",
+      "tier": "next",
+      "tools": "写成超水平集指示函数积分；一次 Tonelli。",
+      "tools_fr": "Intégrale d’indicatrices de niveaux, puis Tonelli.",
+      "reason": "尾概率求期望有用，但本轮主线更多直接积分；有余力再补。",
+      "reason_fr": "Utile pour les moments par les queues ; l’intégration directe suffit souvent ici.",
+      "refs": [
+        "07:2.1",
+        "10:1.12"
+      ],
+      "evidence": "列的是可使用尾积分的普通部分题，不是完整证明出现次数。",
+      "evidence_fr": "Exercices ordinaires où la formule des queues est applicable, pas des preuves complètes."
+    },
+    {
+      "key": "9.38",
+      "difficulty": "A",
+      "tier": "core",
+      "tools": "非负性、总质量 1、单调收敛给可数可加性。",
+      "tools_fr": "Positivité, masse 1 et additivité par convergence monotone.",
+      "reason": "密度归一化与构造概率的基础，短且易复用；不靠模拟卷入选。",
+      "reason_fr": "Fondement des densités ; preuve courte et réutilisable, retenue sans dépendre du sujet blanc.",
+      "refs": [
+        "07:1.1",
+        "07:1.3",
+        "08:1.2",
+        "09:1.2"
+      ],
+      "evidence": "基础题频繁使用密度条件；其完整证明是同一基础模板。",
+      "evidence_fr": "Conditions d’une densité fréquemment utilisées ; preuve du même schéma fondamental."
+    },
+    {
+      "key": "9.57",
+      "difficulty": "B",
+      "tier": "core",
+      "tools": "指标函数→简单函数→非负极限→正负部分，四阶段近似。",
+      "tools_fr": "Indicatrices, fonctions simples, limite positive, parties positive et négative.",
+      "reason": "期望、矩、密度计算的共用原理；近似链在后续证明中反复复用。",
+      "reason_fr": "Principe commun aux espérances et moments ; chaîne d’approximation réutilisable.",
+      "refs": [
+        "07:1.7",
+        "07:1.10",
+        "08:1.2",
+        "09:1.1",
+        "10:1.7"
+      ],
+      "evidence": "结论反复使用；证明模板可迁移到积分公式。",
+      "evidence_fr": "Résultat récurrent ; schéma de preuve transférable aux formules d’intégration."
+    },
+    {
+      "key": "9.69",
+      "difficulty": "B",
+      "tier": "next",
+      "tools": "需先掌握凸函数支持直线，再取期望；不是纯代数。",
+      "tools_fr": "Droite d’appui d’une fonction convexe, puis espérance.",
+      "reason": "Jensen 有用，但这份一般支持直线证明在基础样本中复现较少。",
+      "reason_fr": "Jensen est utile, mais la preuve générale par droite d’appui est peu récurrente ici.",
+      "refs": [
+        "08:1.10"
+      ],
+      "evidence": "题目检验条件 Jensen；与此处一般证明相关但不相同。",
+      "evidence_fr": "L’exercice vérifie Jensen conditionnelle ; il ne demande pas cette preuve générale."
+    },
+    {
+      "key": "9.70",
+      "difficulty": "B",
+      "tier": "core",
+      "tools": "共同零集、控制函数、对 2Y−|Xn−X| 用 Fatou。",
+      "tools_fr": "Ensemble négligeable commun, domination et Fatou sur 2Y−|Xn−X|.",
+      "reason": "有界序列的 Lp 收敛、交换极限和期望，以及特征函数连续性共用。",
+      "reason_fr": "Commun aux convergences Lp bornées et aux passages limite–espérance.",
+      "refs": [
+        "09:1.2",
+        "10:1.4",
+        "10:1.9",
+        "10:1.10"
+      ],
+      "evidence": "基础方法反复可用；Fatou 这一完整证明技巧需另外学会。",
+      "evidence_fr": "Outil réutilisable ; l’astuce de preuve par Fatou s’apprend séparément."
+    },
+    {
+      "key": "9.76",
+      "difficulty": "A",
+      "tier": "defer",
+      "tools": "固定 k 后拆成有限乘积和指数极限；计算型短证。",
+      "tools_fr": "À k fixé, produit fini et limite exponentielle.",
+      "reason": "难度低，但前十题和非 Kaoyan 模拟部分没有 Poisson 近似任务，时间不足暂缓。",
+      "reason_fr": "Facile, mais aucune tâche d’approximation de Poisson dans l’échantillon principal retenu.",
+      "refs": [],
+      "evidence": "低复现，不等于高难；Poisson 分布本身与这个近似证明要区分。",
+      "evidence_fr": "Faible récurrence, non difficulté élevée ; distinguer loi de Poisson et preuve d’approximation."
+    },
+    {
+      "key": "9.108-I",
+      "difficulty": "B",
+      "tier": "core",
+      "tools": "先用 Tonelli 控制绝对值证明可积，再用 Fubini 分解。",
+      "tools_fr": "Tonelli pour l’intégrabilité absolue, puis factorisation par Fubini.",
+      "reason": "独立乘积、协方差和和的方差的共同基础。",
+      "reason_fr": "Base des produits indépendants, covariances et variances de sommes.",
+      "refs": [
+        "07:1.10",
+        "08:1.9",
+        "09:1.3"
+      ],
+      "evidence": "TD7 1.10 直接练同类推导；其他题复用结论。",
+      "evidence_fr": "TD7 1.10 entraîne directement la dérivation ; ailleurs, le résultat est réutilisé."
+    },
+    {
+      "key": "9.108-II",
+      "difficulty": "A",
+      "tier": "core",
+      "tools": "展开平方，再由独立性消掉协方差。",
+      "tools_fr": "Développer le carré et annuler la covariance par indépendance.",
+      "reason": "样本均值、Chebyshev、TCL 标准化前的方差计算都要用。",
+      "reason_fr": "Variance des moyennes, Chebyshev et normalisation avant TCL.",
+      "refs": [
+        "07:1.9",
+        "07:1.11",
+        "09:1.3",
+        "10:1.6",
+        "10:1.9",
+        "10:1.10"
+      ],
+      "evidence": "TD7 1.11 直接要求同类证明；多处计算复用。",
+      "evidence_fr": "TD7 1.11 demande la preuve correspondante ; nombreux réemplois en calcul."
+    },
+    {
+      "key": "10.2",
+      "difficulty": "A",
+      "tier": "next",
+      "tools": "连续投影与 Borel 矩形的原像；一条生成族判据。",
+      "tools_fr": "Projections et préimages des rectangles ; critère de mesurabilité.",
+      "reason": "概念基础但通常只需简短说明可测，完整双向证明收益次于计算主线。",
+      "reason_fr": "Fondamental, mais une justification courte suffit souvent aux calculs.",
+      "refs": [
+        "07:1.4"
+      ],
+      "evidence": "出现的是具体向量的可测性，不是整份一般定理证明。",
+      "evidence_fr": "Mesurabilité d’un vecteur concret, pas redémonstration générale complète."
+    },
+    {
+      "key": "10.5",
+      "difficulty": "B",
+      "tier": "next",
+      "tools": "多维下半矩形生成 Borel 集，再用有限测度唯一性。",
+      "tools_fr": "Rectangles inférieurs générateurs et unicité des mesures finies.",
+      "reason": "与 9.33 同一模板；无需单独死背第二套论证。",
+      "reason_fr": "Même schéma que 9.33 ; ne pas mémoriser une seconde mécanique.",
+      "refs": [
+        "07:1.4",
+        "07:1.6"
+      ],
+      "evidence": "联合 CDF 用于比较分布；完整唯一性证明较少单独出现。",
+      "evidence_fr": "CDF jointe pour comparer des lois ; preuve d’unicité rarement isolée."
+    },
+    {
+      "key": "10.16",
+      "difficulty": "B",
+      "tier": "core",
+      "tools": "双向论证：Tonelli、矩形上的测度唯一性、密度 a.e. 唯一性。",
+      "tools_fr": "Deux sens : Tonelli, unicité sur rectangles, unicité p.p. de la densité.",
+      "reason": "独立性判定贯穿联合表、密度和高斯题；工具重要且证明可控。",
+      "reason_fr": "Critère central d’indépendance dans les tableaux, densités et calculs gaussiens.",
+      "refs": [
+        "07:1.1",
+        "07:1.3",
+        "07:1.5",
+        "07:1.7",
+        "09:1.6"
+      ],
+      "evidence": "基础题反复用分解判据；优先级不由模拟卷题号决定。",
+      "evidence_fr": "Critère de factorisation récurrent ; priorité indépendante du sujet blanc."
+    },
+    {
+      "key": "10.37",
+      "difficulty": "B",
+      "tier": "next",
+      "tools": "转移公式后做二维线性换元；Jacobian 为 1，再用 Tonelli。",
+      "tools_fr": "Transfert, changement linéaire de jacobien 1, puis Tonelli.",
+      "reason": "独立和有实用价值，但基础卷未集中要求一般卷积的完整推导。",
+      "reason_fr": "Utile pour les sommes indépendantes, mais dérivation générale moins centrale ici.",
+      "refs": [
+        "07:1.8",
+        "07:2.10",
+        "07:2.12"
+      ],
+      "evidence": "1.8 是离散类比；2.10、2.12 为普通部分的连续卷积应用。",
+      "evidence_fr": "1.8 est l’analogue discret ; 2.10 et 2.12 appliquent la convolution continue."
+    },
+    {
+      "key": "12.12",
+      "difficulty": "A",
+      "tier": "core",
+      "tools": "模恒为 1 的控制收敛，加三角不等式与仿射代入。",
+      "tools_fr": "Domination par 1, inégalité triangulaire et substitution affine.",
+      "reason": "短证多用：连续性、检查 t=0、识别仿射和混合律。",
+      "reason_fr": "Preuve courte, utile pour continuité, valeur en 0 et transformations affines.",
+      "refs": [
+        "09:1.1",
+        "09:1.2",
+        "09:1.8",
+        "09:1.9"
+      ],
+      "evidence": "1.1 直接验证基本性质；后续题反复复用。",
+      "evidence_fr": "1.1 vérifie directement les propriétés ; réemplois dans les suivants."
+    },
+    {
+      "key": "12.29",
+      "difficulty": "A",
+      "tier": "core",
+      "tools": "令 Y=tᵀX，一维正态特征函数在 1 处求值。",
+      "tools_fr": "Poser Y=tᵀX et évaluer sa fonction caractéristique en 1.",
+      "reason": "高斯线性组合与参数识别的最低成本证明。",
+      "reason_fr": "Preuve à faible coût pour les combinaisons gaussiennes et leurs paramètres.",
+      "refs": [
+        "09:1.5",
+        "09:1.6",
+        "09:1.10",
+        "10:1.8"
+      ],
+      "evidence": "反复计算同一类高斯特征函数；一维公式和向量唯一性按已知使用。",
+      "evidence_fr": "Calculs gaussiens récurrents ; formule scalaire et unicité vectorielle admises comme outils."
+    },
+    {
+      "key": "12.39",
+      "difficulty": "C",
+      "tier": "defer",
+      "tools": "需高斯构造、矩阵分解、一般多维 Jacobian、二次型和行列式共同配合。",
+      "tools_fr": "Construction gaussienne, factorisation matricielle, jacobien multidimensionnel, forme quadratique et déterminants.",
+      "reason": "完整证明跨越工具最多，按要求本轮放弃；密度公式与非退化条件可另作会用知识。",
+      "reason_fr": "Preuve cumulant le plus d’outils, abandonnée ici ; formule et non-dégénérescence restent des connaissances applicables.",
+      "refs": [
+        "09:1.6",
+        "09:1.10"
+      ],
+      "evidence": "相关题可用协方差或公式完成；它们不是都要求一般密度证明。",
+      "evidence_fr": "Les exercices associés se traitent souvent par covariance ou formule, sans preuve générale."
+    },
+    {
+      "key": "13.9",
+      "difficulty": "B",
+      "tier": "core",
+      "tools": "第一引理 A：并集上界＋级数尾项；第二引理 B：独立乘积＋指数上界＋补集。",
+      "tools_fr": "Lemme I : A, union et reste de série ; lemme II : B, produit indépendant, exponentielle et complément.",
+      "reason": "基础题优先会第一引理的短证；第二引理可随后补，不能漏独立条件。",
+      "reason_fr": "Priorité au premier lemme ; compléter ensuite le second sans oublier l’indépendance.",
+      "refs": [
+        "10:1.3",
+        "10:1.14",
+        "10:1.24"
+      ],
+      "evidence": "1.3 直接用第一引理；1.14、1.24 在普通第一部分补充两个引理的边界。",
+      "evidence_fr": "1.3 utilise le premier lemme ; 1.14 et 1.24 complètent leurs conditions dans la partie ordinaire."
+    },
+    {
+      "key": "13.26",
+      "difficulty": "B",
+      "tier": "next",
+      "tools": "事件夹逼、上下极限、先 n→∞ 再 ε→0，且需连续点。",
+      "tools_fr": "Encadrement d’événements, liminf/limsup, puis limites n et ε aux points continus.",
+      "reason": "收敛箭头要会用；完整 CDF 夹逼证明是中档第二轮，不因结论常用就一律先背。",
+      "reason_fr": "Implication à savoir appliquer ; la preuve complète par encadrement vient au second passage.",
+      "refs": [
+        "10:1.1",
+        "10:1.4",
+        "10:1.7"
+      ],
+      "evidence": "题中复用依概率⇒依分布的结论，并不反复要求完整夹逼证明。",
+      "evidence_fr": "L’implication est réutilisée, pas sa preuve complète à chaque exercice."
+    },
+    {
+      "key": "13.53",
+      "difficulty": "B",
+      "tier": "next",
+      "tools": "高斯特征函数逐点极限，再调用向量 Lévy；不需重新证明 Lévy。",
+      "tools_fr": "Limite ponctuelle des fonctions caractéristiques gaussiennes, puis Lévy vectoriel.",
+      "reason": "证明不算高难，但在基础到中档样本中用途更专门，放第二轮。",
+      "reason_fr": "Preuve non classée difficile, mais usage plus spécialisé dans cet échantillon.",
+      "refs": [
+        "10:1.5",
+        "10:1.23"
+      ],
+      "evidence": "普通第一部分的向量高斯极限；不要把向量 Lévy 的长证明算进本证明。",
+      "evidence_fr": "Limites gaussiennes de la première partie ; sans inclure la preuve générale de Lévy."
+    }
+  ]
+}

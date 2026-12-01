@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "1.7.0",
-  "updated": "2026-10-11",
+  "version": "1.8.0",
+  "updated": "2026-12-01",
   "title": "测量理论",
   "subtitle": "Théorie de la mesure",
   "semester": "2026–2027 · Semestre 7",
@@ -250,10 +250,52 @@
       "kind": "期末复习资料",
       "fr_label": "Programme des démonstrations à connaître",
       "fr_kind": "Révision de probabilités"
+    },
+    "final-td07": {
+      "path": "origin/概率论期末/td/TD07_FR_vecteurs-aleatoires_corrige.pdf",
+      "label": "TD7 题解",
+      "fr_label": "TD7 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "pages": 39
+    },
+    "final-td08": {
+      "path": "origin/概率论期末/td/TD08_FR_conditionnement-et-regression_correction.pdf",
+      "label": "TD8 题解",
+      "fr_label": "TD8 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "pages": 41
+    },
+    "final-td09": {
+      "path": "origin/概率论期末/td/TD09_FR_fonctions-caracteristiques-et-vecteurs-gaussiens_correction.pdf",
+      "label": "TD9 题解",
+      "fr_label": "TD9 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "pages": 27
+    },
+    "final-td10": {
+      "path": "origin/概率论期末/td/TD10_FR_convergences-LGN-TCL_corrige.pdf",
+      "label": "TD10 题解",
+      "fr_label": "TD10 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "pages": 28
+    },
+    "final-mock": {
+      "path": "origin/概率论期末/DS_Blanc_Proba_4A_Selection_5_FR.pdf",
+      "label": "概率论期末模拟卷（工作版）",
+      "fr_label": "Sujet blanc de probabilités — version de travail",
+      "kind": "模拟卷",
+      "fr_kind": "Sujet blanc",
+      "pages": 2
     }
   },
   "roadmap": [],
   "release_notes": [
+    "期末冲刺：按难度、TD 实用性和复现独立评估 21 份证明，加入八类中法方法与模拟卷 A–C 自测；Kaoyan 排除。",
+    "根据 TD7–TD10 和两页模拟卷加入八类中法对照冲刺方法、逐题答案要点，并标记 90 条陈述与 21 份证明的优先级。",
     "逐条标注官方 DS 清单的全部 100 个知识陈述；每条标注带编号、官方 PDF 页码和独立 DS 复习册链接。",
     "补齐区间长度、σ-代数的交、Rn 上的 Lebesgue 测度、一般测度零测集、集合上/下极限可测性 5 张基础卡片；同时补全相关已有定义和性质。",
     "第 7、8 章清单内容标为仅要求知识陈述；15 个指定证明另有链接，卡片中的其余扩展不会自动标为必考。",
@@ -263,6 +305,8 @@
   "scope_note": "本版整合 W1–W3、W4 上传的 157 页全学期课程手册及 25 页 CM04 幻灯片，覆盖 13 个主题。CM04 的课堂重点是多重积分；“W4 手册”表示资料来源，不表示后续章节已经授课。",
   "coverage_fr": "W1 · W2 · W3 · Manuel W4 et CM04 · Programme DS",
   "release_notes_fr": [
+    "Révision : difficulté et utilité dans les TD pour les 21 preuves, huit méthodes bilingues et autoévaluation A–C ; Kaoyan exclu.",
+    "Priorités tirées des TD7–TD10 et du sujet blanc : huit méthodes bilingues, réponses commentées et repères sur les 90 résultats et 21 preuves.",
     "Les 100 énoncés officiels du DS sont repérés par leur numéro, leur page source et un lien vers le livret DS.",
     "Cinq fiches fondamentales sont ajoutées : longueur d’un intervalle, intersection de tribus, mesure de Lebesgue sur Rn, ensembles négligeables pour une mesure et mesurabilité des limites d’ensembles.",
     "Les chapitres 7 et 8 portent sur les énoncés uniquement. Les 15 preuves exigibles ont des liens distincts ; les compléments des fiches ne sont pas automatiquement exigibles.",

@@ -1,6 +1,12 @@
 # 测量理论知识整合：维护说明
 
-当前版本：**v1.7.0 · 2026-10-11**。阅读入口：[GitHub Pages 在线阅读](https://n1cola5f.github.io/theorie-mesure/reader/)。源文件与原 PDF：[GitHub 仓库](https://github.com/N1cola5F/theorie-mesure)。本地 [v1.5.1 单文件版](../测量理论_知识整合_按需加载.html)、[v1.5.0 完整备份](../测量理论_知识整合_v1.5.0_备份.html) 与 [旧入口](../测量理论_知识整合.html) 继续保留。
+当前增量：**v1.8.0 · 2026-12-01**。期末汇总增加「TD 冲刺重点」，先按 A/B/C 难度逐份评估 21 个证明块，再按普通 TD 的实用性、复现和基础作用标注优先级。模拟卷仅参考 A–C 的题型，Kaoyan（TD 第四部分、模拟卷 D）不考，已排除。
+
+内容源为 `content/final-sprint.json`；`td-evidence.json` 记录四份 TD 与模拟卷的原路径、SHA-256、页数、题号和页码。`td_priority.py` 验证来源并生成对照正文、难度表与独立优先标记。它区分“完整证明直接被要求”和“结论在题目中被应用”，不由模拟卷具体证明题号决定优先级。
+
+仅更新这部分 HTML/MathML 时运行 `python 知识整合/refresh_final_web.py`，保留既有课程矢量片段。新增公式仍经 KaTeX 预编译为可随字号缩放的 MathML；不以截图替代文字。通过显示范围和证明难度两个筛选器控制阅读；默认排除 C，原清单仍可核对。以下旧版范围与历史说明保留。
+
+历史基线：**v1.7.0 · 2026-10-11**。阅读入口：[GitHub Pages 在线阅读](https://n1cola5f.github.io/theorie-mesure/reader/)。源文件与原 PDF：[GitHub 仓库](https://github.com/N1cola5F/theorie-mesure)。本地 [v1.5.1 单文件版](../测量理论_知识整合_按需加载.html)、[v1.5.0 完整备份](../测量理论_知识整合_v1.5.0_备份.html) 与 [旧入口](../测量理论_知识整合.html) 继续保留。
 
 ## 本版范围
 

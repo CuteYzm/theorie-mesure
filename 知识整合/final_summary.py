@@ -122,6 +122,13 @@ def render_transcripts(base, scope):
                     prose[f"{qualified}/fr-proof"] = marker + proof
                 prose[f"{qualified}/{language}"] = body
 
+    markup = typeset_prose(base, prose)
+    return {key: {"zh_title": title, "zh": markup[key + "/zh"], "fr": markup[key + "/fr"],
+                  "fr_proof": markup.get(key + "/fr-proof")}
+            for key, title in titles.items()}
+
+
+def typeset_prose(base, prose):
     command = ["node", str(base / "final_math.cjs")]
     module = os.environ.get("FINAL_KATEX_MODULE")
     workspace_module = base.parent / "tmp/github/theorie-mesure/node_modules/katex"
@@ -133,10 +140,7 @@ def render_transcripts(base, scope):
                             text=True, encoding="utf-8", check=False)
     if result.returncode:
         raise RuntimeError(f"Cannot typeset final review formulas:\n{result.stderr}")
-    markup = json.loads(result.stdout)
-    return {key: {"zh_title": title, "zh": markup[key + "/zh"], "fr": markup[key + "/fr"],
-                  "fr_proof": markup.get(key + "/fr-proof")}
-            for key, title in titles.items()}
+    return json.loads(result.stdout)
 
 
 def prepare_cards(base, config):

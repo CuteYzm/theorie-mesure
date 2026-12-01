@@ -12,9 +12,12 @@ def final_review_markup(base, config, output):
     from web_export import json_resource
 
     scope = prepare_cards(base, config)
+    from td_priority import render as render_sprint, badge
+    sprint, priorities, final_search = render_sprint(base, scope)
     chapters = {int(chapter['number']): chapter for chapter in config['chapters']}
     nav = f'<a class="nav-link" href="#final-summary"><b aria-hidden="true">§</b><span>{bi("期末汇总", "Révision finale")}<small class="lang-zh">第 9–13 章</small></span></a>'
-    groups, jumps, content = [], [], {}
+    groups = ['<section class="final-group" id="final-sprint" data-final-section aria-labelledby="final-sprint-title"><div class="section-label"><h2 id="final-sprint-title">'+bi('TD 冲刺重点', 'Priorités tirées des TD')+'</h2></div><div data-final-cards></div></section>']
+    jumps, content = ['<a href="#final-sprint">'+bi('TD 冲刺重点', 'Priorités TD')+'</a>'], {'final-sprint': sprint}
     for kind, zh, fr in [('statements', '需要掌握的命题／定理', 'Résultats à connaître'),
                          ('proofs', '需要掌握的证明', 'Démonstrations à connaître')]:
         source = config['sources'][SOURCE_KEYS[kind]]
@@ -35,8 +38,11 @@ def final_review_markup(base, config, output):
                 page_links = ''.join(f'<a href="{pdf}#page={page}" target="_blank" rel="noopener">PDF · p. {page}</a>' for page in pages)
                 palette = 'final-source-proof' if kind == 'proofs' else 'final-source-result'
                 proof = f'<div class="final-proof-steps">{entry["fr_proof"]}</div>' if entry['fr_proof'] else ''
-                cards.append(f'''<article class="card proposition final-card" id="{card_id}">
-<div class="card-kicker"><span lang="fr">{esc(label)}</span></div>
+                priority = priorities[(kind,entry['key'])]
+                difficulty = (f' data-difficulty="{priority[3]["difficulty"]}"' + (' data-has-basic="true"' if entry['key']=='13.9' else '')) if kind=='proofs' else ''
+                final_search.append({'id':card_id,'chapter':'final-summary','type':'proposition','title':entry['zh_title'],'fr':entry['title'],'original_title':entry['title'],'text':entry['zh_title']+' '+entry['zh']+' '+priority[1],'fr_text':entry['title']+' '+entry['fr']+' '+(entry['fr_proof'] or '')+' '+priority[2]})
+                cards.append(f'''<article class="card proposition final-card" id="{card_id}" data-priority="{priority[0]}"{difficulty}>
+<div class="card-kicker"><span lang="fr">{esc(label)}</span></div>{badge(kind,priority)}
 <div class="final-columns">
 <div class="final-prose final-zh" lang="zh-CN"><div class="final-language">中文</div><h4>{esc(entry["zh_title"])}</h4>{entry["zh"]}</div>
 <div class="final-prose final-fr" lang="fr"><div class="final-language">Français</div>
@@ -48,16 +54,28 @@ def final_review_markup(base, config, output):
         content[identifier] = ''.join(lists)
         groups.append(f'''<section class="final-group" id="{identifier}" data-final-section aria-labelledby="{identifier}-title">
 <div class="section-label"><h2 id="{identifier}-title">{bi(zh, fr)}</h2><a class="final-pdf" href="{pdf}" target="_blank" rel="noopener">{bi("原文 PDF", "PDF original")} ↗</a></div>
-<div data-final-cards></div></section>''')
+<p class="priority-count" aria-live="polite"></p><div data-final-cards></div></section>''')
+    content['search'] = final_search
     resource = json_resource(output, 'final-cards', content)['url']
     section = f'''<section class="chapter final-summary" id="final-summary" data-final-resource="{resource}" hidden><header class="chapter-head">
 <h1>{bi("期末汇总", "Révision finale")}</h1><p class="chapter-fr lang-zh" lang="fr">Probabilités · Chapitres 9 à 13</p>
-<p class="chapter-intro">{bi("每张卡片并列呈现中文与法语原文。", "Chaque fiche présente la version chinoise et le texte original en français.")}</p>
-<div class="final-jumps">{"".join(jumps)}</div></header>{"".join(groups)}</section>'''
+<p class="chapter-intro">{bi("先按证明难度，再按 TD 基础题中的用途与复现安排复习；模拟卷仅参考题型，Kaoyan 已排除。中文、法文及中法对照可切换。", "Réviser selon la difficulté des preuves puis leur utilité dans les TD élémentaires. Le sujet blanc renseigne le format ; Kaoyan est exclu. Lecture en chinois, français ou comparaison.")}</p>
+<div class="final-jumps">{"".join(jumps)}</div></header>{groups[0]}
+<div class="priority-controls"><label for="final-priority-filter">{bi('命题与证明显示范围', 'Filtrer les résultats et preuves')}</label><select id="final-priority-filter"><option value="core">优先 / Prioritaires</option><option value="next">优先＋二轮补充 / Avec compléments</option><option value="all">全部优先级 / Tous les niveaux</option></select><label for="proof-difficulty-filter">{bi('证明难度（默认排除高难）','Difficulté des preuves (C exclu par défaut)')}</label><select id="proof-difficulty-filter"><option value="AB">A＋B，放弃 C / A et B</option><option value="A">只学 A（13.9 只学第一引理）/ A</option><option value="all">查看全部难度（含 C）/ A, B, C</option></select></div>{''.join(groups[1:])}</section>'''
+    nav += '<a class="nav-link sprint-nav" href="#final-sprint"><span>'+bi('TD 冲刺重点','Priorités TD')+'</span></a>'
     return nav, section
+
+def reader_navigation(online):
+    menu_button = '<button id="menu" class="icon-button" aria-label="切换章节目录" aria-expanded="true" aria-controls="sidebar">☰</button>'
+    sidebar_heading = '<div class="sidebar-label">SOMMAIRE <span class="lang-zh">目录</span></div>'
+    if online:
+        menu_button = '<button type="button" id="menu" class="icon-button reader-menu-toggle" aria-label="收起目录" aria-expanded="true" aria-controls="sidebar"><span aria-hidden="true">☰</span><span class="reader-menu-label" aria-hidden="true">收起目录</span></button>'
+        sidebar_heading = f'<div class="reader-sidebar-heading">{sidebar_heading}<button type="button" id="sidebar-close">{bi("收起", "Replier")}</button></div>'
+    return menu_button, sidebar_heading
 
 def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,web_dir=None):
     final_nav, final_summary = final_review_markup(base, config, web_dir) if web_dir else ('', '')
+    menu_button, sidebar_heading = reader_navigation(bool(web_dir))
     index={c['id']:c for c in cards}
     payloads={ch['id']:{'ids':[],'templates':{},'contents':{}} for ch in config['chapters']}
     assets={};glyphs={}
@@ -211,8 +229,8 @@ def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,we
     else:
         noscript='本版需要 JavaScript 加载章节；可打开 <a href="测量理论_知识整合_v1.5.0_备份.html">v1.5.0 完整备份</a>阅读。' if lazy else 'JavaScript 未启用：全部正文仍可阅读，搜索和章节切换不可用。'
     return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="测量理论知识整合，中文 XeLaTeX 与法语原 PDF 矢量对照。"><title>测量理论 · 知识整合{' · 在线阅读' if web_dir else ' · 按需加载' if lazy else ''}</title>{head_styles}</head><body data-lang="zh"{' data-delivery="web"' if web_dir else ' data-delivery="lazy"' if lazy else ''}>{'' if web_dir else bank}<a class="skip-link" href="#main">{bi("跳到正文","Aller au contenu")}</a>
-<header class="topbar"><button id="menu" class="icon-button" aria-label="切换章节目录" aria-expanded="true" aria-controls="sidebar">☰</button><a class="brand" href="#overview"><span class="brand-symbol">μ</span>{bi("测量理论","Mesure")} <em>Théorie de la mesure</em></a><div class="tools"><div class="language-switch" role="group" aria-label="阅读语言 / Langue"><button type="button" data-reading-mode="zh" aria-pressed="true" title="中文整合">中文</button><button type="button" data-reading-mode="fr" aria-pressed="false" title="Français · Texte original">Français</button><button type="button" data-reading-mode="compare" aria-pressed="false" title="中法对照 / Comparaison">对照</button></div><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索中文、法语或 LaTeX…" aria-label="搜索全部知识正文" autocomplete="off"><kbd>/</kbd></label><button id="print">{bi("打印提纲","Imprimer")}</button></div></header>
-<button class="scrim" id="scrim" aria-label="关闭章节目录" hidden></button><aside id="sidebar" class="sidebar"><div class="sidebar-label">SOMMAIRE <span class="lang-zh">目录</span></div><nav aria-label="章节目录"><a class="nav-link" href="#overview"><b>§</b><span>{bi("学期概览","Vue d’ensemble")}<small class="lang-zh">Vue d’ensemble</small></span></a>{final_nav}{nav}<a class="nav-link" href="#resources"><b>↗</b><span>{bi("资料与版本","Sources & éditions")}<small class="lang-zh">Sources & éditions</small></span></a></nav><div class="sidebar-bottom"><div class="legend">{''.join(f'<span class="{kind}">{bi(LABELS[kind],FR_LABELS[kind])}</span>' for kind in ['definition','theorem','proposition','example','warning'])}</div><p>v{config['version']}<br>{config['updated']} · {bi(config['coverage'],config.get('coverage_fr',config['coverage']))}</p></div></aside>
+<header class="topbar">{menu_button}<a class="brand" href="#overview"><span class="brand-symbol">μ</span>{bi("测量理论","Mesure")} <em>Théorie de la mesure</em></a><div class="tools"><div class="language-switch" role="group" aria-label="阅读语言 / Langue"><button type="button" data-reading-mode="zh" aria-pressed="true" title="中文整合">中文</button><button type="button" data-reading-mode="fr" aria-pressed="false" title="Français · Texte original">Français</button><button type="button" data-reading-mode="compare" aria-pressed="false" title="中法对照 / Comparaison">对照</button></div><label class="searchbox"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索中文、法语或 LaTeX…" aria-label="搜索全部知识正文" autocomplete="off"><kbd>/</kbd></label><button id="print">{bi("打印提纲","Imprimer")}</button></div></header>
+<button class="scrim" id="scrim" aria-label="关闭章节目录" hidden></button><aside id="sidebar" class="sidebar">{sidebar_heading}<nav aria-label="章节目录"><a class="nav-link" href="#overview"><b>§</b><span>{bi("学期概览","Vue d’ensemble")}<small class="lang-zh">Vue d’ensemble</small></span></a>{final_nav}{nav}<a class="nav-link" href="#resources"><b>↗</b><span>{bi("资料与版本","Sources & éditions")}<small class="lang-zh">Sources & éditions</small></span></a></nav><div class="sidebar-bottom"><div class="legend">{''.join(f'<span class="{kind}">{bi(LABELS[kind],FR_LABELS[kind])}</span>' for kind in ['definition','theorem','proposition','example','warning'])}</div><p>v{config['version']}<br>{config['updated']} · {bi(config['coverage'],config.get('coverage_fr',config['coverage']))}</p></div></aside>
 <main id="main" class="main" tabindex="-1">{'<div id="reader-loading" class="reader-notice" role="status" hidden></div><div id="reader-error" class="reader-notice reader-error" role="alert" hidden><p></p><button id="reader-retry">重试 / Réessayer</button></div>' if web_dir else ''}<div id="search-status" class="search-status" role="status" hidden></div><div id="search-empty" class="empty-state" hidden><h2>{bi("没有找到匹配内容","Aucun résultat")}</h2><p>{bi("试试“可测”“continuité”或公式中的 LaTeX 命令。","Essayez « mesurable », « continuité » ou « intégrable ».")}</p><button id="reset-search">{bi("清除搜索","Effacer")}</button></div>{'<section id="search-results" class="chapter search-results" hidden></section>' if lazy else ''}{overview}{final_summary}{''.join(chapters)}{resources}</main>
 <noscript><style>.topbar .tools{{display:none}}{'.resources[hidden]{display:block!important}' if web_dir else ''}</style><p class="noscript-note">{noscript}</p></noscript>
 {scripts}</body></html>'''

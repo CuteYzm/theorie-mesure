@@ -15,12 +15,14 @@
   const errorBox = document.getElementById('reader-error');
   const languageButtons = [...document.querySelectorAll('[data-reading-mode]')];
   const menu = document.getElementById('menu');
+  const menuLabel = menu.querySelector('.reader-menu-label');
+  const sidebar = document.getElementById('sidebar');
   const scrim = document.getElementById('scrim');
   const mobile = matchMedia('(max-width:900px)');
   const narrow = matchMedia('(max-width:640px)');
   const chapterCache = new Map(), detailState = new Map(), positions = new Map();
   let currentData, normalizedIndex, indexPromise, lastChapter = 'overview';
-  let finalRequest, finalLoaded = false;
+  let finalRequest, finalLoaded = false, finalSearch = [];
   let readingMode = 'zh', timer, revision = 0, positionRevision = 0, printing = false, printPosition;
 
   function normalize(text) { return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
@@ -45,14 +47,16 @@
       const groups = [...finalSummary.querySelectorAll('[data-final-section]')];
       if (groups.some(group => typeof data[group.id] !== 'string')) throw new Error('Incomplete final review');
       groups.forEach(group => { group.querySelector('[data-final-cards]').innerHTML = data[group.id]; });
+      finalSearch = data.search || [];
       finalLoaded = true;
+      filterFinal();
     }).catch(error => { finalRequest = null; throw error; });
     return finalRequest;
   }
   function searchData() {
     if (normalizedIndex) return Promise.resolve(normalizedIndex);
-    if (!indexPromise) indexPromise = fetchJSON(boot.search).then(index => {
-      normalizedIndex = index.map(item => ({...item, chinese:normalize(item.text), french:normalize(item.fr_text)}));
+    if (!indexPromise) indexPromise = Promise.all([fetchJSON(boot.search), loadFinalSummary()]).then(([index]) => {
+      normalizedIndex = [...index, ...finalSearch].map(item => ({...item, chinese:normalize(item.text), french:normalize(item.fr_text)}));
       return normalizedIndex;
     }).catch(error => { indexPromise = null; throw error; });
     return indexPromise;
@@ -89,6 +93,12 @@
     requestAnimationFrame(() => {
       if (ticket !== positionRevision) return;
       const target = document.getElementById(cardId || saved?.id);
+      if (cardId && target) {
+        if (target.matches('details')) target.open = true;
+        for (let parent=target.parentElement;parent && parent!==main;parent=parent.parentElement) {
+          if (parent.matches('details')) parent.open = true;
+        }
+      }
       if (cardId && target) target.scrollIntoView({block:'start',behavior:'instant'});
       else if (target && saved) window.scrollBy({top:target.getBoundingClientRect().top-saved.offset,behavior:'instant'});
       else window.scrollTo({top:saved?.y || 0,behavior:'instant'});
@@ -141,13 +151,34 @@
     list.querySelectorAll('details[data-state]').forEach(detail=>{detail.open=detailState.get(stateKey(detail)) || false;});
     fillDeferred(list,data); syncImages(list,data);
   }
+  function menuExpanded() {
+    return mobile.matches ? document.body.classList.contains('mobile-menu') : !document.body.classList.contains('sidebar-collapsed');
+  }
   function updateMenu() {
-    const expanded=mobile.matches ? document.body.classList.contains('mobile-menu') : !document.body.classList.contains('sidebar-collapsed');
-    menu.setAttribute('aria-expanded',String(expanded)); scrim.hidden=!(mobile.matches && expanded);
-    document.getElementById('sidebar').inert=!expanded;
+    const expanded = menuExpanded();
+    const label = readingMode === 'fr'
+      ? (expanded ? 'Replier le sommaire' : 'Afficher le sommaire')
+      : (expanded ? '收起目录' : '展开目录');
+    menu.setAttribute('aria-expanded', String(expanded));
+    menu.setAttribute('aria-label', label);
+    menu.title = label;
+    if (menuLabel) menuLabel.textContent = label;
+    scrim.hidden = !(mobile.matches && expanded);
+    if (!expanded && sidebar.contains(document.activeElement)) menu.focus({preventScroll: true});
+    sidebar.inert = !expanded;
+  }
+  function setMenuExpanded(expanded) {
+    if (mobile.matches) {
+      document.body.classList.toggle('mobile-menu', expanded);
+    } else {
+      document.body.classList.toggle('sidebar-collapsed', !expanded);
+      try { localStorage.setItem('measure-sidebar-collapsed', expanded ? '0' : '1'); } catch {}
+    }
+    updateMenu();
   }
   function closeMobile() { document.body.classList.remove('mobile-menu'); updateMenu(); }
-  menu.addEventListener('click',()=>{document.body.classList.toggle(mobile.matches ? 'mobile-menu' : 'sidebar-collapsed');updateMenu();});
+  menu.addEventListener('click', () => setMenuExpanded(!menuExpanded()));
+  document.getElementById('sidebar-close')?.addEventListener('click', () => setMenuExpanded(false));
   scrim.addEventListener('click',closeMobile); mobile.addEventListener('change',closeMobile);
   narrow.addEventListener('change',()=>{
     if (printing || !currentData || readingMode==='fr') return;
@@ -177,13 +208,37 @@
     if (id==='main') { main.focus();return; }
     const item=byId.get(id);
     const section=document.getElementById(id);
-    const finalTarget=section?.hasAttribute('data-final-section') ? section.id : null;
+    const finalTarget=section?.hasAttribute('data-final-section') || /^(final-(?:statements|proofs)-|sprint-)/.test(id) ? id : null;
+    if (finalTarget && /^(final-statements-|final-proofs-)/.test(finalTarget)) {
+      document.getElementById('final-priority-filter').value='all';
+      await loadFinalSummary();
+      if (document.getElementById(finalTarget)?.dataset.difficulty==='C') document.getElementById('proof-difficulty-filter').value='all';
+      filterFinal();
+    }
     const chapter=item?.chapter || (finalTarget ? 'final-summary' : chapterById.has(id) ? id : 'overview');
     search.value='';clearTimeout(timer);closeMobile();
     const target=item?.id || finalTarget;
     await showChapter(chapter,{saved:target ? null : positions.get(chapter),cardId:target});
   }
   window.addEventListener('hashchange',()=>act(route));
+  function filterFinal() {
+    if (!finalLoaded) return;
+    const value = document.getElementById('final-priority-filter').value;
+    const difficulty = document.getElementById('proof-difficulty-filter').value;
+    for (const group of finalSummary.querySelectorAll('#final-statements, #final-proofs')) {
+      const all = [...group.querySelectorAll('[data-priority]')];
+      all.forEach(card => {
+        const priorityHidden = value==='core' ? card.dataset.priority!=='core' : value==='next' ? card.dataset.priority==='defer' : false;
+        const difficultyHidden = card.dataset.difficulty && (difficulty==='AB' ? card.dataset.difficulty==='C' : difficulty==='A' ? card.dataset.difficulty!=='A' && !card.dataset.hasBasic : false);
+        card.hidden = priorityHidden || difficultyHidden;
+      });
+      group.querySelectorAll('.final-chapter').forEach(detail => { detail.hidden = !detail.querySelector('[data-priority]:not([hidden])'); });
+      const count = all.filter(card => !card.hidden).length;
+      group.querySelector('.priority-count').innerHTML='<span class="lang-zh">显示 '+count+' / '+all.length+' 张卡片</span><span class="lang-fr" lang="fr">'+count+' / '+all.length+' fiches affichées</span>';
+    }
+  }
+  document.getElementById('final-priority-filter')?.addEventListener('change', filterFinal);
+  document.getElementById('proof-difficulty-filter')?.addEventListener('change', filterFinal);
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[href^="#"]');
     if (a && a.hash===location.hash) {event.preventDefault();act(route);}
@@ -219,8 +274,8 @@
     search.placeholder=readingMode==='fr' ? 'Rechercher dans le texte original…' : readingMode==='compare' ? '搜索中文与法语原文…' : '搜索中文、法语或 LaTeX…';
     document.querySelector('[data-reading-mode="compare"]').textContent=readingMode==='fr' ? 'Comparer' : '对照';
     search.setAttribute('aria-label',readingMode==='fr' ? 'Rechercher dans le texte original' : '搜索全部知识正文');
-    menu.setAttribute('aria-label',readingMode==='fr' ? 'Afficher le sommaire' : '切换章节目录');
     try{localStorage.setItem('measure-reading-mode-online',readingMode);}catch{}
+    updateMenu();
   }
   async function setReadingMode(mode) {
     if (printing || mode===readingMode) return;
@@ -257,8 +312,15 @@
   document.addEventListener('keydown',event=>{
     if((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='p') {event.preventDefault();act(printOutline);}
     if(event.key==='/' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {event.preventDefault();search.focus();}
-    if(event.key==='Escape') {if(search.value){search.value='';act(performSearch);}else closeMobile();}
+    if(event.key==='Escape') {
+      if(search.value){search.value='';act(performSearch);}
+      else if(mobile.matches || sidebar.contains(document.activeElement)) setMenuExpanded(false);
+    }
   });
-  let savedMode='zh';try{savedMode=localStorage.getItem('measure-reading-mode-online') || localStorage.getItem('measure-reading-mode-lazy') || 'zh';}catch{}
-  updateLanguage(savedMode);updateMenu();act(route);
+  let savedMode='zh';
+  try {
+    savedMode=localStorage.getItem('measure-reading-mode-online') || localStorage.getItem('measure-reading-mode-lazy') || 'zh';
+    document.body.classList.toggle('sidebar-collapsed', localStorage.getItem('measure-sidebar-collapsed') === '1');
+  } catch {}
+  updateLanguage(savedMode);act(route);
 })();
