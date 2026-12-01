@@ -1,6 +1,6 @@
 {
-  "version": "1.7.0",
-  "updated": "2026-10-11",
+  "version": "1.8.0",
+  "updated": "2026-12-01",
   "files": [
     {
       "path": "origin/output/pdf/TD02_前五题_原题与逐步解答.pdf",
@@ -39,15 +39,6 @@
       "fr_kind": "Cours"
     },
     {
-      "path": "origin/按周划分/W1/corrige/TD01_FR_corrige.pdf",
-      "sha256": "b508db4edcd18d558684142190eff83e4b11b7ec38f9cd6fd279c60395e5f87b",
-      "bytes": 359062,
-      "label": "TD1 官方答案",
-      "fr_label": "Corrigé officiel du TD1",
-      "kind": "教师官方",
-      "fr_kind": "Corrigé officiel"
-    },
-    {
       "path": "origin/按周划分/W1/TD01_EN.pdf",
       "sha256": "454e2bad387315883c105cbc0e55ff31ef8bcb1d1a0994301da06fc6076e9691",
       "bytes": 270116,
@@ -75,6 +66,15 @@
       "fr_kind": "Document original"
     },
     {
+      "path": "origin/按周划分/W1/corrige/TD01_FR_corrige.pdf",
+      "sha256": "b508db4edcd18d558684142190eff83e4b11b7ec38f9cd6fd279c60395e5f87b",
+      "bytes": 359062,
+      "label": "TD1 官方答案",
+      "fr_label": "Corrigé officiel du TD1",
+      "kind": "教师官方",
+      "fr_kind": "Corrigé officiel"
+    },
+    {
       "path": "origin/按周划分/W2/CM1_ZFAI_chapter1_EN.pdf",
       "sha256": "991e99660a1f5be34e46e4f06780684fa06995bec295160c6395fb2fd4f5dd51",
       "bytes": 588187,
@@ -93,13 +93,13 @@
       "fr_kind": "Cours"
     },
     {
-      "path": "origin/按周划分/W2/corrige/TD02_FR_corrige.pdf",
-      "sha256": "327da8549efeca7dc8f9129e9c4893ef4b6de7d1301d5e77d8eff25073a9d47b",
-      "bytes": 265268,
-      "label": "TD02_FR_corrige.pdf",
-      "fr_label": "TD02_FR_corrige.pdf",
-      "kind": "原始资料",
-      "fr_kind": "Document original"
+      "path": "origin/按周划分/W2/TD02_FR.pdf",
+      "sha256": "2af330be7e729165bb09b26121eeea7adee20ba45f82ebb99d0a1b437916e0ee",
+      "bytes": 206604,
+      "label": "TD2 法语题单",
+      "fr_label": "Énoncé du TD2",
+      "kind": "习题原文",
+      "fr_kind": "Exercices"
     },
     {
       "path": "origin/按周划分/W2/TD02_course_reminders_EN.pdf",
@@ -111,15 +111,6 @@
       "fr_kind": "Document original"
     },
     {
-      "path": "origin/按周划分/W2/TD02_FR.pdf",
-      "sha256": "2af330be7e729165bb09b26121eeea7adee20ba45f82ebb99d0a1b437916e0ee",
-      "bytes": 206604,
-      "label": "TD2 法语题单",
-      "fr_label": "Énoncé du TD2",
-      "kind": "习题原文",
-      "fr_kind": "Exercices"
-    },
-    {
       "path": "origin/按周划分/W2/TD02_rappels_cours_FR.pdf",
       "sha256": "95003808fe2be7efac90cdb8eb1bf10b8411dcb414850266e92bcd9a0301b545",
       "bytes": 78958,
@@ -129,13 +120,13 @@
       "fr_kind": "Rappels"
     },
     {
-      "path": "origin/按周划分/W3/CM3_ZFAI_integrale_Lebesgue_FR.pdf",
-      "sha256": "5de662a826406f6dd2b0f7e31a38a54cf43c31ba93564fd469f277cbb027f686",
-      "bytes": 698367,
-      "label": "CM3 法语讲义",
-      "fr_label": "CM3 — Intégrale de Lebesgue (FR)",
-      "kind": "课程讲义",
-      "fr_kind": "Cours"
+      "path": "origin/按周划分/W2/corrige/TD02_FR_corrige.pdf",
+      "sha256": "327da8549efeca7dc8f9129e9c4893ef4b6de7d1301d5e77d8eff25073a9d47b",
+      "bytes": 265268,
+      "label": "TD02_FR_corrige.pdf",
+      "fr_label": "TD02_FR_corrige.pdf",
+      "kind": "原始资料",
+      "fr_kind": "Document original"
     },
     {
       "path": "origin/按周划分/W3/CM3_ZFAI_Lebesgue_integral_EN.pdf",
@@ -147,13 +138,13 @@
       "fr_kind": "Cours"
     },
     {
-      "path": "origin/按周划分/W3/corrige/TD03_FR_corrige.pdf",
-      "sha256": "18f2ab04a2fdc23ff277f117202875bf5991820b07e12522c50928c31b8deae6",
-      "bytes": 245415,
-      "label": "TD03_FR_corrige.pdf",
-      "fr_label": "TD03_FR_corrige.pdf",
-      "kind": "原始资料",
-      "fr_kind": "Document original"
+      "path": "origin/按周划分/W3/CM3_ZFAI_integrale_Lebesgue_FR.pdf",
+      "sha256": "5de662a826406f6dd2b0f7e31a38a54cf43c31ba93564fd469f277cbb027f686",
+      "bytes": 698367,
+      "label": "CM3 法语讲义",
+      "fr_label": "CM3 — Intégrale de Lebesgue (FR)",
+      "kind": "课程讲义",
+      "fr_kind": "Cours"
     },
     {
       "path": "origin/按周划分/W3/Rappels_TD03_FR.pdf",
@@ -174,6 +165,15 @@
       "fr_kind": "Document original"
     },
     {
+      "path": "origin/按周划分/W3/corrige/TD03_FR_corrige.pdf",
+      "sha256": "18f2ab04a2fdc23ff277f117202875bf5991820b07e12522c50928c31b8deae6",
+      "bytes": 245415,
+      "label": "TD03_FR_corrige.pdf",
+      "fr_label": "TD03_FR_corrige.pdf",
+      "kind": "原始资料",
+      "fr_kind": "Document original"
+    },
+    {
       "path": "origin/按周划分/W4/CM04_FR_integrales-multiples.pdf",
       "sha256": "79c7f31206fe2adb755ee9ee4d86c3d0506beb13c8fd8f839c62eab5f33d34c5",
       "bytes": 570433,
@@ -181,15 +181,6 @@
       "fr_label": "CM04 — Intégrales multiples",
       "kind": "W4 课堂幻灯片",
       "fr_kind": "Diapositives"
-    },
-    {
-      "path": "origin/按周划分/W4/corrige/TD04_FR_integrales-multiples_corrige.pdf",
-      "sha256": "3a7e57a44d44b8d0ed7f205bdb2ac703bba34dcfc6f0dd95ad605ab439dc2731",
-      "bytes": 287726,
-      "label": "TD04_FR_integrales-multiples_corrige.pdf",
-      "fr_label": "TD04_FR_integrales-multiples_corrige.pdf",
-      "kind": "原始资料",
-      "fr_kind": "Document original"
     },
     {
       "path": "origin/按周划分/W4/Cours_ZFAI_L4_Theorie_de_la_mesure_et_probabilites_FR.pdf",
@@ -201,6 +192,15 @@
       "fr_kind": "Manuel · 2026-09-29"
     },
     {
+      "path": "origin/按周划分/W4/corrige/TD04_FR_integrales-multiples_corrige.pdf",
+      "sha256": "3a7e57a44d44b8d0ed7f205bdb2ac703bba34dcfc6f0dd95ad605ab439dc2731",
+      "bytes": 287726,
+      "label": "TD04_FR_integrales-multiples_corrige.pdf",
+      "fr_label": "TD04_FR_integrales-multiples_corrige.pdf",
+      "kind": "原始资料",
+      "fr_kind": "Document original"
+    },
+    {
       "path": "origin/按周划分/W5/CM05_FR_espaces-Lp_et_decomposition-des-mesures.pdf",
       "sha256": "6514281f04a9c36029058d6e199e1596759feb85c507e6fab7ae4ff9ef62d341",
       "bytes": 544241,
@@ -208,6 +208,24 @@
       "fr_label": "CM05_FR_espaces-Lp_et_decomposition-des-mesures.pdf",
       "kind": "原始资料",
       "fr_kind": "Document original"
+    },
+    {
+      "label": "概率论期末模拟卷（工作版）",
+      "fr_label": "Sujet blanc de probabilités — version de travail",
+      "kind": "模拟卷",
+      "fr_kind": "Sujet blanc",
+      "path": "origin/概率论期末/DS_Blanc_Proba_4A_Selection_5_FR.pdf",
+      "sha256": "ca711551a750065ee86df0fa00fb4051b693c60b819c02449acfb1685249fc12",
+      "bytes": 178009
+    },
+    {
+      "path": "origin/概率论期末/Inventaire_Preuves_Completes_Proba_FR.pdf",
+      "sha256": "03de5b8bf428fa282293d1acfa5e21e7fad7552a04ff40981a2e43c0478453e5",
+      "bytes": 375780,
+      "label": "概率论期末证明清单",
+      "fr_label": "Programme des démonstrations à connaître",
+      "kind": "期末复习资料",
+      "fr_kind": "Révision de probabilités"
     },
     {
       "path": "origin/概率论期末/Programme_Proba_Tous_Enonces_FR.pdf",
@@ -219,13 +237,40 @@
       "fr_kind": "Révision de probabilités"
     },
     {
-      "path": "origin/概率论期末/Inventaire_Preuves_Completes_Proba_FR.pdf",
-      "sha256": "03de5b8bf428fa282293d1acfa5e21e7fad7552a04ff40981a2e43c0478453e5",
-      "bytes": 375780,
-      "label": "概率论期末证明清单",
-      "fr_label": "Programme des démonstrations à connaître",
-      "kind": "期末复习资料",
-      "fr_kind": "Révision de probabilités"
+      "label": "TD7 题解",
+      "fr_label": "TD7 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "path": "origin/概率论期末/td/TD07_FR_vecteurs-aleatoires_corrige.pdf",
+      "sha256": "81d11e4ee254110a78457588a96a411d02d0fa2ee398820699e02ddedd57e395",
+      "bytes": 479618
+    },
+    {
+      "label": "TD8 题解",
+      "fr_label": "TD8 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "path": "origin/概率论期末/td/TD08_FR_conditionnement-et-regression_correction.pdf",
+      "sha256": "5fc96e89004c6885d5390b124b8800555a6939c425f1a9ccc1993b6dcf7741f6",
+      "bytes": 408706
+    },
+    {
+      "label": "TD9 题解",
+      "fr_label": "TD9 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "path": "origin/概率论期末/td/TD09_FR_fonctions-caracteristiques-et-vecteurs-gaussiens_correction.pdf",
+      "sha256": "d29d2ab695c22e4668cc40513d9792c3eb305154c0faceac81cec8d38ee70737",
+      "bytes": 390128
+    },
+    {
+      "label": "TD10 题解",
+      "fr_label": "TD10 — corrigé",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "path": "origin/概率论期末/td/TD10_FR_convergences-LGN-TCL_corrige.pdf",
+      "sha256": "535ed2e4ad672582d59c45e80ea4029405eb449cc9cd2f5f0a4a4d7dbba092af",
+      "bytes": 347510
     }
   ]
 }

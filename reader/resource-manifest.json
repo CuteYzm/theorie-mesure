@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "assets": {
     "countability-body-wide": {
       "url": "assets/b0df85c2ccfe9b8547ba13f3.svg",
@@ -5399,13 +5399,18 @@
     "bytes": 415316
   },
   "style": {
-    "url": "styles/7b187118a9770a3087480fc5.css",
-    "sha256": "7b187118a9770a3087480fc5cbb2f06977f48997193f0cde1b4ede19830f5220",
-    "bytes": 24384
+    "url": "styles/591f7dc0d8637990bc49571b.css",
+    "sha256": "591f7dc0d8637990bc49571badc9873f5147a7a183a5c079170776c301f45a27",
+    "bytes": 29323
   },
   "script": {
-    "url": "scripts/df5b09a72ff9c801c1c5e42d.js",
-    "sha256": "df5b09a72ff9c801c1c5e42da190a490d6cbf1058ff8b9444c38dd661d891000",
-    "bytes": 17581
+    "url": "scripts/7dfdd393a0070200a45eeea9.js",
+    "sha256": "7dfdd393a0070200a45eeea9c840348cf703abe8edf745c78743f2682a9c6aad",
+    "bytes": 20828
+  },
+  "final_review": {
+    "url": "final-cards/42a585b02d918bb8e454889b.json",
+    "sha256": "42a585b02d918bb8e454889b4caf916ad9ab687b68d8a98ec0ad66774ff9f30a",
+    "bytes": 2050837
   }
 }
