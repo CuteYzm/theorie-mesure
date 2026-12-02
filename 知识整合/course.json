@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.9.0",
+  "version": "1.9.1",
   "updated": "2026-12-02",
   "title": "测量理论",
   "subtitle": "Théorie de la mesure",
@@ -326,6 +326,7 @@
   },
   "roadmap": [],
   "release_notes": [
+    "Rappel 基础优先：18 块补齐中法定义及命题条件、结论；每讲先完成基础复习，再证明和 TD，应用说明默认折叠。",
     "最短复习路径：以四份 Rappel 为必会主线，18 个中法学习块串联 12 份已有证明和前十题内 17 道核心题；高难与 Kaoyan 排除。",
     "期末冲刺：按难度、TD 实用性和复现独立评估 21 份证明，加入八类中法方法与模拟卷 A–C 自测；Kaoyan 排除。",
     "根据 TD7–TD10 和两页模拟卷加入八类中法对照冲刺方法、逐题答案要点，并标记 90 条陈述与 21 份证明的优先级。",
@@ -338,6 +339,7 @@
   "scope_note": "本版整合 W1–W3、W4 上传的 157 页全学期课程手册及 25 页 CM04 幻灯片，覆盖 13 个主题。CM04 的课堂重点是多重积分；“W4 手册”表示资料来源，不表示后续章节已经授课。",
   "coverage_fr": "W1 · W2 · W3 · Manuel W4 et CM04 · Programme DS",
   "release_notes_fr": [
+    "Bases d’abord : définitions, hypothèses et conclusions dans 18 unités bilingues ; preuves puis TD après les bases de chaque rappel, applications repliées.",
     "Parcours minimal : quatre Rappels, 18 unités bilingues, 12 preuves réutilisées et 17 exercices essentiels parmi les dix premiers ; difficultés élevées et Kaoyan exclus.",
     "Révision : difficulté et utilité dans les TD pour les 21 preuves, huit méthodes bilingues et autoévaluation A–C ; Kaoyan exclu.",
     "Priorités tirées des TD7–TD10 et du sujet blanc : huit méthodes bilingues, réponses commentées et repères sur les 90 résultats et 21 preuves.",
@@ -353,7 +355,7 @@
       "CuteYzm/theorie-mesure"
     ]
   },
-  "repository_release": "1.9.0",
+  "repository_release": "1.9.1",
   "ds_scope": {
     "mapping": "ds-map.json",
     "source": "ds-programme",

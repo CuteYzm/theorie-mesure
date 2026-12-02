@@ -18,7 +18,7 @@ def refresh(folder):
     config_path = BASE / 'course.json'
     config = json.loads(config_path.read_text(encoding='utf-8'))
     previous = config['version']
-    config['version'], config['updated'], config['repository_release'] = '1.9.0', '2026-12-02', '1.9.0'
+    config['version'], config['updated'], config['repository_release'] = '1.9.1', '2026-12-02', '1.9.1'
     for key, filename in TD_FILES.items():
         config['sources']['final-td'+key] = {'path':'概率论期末/td/'+filename,'label':f'TD{int(key)} 题解','fr_label':f'TD{int(key)} — corrigé','kind':'期末 TD','fr_kind':'TD de probabilités','pages':{'07':39,'08':41,'09':27,'10':28}[key]}
     config['sources']['final-mock'] = {'path':'概率论期末/'+MOCK_FILE,'label':'概率论期末模拟卷（工作版）','fr_label':'Sujet blanc de probabilités — version de travail','kind':'模拟卷','fr_kind':'Sujet blanc','pages':2}
@@ -26,8 +26,8 @@ def refresh(folder):
     path_data=load_path(BASE)
     for td, item in path_data['sources'].items():
         config['sources']['final-rappel'+td]={'path':item['path'],'pages':item['pages'],'label':f'Rappel{int(td)} 习题课课件','fr_label':f'Rappels du TD{int(td)}','kind':'期末必会主线','fr_kind':'Rappel prioritaire'}
-    zh_note = '最短复习路径：以四份 Rappel 为必会主线，18 个中法学习块串联 12 份已有证明和前十题内 17 道核心题；高难与 Kaoyan 排除。'
-    fr_note = 'Parcours minimal : quatre Rappels, 18 unités bilingues, 12 preuves réutilisées et 17 exercices essentiels parmi les dix premiers ; difficultés élevées et Kaoyan exclus.'
+    zh_note = 'Rappel 基础优先：18 块补齐中法定义及命题条件、结论；每讲先完成基础复习，再证明和 TD，应用说明默认折叠。'
+    fr_note = 'Bases d’abord : définitions, hypothèses et conclusions dans 18 unités bilingues ; preuves puis TD après les bases de chaque rappel, applications repliées.'
     if zh_note not in config['release_notes']:
         config['release_notes'].insert(0,zh_note)
         config['release_notes_fr'].insert(0,fr_note)

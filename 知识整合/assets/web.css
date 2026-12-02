@@ -127,3 +127,10 @@ body[data-lang=fr] .final-fr{border-left:0;padding-left:0}
 .path-stage-checks{display:flex;flex-direction:column;gap:.8rem;border:1px solid #ccd5e4;margin:1rem 0 0;padding:1rem}.path-stage-checks legend{font-weight:700;padding:0 .4rem}.path-stage-checks label{display:flex;gap:.7rem;align-items:start;font-size:1rem;line-height:1.65;cursor:pointer}.path-stage-checks input{width:1.15rem;height:1.15rem;flex:none;accent-color:#3030ae;margin-top:.2rem}.path-completed>summary{background:#245b3d}
 @media(max-width:640px){.path-stage-body{padding:.75rem}.path-stage>summary{padding:.85rem}.path-stage>summary small{margin-left:0;flex-basis:100%}.path-stage-nav a{flex:1 1 40%;text-align:center}.path-exercise{padding:.75rem}.path-proof>.final-columns,.path-answer>.final-columns{padding:.75rem}.path-progress{flex-direction:column}.path-unit>header h4{font-size:1.12rem}}
 @media print{.path-stage-checks,.path-progress{display:none}.rappel-source,.rappel-case,.path-stage>summary{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.path-foundations>h3,.path-proof-phase>h3,.path-practice-phase>h3{font-size:1.2rem;line-height:1.6;margin:1.4rem 0 1rem;padding-bottom:.6rem;border-bottom:2px solid #3333b3}
+.path-definition,.path-statements{margin:1rem 0;border:1px solid #d3d2e8;border-radius:5px;overflow:hidden;background:#f2f2ff;color:#000}
+.path-definition>h5,.path-statements>h5{margin:0;padding:.6rem .8rem;background:#0000a6;color:white;font-size:1rem;font-weight:700;line-height:1.6}
+.path-statements>h5{background:#3333b3}.path-definition>.final-columns,.path-statements>.final-columns{padding:1rem}
+.path-proof-phase{margin-top:2rem}.path-practice-phase{margin-top:2rem}.path-application{border:1px solid #d5d7df;border-radius:5px;margin:1rem 0}
+.path-application>summary{cursor:pointer;padding:.8rem;background:#f0f1f4;line-height:1.7}.path-application>.final-columns{padding:1rem}.path-verification{padding:1rem;background:#fff;border:1px solid #d3c7ce}
+@media(max-width:640px){.path-definition>.final-columns,.path-statements>.final-columns,.path-application>.final-columns{padding:.75rem}}
