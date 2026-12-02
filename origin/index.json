@@ -1,6 +1,6 @@
 {
-  "version": "1.8.0",
-  "updated": "2026-12-01",
+  "version": "1.9.0",
+  "updated": "2026-12-02",
   "files": [
     {
       "path": "origin/output/pdf/TD02_前五题_原题与逐步解答.pdf",
@@ -235,6 +235,42 @@
       "fr_label": "Catalogue des énoncés à connaître",
       "kind": "期末复习资料",
       "fr_kind": "Révision de probabilités"
+    },
+    {
+      "label": "Rappel7 习题课课件",
+      "fr_label": "Rappels du TD7",
+      "kind": "期末必会主线",
+      "fr_kind": "Rappel prioritaire",
+      "path": "origin/概率论期末/rappels/Rappels_TD07_FR.pdf",
+      "sha256": "2bd0d1d6cf0e16932902d425ec6857eb7a4c417dc0e3556bcb3b5f4508481087",
+      "bytes": 195163
+    },
+    {
+      "label": "Rappel8 习题课课件",
+      "fr_label": "Rappels du TD8",
+      "kind": "期末必会主线",
+      "fr_kind": "Rappel prioritaire",
+      "path": "origin/概率论期末/rappels/Rappels_TD08_FR.pdf",
+      "sha256": "428d7c4bbb978ee7a61a64bda4db1334a55f568d10ce72158ef16fc363b5cb7b",
+      "bytes": 87095
+    },
+    {
+      "label": "Rappel9 习题课课件",
+      "fr_label": "Rappels du TD9",
+      "kind": "期末必会主线",
+      "fr_kind": "Rappel prioritaire",
+      "path": "origin/概率论期末/rappels/Rappels_TD09_FR.pdf",
+      "sha256": "6098c13c128f4a3a514dc489ed453973a5646e7c81e8dcc5070799d15029e1b1",
+      "bytes": 103738
+    },
+    {
+      "label": "Rappel10 习题课课件",
+      "fr_label": "Rappels du TD10",
+      "kind": "期末必会主线",
+      "fr_kind": "Rappel prioritaire",
+      "path": "origin/概率论期末/rappels/Rappels_TD10_FR.pdf",
+      "sha256": "ab3598044396fe1079b17559b58b83096df2d9ab700ff2c4a0abb86c893fe4fd",
+      "bytes": 244663
     },
     {
       "label": "TD7 题解",

@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "assets": {
     "countability-body-wide": {
       "url": "assets/b0df85c2ccfe9b8547ba13f3.svg",
@@ -5399,18 +5399,18 @@
     "bytes": 415316
   },
   "style": {
-    "url": "styles/591f7dc0d8637990bc49571b.css",
-    "sha256": "591f7dc0d8637990bc49571badc9873f5147a7a183a5c079170776c301f45a27",
-    "bytes": 29323
+    "url": "styles/4889981fcb4d0ce24b0b51d1.css",
+    "sha256": "4889981fcb4d0ce24b0b51d1abbaa11ec36349486324465534499c4cf7e5191e",
+    "bytes": 33138
   },
   "script": {
-    "url": "scripts/7dfdd393a0070200a45eeea9.js",
-    "sha256": "7dfdd393a0070200a45eeea9c840348cf703abe8edf745c78743f2682a9c6aad",
-    "bytes": 20828
+    "url": "scripts/e4fd7fcf6096ac301506a3c9.js",
+    "sha256": "e4fd7fcf6096ac301506a3c9c3a8fedbfe775bb6829e68a17d8de3bf9f6c069a",
+    "bytes": 22192
   },
   "final_review": {
-    "url": "final-cards/42a585b02d918bb8e454889b.json",
-    "sha256": "42a585b02d918bb8e454889b4caf916ad9ab687b68d8a98ec0ad66774ff9f30a",
-    "bytes": 2050837
+    "url": "final-cards/754cc05efa67e7cffcdcbec2.json",
+    "sha256": "754cc05efa67e7cffcdcbec24c3567988251d9f9517efacf64de754296c7e2b0",
+    "bytes": 2758602
   }
 }
