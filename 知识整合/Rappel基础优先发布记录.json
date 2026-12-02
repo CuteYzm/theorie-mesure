@@ -1,0 +1,43 @@
+{
+  "version": "1.9.1",
+  "date": "2026-12-02",
+  "scope": {
+    "definition_blocks": 18,
+    "statement_blocks": 18,
+    "bilingual": true,
+    "per_rappel_order": [
+      "foundations",
+      "proofs",
+      "practice"
+    ],
+    "applications_folded_by_default": 18,
+    "previous_proofs_preserved": 12,
+    "core_exercises_preserved": 17,
+    "high_difficulty_and_kaoyan_excluded": true
+  },
+  "github": {
+    "url": "https://n1cola5f.github.io/theorie-mesure/reader/#final-shortest",
+    "content_commit": "68c44b0f915fc5214a6173161c619fe3e8eaa01b",
+    "pages_commit": "df8f8f1a3fdb21a1c7bba3da584ca1df54052a62",
+    "status": "built",
+    "live_entry_and_resource_hashes_match": true
+  },
+  "site": {
+    "project_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca",
+    "version_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca~appgver_8ecd35fbab7c8191bed7cbfcd7d6d65b",
+    "source_commit": "6ef677ba319cf27eab7bc0233505b454de542fee",
+    "deployment_id": "appgdep_6b103830ea308191935264746d3506e5",
+    "status": "succeeded",
+    "url": "https://measure-theory-reader.workspace-149047.chatgpt.site"
+  },
+  "verification": {
+    "all_four_stages_foundations_first": true,
+    "search_includes_definitions": true,
+    "language_modes": true,
+    "progress_preserved": true,
+    "mobile_width": 390,
+    "mobile_scroll_width": 390,
+    "images_in_path": 0,
+    "console_errors": []
+  }
+}

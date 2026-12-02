@@ -1,22 +1,22 @@
 {
   "repository": "N1cola5F/theorie-mesure",
-  "version": "1.9.0",
-  "release": "1.9.0",
+  "version": "1.9.1",
+  "release": "1.9.1",
   "date": "2026-12-02",
   "published": true,
   "main": {
-    "commit": "11b799b743c0640937adb4399631c0c094146cb9",
+    "commit": "68c44b0f915fc5214a6173161c619fe3e8eaa01b",
     "changed": true,
     "prepared": false,
     "pending_commits_before_push": 1,
-    "summary": " 21 files changed, 1686 insertions(+), 42 deletions(-)"
+    "summary": " 13 files changed, 475 insertions(+), 62 deletions(-)"
   },
   "gh_pages": {
-    "commit": "e8aa6aadefb162237c30fb825d600fafa16f41a0",
+    "commit": "df8f8f1a3fdb21a1c7bba3da584ca1df54052a62",
     "changed": true,
     "prepared": false,
     "pending_commits_before_push": 1,
-    "summary": " 10 files changed, 629 insertions(+), 20 deletions(-)"
+    "summary": " 5 files changed, 246 insertions(+), 14 deletions(-)"
   },
   "url": "https://n1cola5f.github.io/theorie-mesure/reader/"
 }
