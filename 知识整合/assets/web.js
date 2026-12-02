@@ -51,6 +51,7 @@
       finalLoaded = true;
       filterFinal();
       initializeShortestPath();
+      initializeProofRead();
     }).catch(error => { finalRequest = null; throw error; });
     return finalRequest;
   }
@@ -213,7 +214,10 @@
     if (finalTarget && /^(final-statements-|final-proofs-)/.test(finalTarget)) {
       document.getElementById('final-priority-filter').value='all';
       await loadFinalSummary();
-      if (document.getElementById(finalTarget)?.dataset.difficulty==='C') document.getElementById('proof-difficulty-filter').value='all';
+      const targetDifficulty=document.getElementById(finalTarget)?.dataset.difficulty;
+      const difficultyFilter=document.getElementById('proof-difficulty-filter');
+      if (targetDifficulty==='C') difficultyFilter.value='all';
+      else if (targetDifficulty==='B' && difficultyFilter.value==='A') difficultyFilter.value='AB';
       filterFinal();
     }
     const chapter=item?.chapter || (finalTarget ? 'final-summary' : chapterById.has(id) ? id : 'overview');
@@ -258,6 +262,31 @@
       const state=Object.fromEntries(checks.map(check=>[check.dataset.pathCheck,check.checked]));
       try{localStorage.setItem(key,JSON.stringify(state));}catch{}
       update();
+    });
+    update();
+  }
+  function initializeProofRead() {
+    if (finalSummary.dataset.proofReadBound) return;
+    finalSummary.dataset.proofReadBound='1';
+    const key='measure-proof-read-v1';
+    const checks=[...finalSummary.querySelectorAll('[data-proof-read]')];
+    const parse=value=>{try{const parsed=JSON.parse(value||'{}');return parsed && typeof parsed==='object' && !Array.isArray(parsed) ? parsed : {};}catch{return {};}};
+    let state={};try{state=parse(localStorage.getItem(key));}catch{}
+    const update=()=>checks.forEach(check=>{
+      const read=state[check.dataset.proofRead]===true;
+      check.checked=read;
+      check.closest('.path-proof-item,.final-card')?.classList.toggle('proof-is-read',read);
+    });
+    finalSummary.addEventListener('change',event=>{
+      const check=event.target;
+      if (!check.matches('[data-proof-read]')) return;
+      state[check.dataset.proofRead]=check.checked;
+      try{localStorage.setItem(key,JSON.stringify(state));}catch{}
+      update();
+    });
+    window.addEventListener('storage',event=>{
+      if(event.key!==key)return;
+      state=parse(event.newValue);update();
     });
     update();
   }

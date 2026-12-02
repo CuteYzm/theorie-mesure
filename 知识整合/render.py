@@ -43,6 +43,7 @@ def final_review_markup(base, config, output):
                 page_links = ''.join(f'<a href="{pdf}#page={page}" target="_blank" rel="noopener">PDF · p. {page}</a>' for page in pages)
                 palette = 'final-source-proof' if kind == 'proofs' else 'final-source-result'
                 proof = f'<div class="final-proof-steps">{entry["fr_proof"]}</div>' if entry['fr_proof'] else ''
+                read_control = f'<label class="proof-read-label"><input type="checkbox" data-proof-read="{esc(entry["key"])}" aria-label="{esc(entry["key"])} · 已读 / Lu"><span>{bi("已读 √", "Lu √")}</span></label>' if kind=='proofs' else ''
                 priority = priorities[(kind,entry['key'])]
                 difficulty = (f' data-difficulty="{priority[3]["difficulty"]}"' + (' data-has-basic="true"' if entry['key']=='13.9' else '')) if kind=='proofs' else ''
                 final_search.append({'id':card_id,'chapter':'final-summary','type':'proposition','title':entry['zh_title'],'fr':entry['title'],'original_title':entry['title'],'text':entry['zh_title']+' '+entry['zh']+' '+priority[1],'fr_text':entry['title']+' '+entry['fr']+' '+(entry['fr_proof'] or '')+' '+priority[2]})
@@ -53,7 +54,7 @@ def final_review_markup(base, config, output):
 <div class="final-prose final-fr" lang="fr"><div class="final-language">Français</div>
 <div class="final-source-box {palette}"><h4 class="final-source-heading">{esc(entry["title"])}</h4>
 <div class="final-source-statement">{entry["fr"]}</div></div>{proof}</div>
-</div><footer class="final-pdf-links">{page_links}</footer></article>''')
+</div><footer class="final-pdf-links">{page_links}{read_control}</footer></article>''')
             opened = ' open' if index == 0 else ''
             lists.append(f'<details class="final-chapter"{opened}><summary>{heading}</summary>{"".join(cards)}</details>')
         content[identifier] = ''.join(lists)
