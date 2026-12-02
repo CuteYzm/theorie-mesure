@@ -50,6 +50,7 @@
       finalSearch = data.search || [];
       finalLoaded = true;
       filterFinal();
+      initializeShortestPath();
     }).catch(error => { finalRequest = null; throw error; });
     return finalRequest;
   }
@@ -80,7 +81,7 @@
     });
   }
   document.getElementById('reader-retry').addEventListener('click', () => act(() => search.value.trim() ? performSearch() : route()));
-  function cards() { return [...main.querySelectorAll('.card')]; }
+  function cards() { return [...main.querySelectorAll('.card,.path-unit,.path-exercise')]; }
   function stateKey(detail) { return detail.closest('.card').id + ':' + detail.dataset.state; }
   function saveDetails() { main.querySelectorAll('.card details[data-state]').forEach(detail => detailState.set(stateKey(detail), detail.open)); }
   function position() {
@@ -208,7 +209,7 @@
     if (id==='main') { main.focus();return; }
     const item=byId.get(id);
     const section=document.getElementById(id);
-    const finalTarget=section?.hasAttribute('data-final-section') || /^(final-(?:statements|proofs)-|sprint-)/.test(id) ? id : null;
+    const finalTarget=section?.hasAttribute('data-final-section') || /^(final-(?:statements|proofs)-|sprint-|path-)/.test(id) ? id : null;
     if (finalTarget && /^(final-statements-|final-proofs-)/.test(finalTarget)) {
       document.getElementById('final-priority-filter').value='all';
       await loadFinalSummary();
@@ -239,6 +240,27 @@
   }
   document.getElementById('final-priority-filter')?.addEventListener('change', filterFinal);
   document.getElementById('proof-difficulty-filter')?.addEventListener('change', filterFinal);
+  function initializeShortestPath() {
+    const path=finalSummary.querySelector('[data-path-revision]');
+    if (!path || path.dataset.progressBound) return;
+    path.dataset.progressBound='1';
+    const key='measure-shortest-path-'+path.dataset.pathRevision;
+    const checks=[...path.querySelectorAll('[data-path-check]')];
+    let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch{}
+    checks.forEach(check=>{check.checked=saved?.[check.dataset.pathCheck]===true;});
+    const update=()=>{
+      const completed=checks.filter(check=>check.checked).length;
+      path.querySelector('[data-path-progress]').innerHTML='<span class="lang-zh">'+completed+' / '+checks.length+' 项已确认</span><span class="lang-fr" lang="fr">'+completed+' / '+checks.length+' validations</span>';
+      path.querySelectorAll('.path-stage').forEach(stage=>stage.classList.toggle('path-completed',[...stage.querySelectorAll('[data-path-check]')].every(check=>check.checked)));
+    };
+    path.addEventListener('change',event=>{
+      if (!event.target.matches('[data-path-check]')) return;
+      const state=Object.fromEntries(checks.map(check=>[check.dataset.pathCheck,check.checked]));
+      try{localStorage.setItem(key,JSON.stringify(state));}catch{}
+      update();
+    });
+    update();
+  }
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[href^="#"]');
     if (a && a.hash===location.hash) {event.preventDefault();act(route);}

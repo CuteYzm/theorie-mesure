@@ -58,8 +58,13 @@ def reference(ref, evidence, suffix=''):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener">TD{int(td)} {exercise}{esc(suffix)} · p. {item["page"]}</a>'
 
 
-def priorities(data, scope):
+def priorities(data, scope, rappel_data=None):
     labels = {}
+    if rappel_data:
+        from shortest_path import relevance
+        required = relevance(rappel_data)
+    else:
+        required = {}
     assessments = {item['key']:item for item in data['proof_assessment']}
     proof_keys = {entry['key'] for chapter in scope['proofs']['chapters'] for entry in chapter['entries']}
     if set(assessments) != proof_keys:
@@ -88,6 +93,9 @@ def priorities(data, scope):
                     tier, zh, fr = assessment['tier'], assessment['reason'], assessment['reason_fr']
                     labels[(kind,key)] = (tier,zh,fr,assessment)
                 else:
+                    if key in required:
+                        locations = ' ; '.join(f'Rappel{int(td)} p.'+','.join(map(str,pages)) for td,pages in required[key])
+                        tier,zh,fr = 'core',locations+'：陈述和基本用法必会，完整证明按难度另列。',locations+' : énoncé et application exigés ; preuve complète classée séparément.'
                     labels[(kind, key)] = (tier, zh, fr)
     return labels
 
@@ -118,8 +126,19 @@ def assessment_table(data, evidence, scope):
 <div class="sprint-table-wrap"><table class="sprint-table proof-assessment-table"><thead><tr><th>{bi('证明与难度','Preuve et difficulté')}</th><th>{bi('分档依据','Motif du niveau')}</th><th>{bi('实用性、基础重要性与 TD 依据','Utilité, rôle et références TD')}</th><th>{bi('本轮建议','Choix de révision')}</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></details>'''
 
 
-def render(base, scope):
+def render(base, scope, rappel_data=None):
     data, evidence = load(base)
+    if rappel_data:
+        from shortest_path import relevance
+        proof_refs=relevance(rappel_data,'proofs')
+        for assessment in data['proof_assessment']:
+            if assessment['key'] in proof_refs and assessment['difficulty']!='C':
+                locations=' ; '.join(f'Rappel{int(td)} p.'+','.join(map(str,pages)) for td,pages in proof_refs[assessment['key']])
+                assessment['tier']='core'
+                assessment['reason']=locations+' 对应最短路径的同步证明；按 A/B 难度逐步复现。'
+                assessment['reason_fr']=locations+' : preuve associée au parcours minimal, à reproduire progressivement selon A/B.'
+        data['proof_core']=[x['key'] for x in data['proof_assessment'] if x['tier']=='core']
+        data['proof_next']=[x['key'] for x in data['proof_assessment'] if x['tier']=='next']
     prose = {f'{kind}/{item.get("id",item.get("n"))}/{lang}': item[lang]
              for kind in ['methods','mock'] for item in data[kind] for lang in ['zh','fr']}
     from final_summary import typeset_prose
@@ -160,5 +179,6 @@ def render(base, scope):
         mock_cards.append(f'<details class="sprint-mock" id="{identifier}"><summary><span>{item["n"]}. {esc(item["title"])}</span></summary>{body("mock",item)}<p class="sprint-refs"><a href="{esc(mock_url)}#page={1 if item["n"]<=8 else 2}" target="_blank" rel="noopener">PDF · p. {1 if item["n"]<=8 else 2}</a><a href="#sprint-{item["topic"]}">{bi("回看方法","Revoir la méthode")}</a></p></details>')
         search.append({'id':identifier,'chapter':'final-summary','type':'exercise','title':f'模拟卷 {item["n"]} '+item['title'],'fr':item['title'],'original_title':item['title'],'text':item['title']+' '+item['zh'],'fr_text':item['title']+' '+item['fr']})
     sources = ' '.join(f'<a href="../origin/{esc(v["path"])}" target="_blank" rel="noopener">{esc(k if k=="mock" else "TD"+str(int(k)))} · {v["pages"]} p.</a>' for k,v in evidence['sources'].items())
-    markup = introduction + assessment_table(data,evidence,scope) + route + table + ''.join(methods) + proof_notes + defer + tendency + f'<h3>{bi("模拟卷 A–C 自测：先做，再展开核对","Autoévaluation A–C : répondre avant de déplier")}</h3>' + ''.join(mock_cards) + f'<footer class="sprint-refs">{sources}</footer>'
-    return markup, priorities(data,scope), search
+    latest='<div class="path-previous-note"><p>'+bi('最新优先级请先看“最短复习路径”：以 Rappel 为必会主线。以下保留 TD 复现、证明难度和模拟卷备查；相关陈述与同步证明已按 Rappel 提升优先级。','Suivre d’abord le parcours minimal fondé sur les Rappels. Les occurrences TD, difficultés et le sujet blanc restent consultables ; les résultats et preuves associés ont été rehaussés.')+' <a href="#final-shortest">'+bi('进入最短复习路径','Ouvrir le parcours minimal')+'</a></p></div>' if rappel_data else ''
+    markup = latest + introduction + assessment_table(data,evidence,scope) + route + table + ''.join(methods) + proof_notes + defer + tendency + f'<h3>{bi("模拟卷 A–C 自测：先做，再展开核对","Autoévaluation A–C : répondre avant de déplier")}</h3>' + ''.join(mock_cards) + f'<footer class="sprint-refs">{sources}</footer>'
+    return markup, priorities(data,scope,rappel_data), search

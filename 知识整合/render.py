@@ -12,12 +12,17 @@ def final_review_markup(base, config, output):
     from web_export import json_resource
 
     scope = prepare_cards(base, config)
+    from shortest_path import render as render_shortest
+    evidence = json.loads((base/'td-evidence.json').read_text(encoding='utf-8'))
+    shortest, path_search, rappel_data = render_shortest(base,scope,evidence)
     from td_priority import render as render_sprint, badge
-    sprint, priorities, final_search = render_sprint(base, scope)
+    sprint, priorities, final_search = render_sprint(base, scope, rappel_data)
+    final_search.extend(path_search)
     chapters = {int(chapter['number']): chapter for chapter in config['chapters']}
     nav = f'<a class="nav-link" href="#final-summary"><b aria-hidden="true">§</b><span>{bi("期末汇总", "Révision finale")}<small class="lang-zh">第 9–13 章</small></span></a>'
-    groups = ['<section class="final-group" id="final-sprint" data-final-section aria-labelledby="final-sprint-title"><div class="section-label"><h2 id="final-sprint-title">'+bi('TD 冲刺重点', 'Priorités tirées des TD')+'</h2></div><div data-final-cards></div></section>']
-    jumps, content = ['<a href="#final-sprint">'+bi('TD 冲刺重点', 'Priorités TD')+'</a>'], {'final-sprint': sprint}
+    groups = ['<section class="final-group" id="final-shortest" data-final-section aria-labelledby="final-shortest-title"><div class="section-label"><h2 id="final-shortest-title">'+bi('最短复习路径', 'Parcours minimal')+'</h2></div><div data-final-cards></div></section>',
+              '<section class="final-group" id="final-sprint" data-final-section aria-labelledby="final-sprint-title"><div class="section-label"><h2 id="final-sprint-title">'+bi('TD 冲刺重点与证明难度', 'Repères TD et difficulté des preuves')+'</h2></div><div data-final-cards></div></section>']
+    jumps, content = ['<a href="#final-shortest">'+bi('最短复习路径', 'Parcours minimal')+'</a>', '<a href="#final-sprint">'+bi('TD 与证明备查', 'Repères TD et preuves')+'</a>'], {'final-shortest':shortest,'final-sprint': sprint}
     for kind, zh, fr in [('statements', '需要掌握的命题／定理', 'Résultats à connaître'),
                          ('proofs', '需要掌握的证明', 'Démonstrations à connaître')]:
         source = config['sources'][SOURCE_KEYS[kind]]
@@ -59,10 +64,10 @@ def final_review_markup(base, config, output):
     resource = json_resource(output, 'final-cards', content)['url']
     section = f'''<section class="chapter final-summary" id="final-summary" data-final-resource="{resource}" hidden><header class="chapter-head">
 <h1>{bi("期末汇总", "Révision finale")}</h1><p class="chapter-fr lang-zh" lang="fr">Probabilités · Chapitres 9 à 13</p>
-<p class="chapter-intro">{bi("先按证明难度，再按 TD 基础题中的用途与复现安排复习；模拟卷仅参考题型，Kaoyan 已排除。中文、法文及中法对照可切换。", "Réviser selon la difficulté des preuves puis leur utilité dans les TD élémentaires. Le sujet blanc renseigne le format ; Kaoyan est exclu. Lecture en chinois, français ou comparaison.")}</p>
-<div class="final-jumps">{"".join(jumps)}</div></header>{groups[0]}
-<div class="priority-controls"><label for="final-priority-filter">{bi('命题与证明显示范围', 'Filtrer les résultats et preuves')}</label><select id="final-priority-filter"><option value="core">优先 / Prioritaires</option><option value="next">优先＋二轮补充 / Avec compléments</option><option value="all">全部优先级 / Tous les niveaux</option></select><label for="proof-difficulty-filter">{bi('证明难度（默认排除高难）','Difficulté des preuves (C exclu par défaut)')}</label><select id="proof-difficulty-filter"><option value="AB">A＋B，放弃 C / A et B</option><option value="A">只学 A（13.9 只学第一引理）/ A</option><option value="all">查看全部难度（含 C）/ A, B, C</option></select></div>{''.join(groups[1:])}</section>'''
-    nav += '<a class="nav-link sprint-nav" href="#final-sprint"><span>'+bi('TD 冲刺重点','Priorités TD')+'</span></a>'
+<p class="chapter-intro">{bi("最新主线：四份 Rappel 必会，配合证明汇总与 TD 前十题内的核心题。先按最短复习路径学习；高难推导和 Kaoyan 已排除。", "Nouvelle priorité : les quatre Rappels, avec preuves et exercices essentiels parmi les dix premiers TD. Suivre le parcours minimal ; longues dérivations difficiles et Kaoyan exclus.")}</p>
+<div class="final-jumps">{"".join(jumps)}</div></header>{''.join(groups[:2])}
+<div class="priority-controls"><label for="final-priority-filter">{bi('命题与证明显示范围', 'Filtrer les résultats et preuves')}</label><select id="final-priority-filter"><option value="core">优先 / Prioritaires</option><option value="next">优先＋二轮补充 / Avec compléments</option><option value="all">全部优先级 / Tous les niveaux</option></select><label for="proof-difficulty-filter">{bi('证明难度（默认排除高难）','Difficulté des preuves (C exclu par défaut)')}</label><select id="proof-difficulty-filter"><option value="AB">A＋B，放弃 C / A et B</option><option value="A">只学 A（13.9 只学第一引理）/ A</option><option value="all">查看全部难度（含 C）/ A, B, C</option></select></div>{''.join(groups[2:])}</section>'''
+    nav += '<a class="nav-link sprint-nav shortest-nav" href="#final-shortest"><span>'+bi('最短复习路径','Parcours minimal')+'</span></a><a class="nav-link sprint-nav" href="#final-sprint"><span>'+bi('TD 冲刺重点','Priorités TD')+'</span></a>'
     return nav, section
 
 def reader_navigation(online):
