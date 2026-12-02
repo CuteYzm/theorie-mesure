@@ -1,0 +1,51 @@
+{
+  "version": "1.9.0",
+  "date": "2026-12-02",
+  "scope": {
+    "priority": "Rappel → proofs → TD",
+    "rappels": 4,
+    "slides_mapped": 62,
+    "learning_units": 18,
+    "inline_existing_proofs": 12,
+    "core_exercises": 17,
+    "core_exercises_all_in_first_ten": true,
+    "kaoyan": "excluded",
+    "high_difficulty_proofs": "excluded",
+    "first_ten_triage_entries": 40
+  },
+  "github": {
+    "url": "https://n1cola5f.github.io/theorie-mesure/reader/#final-shortest",
+    "content_commit": "11b799b743c0640937adb4399631c0c094146cb9",
+    "pages_commit": "e8aa6aadefb162237c30fb825d600fafa16f41a0",
+    "pages_status": "built",
+    "entry_matches_local": true,
+    "script_style_content_hashes_match": true,
+    "four_rappel_pdf_hashes_match": true
+  },
+  "site": {
+    "project_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca",
+    "version_number": 3,
+    "version_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca~appgver_1cad61574f7c8191b558e8d2f2599255",
+    "source_commit": "301751cb5c70cf89ebcad104f86faf8613c33217",
+    "deployment_id": "appgdep_6b10324af9148191bbfc177fe94141d5",
+    "status": "succeeded",
+    "url": "https://measure-theory-reader.workspace-149047.chatgpt.site"
+  },
+  "verification": {
+    "stages": 4,
+    "units": 18,
+    "proofs": 12,
+    "questions": 17,
+    "checkpoints": 12,
+    "previous_source_cards_preserved": 111,
+    "progress_persistence": true,
+    "language_modes": true,
+    "deep_links_and_search": true,
+    "mobile_width": 390,
+    "mobile_scroll_width": 390,
+    "formula_inherits_font_size": true,
+    "matrix_line_breaks_checked": true,
+    "images_in_path": 0,
+    "console_errors": []
+  }
+}
