@@ -1,0 +1,63 @@
+{
+  "version": "1.9.3",
+  "date": "2026-12-06",
+  "change": "TD6 前十题直接训练与原章节容器修复",
+  "github": {
+    "repository": "N1cola5F/theorie-mesure",
+    "version": "1.9.3",
+    "release": "1.9.3",
+    "date": "2026-12-06",
+    "published": true,
+    "main": {
+      "commit": "0a650e5054ea8a6ee5b42caa7a57cb6b39e4af09",
+      "changed": true,
+      "prepared": false,
+      "pending_commits_before_push": 1,
+      "summary": " 18 files changed, 595 insertions(+), 32 deletions(-)"
+    },
+    "gh_pages": {
+      "commit": "057e2e5eba9250903b29fa37a34059e43fcb2d58",
+      "changed": true,
+      "prepared": false,
+      "pending_commits_before_push": 1,
+      "summary": " 6 files changed, 270 insertions(+), 17 deletions(-)"
+    },
+    "url": "https://n1cola5f.github.io/theorie-mesure/reader/"
+  },
+  "site": {
+    "project_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca",
+    "source_commit": "cfc8231c2f66f862a1fd6010e952c77e00bd1ab5",
+    "version_id": "appgprj_6b0db88b10e08191a3bacffd6e7af8ca~appgver_92d1d279b2c4819183f754ffc5e467ce",
+    "deployment_id": "appgdep_6b1449977e6c81919b3b5e3703f365ec",
+    "status": "succeeded",
+    "url": "https://measure-theory-reader.workspace-149047.chatgpt.site",
+    "updated_at": "2026-12-05T17:28:08.644642+00:00"
+  },
+  "browser": {
+    "training": 10,
+    "totalExercises": 27,
+    "foundations": 18,
+    "proofRows": 12,
+    "readControls": 33,
+    "stageChecks": 14,
+    "pdfPagesVerified": true,
+    "mathml": true,
+    "progressPreserved": true,
+    "proofReadPreserved": true,
+    "french": true,
+    "search": true,
+    "existingCourseNavigation": true,
+    "mobile": {
+      "viewport": 390,
+      "document": 390
+    },
+    "errors": []
+  },
+  "github_live": {
+    "entry_matches_validated_local": true,
+    "resources_match_sha256": true,
+    "td6_pdf_matches_sha256": true,
+    "course_chapter_shells": 13
+  }
+}
+
