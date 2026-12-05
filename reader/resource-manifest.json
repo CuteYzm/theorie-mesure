@@ -1,5 +1,5 @@
 {
-  "version": "1.9.2",
+  "version": "1.9.3",
   "assets": {
     "countability-body-wide": {
       "url": "assets/b0df85c2ccfe9b8547ba13f3.svg",
@@ -5399,9 +5399,9 @@
     "bytes": 415316
   },
   "style": {
-    "url": "styles/3c13c4dcf7ba8ad07d3924ed.css",
-    "sha256": "3c13c4dcf7ba8ad07d3924ed3c499609ae3aa7a9ac648d72b1084f5cebc7820d",
-    "bytes": 35620
+    "url": "styles/0704165d48c54612bef9fc5e.css",
+    "sha256": "0704165d48c54612bef9fc5eda85864d9ae1366588daf8875d4fc9b2398d416a",
+    "bytes": 36084
   },
   "script": {
     "url": "scripts/49909cfe30859f5d4b8a8cc3.js",
@@ -5409,8 +5409,8 @@
     "bytes": 23558
   },
   "final_review": {
-    "url": "final-cards/3b7e084b75607ea3216c984f.json",
-    "sha256": "3b7e084b75607ea3216c984fc74eaf98a624a0bb48a74128709521db27bfc461",
-    "bytes": 3107790
+    "url": "final-cards/1760b6514c09f3a486967dd3.json",
+    "sha256": "1760b6514c09f3a486967dd3f48ad2b974bce746c90a664dfcc6c34d534e2701",
+    "bytes": 3223051
   }
 }

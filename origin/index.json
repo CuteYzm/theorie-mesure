@@ -1,6 +1,6 @@
 {
-  "version": "1.9.2",
-  "updated": "2026-12-03",
+  "version": "1.9.3",
+  "updated": "2026-12-06",
   "files": [
     {
       "path": "origin/output/pdf/TD02_前五题_原题与逐步解答.pdf",
@@ -271,6 +271,15 @@
       "path": "origin/概率论期末/rappels/Rappels_TD10_FR.pdf",
       "sha256": "ab3598044396fe1079b17559b58b83096df2d9ab700ff2c4a0abb86c893fe4fd",
       "bytes": 244663
+    },
+    {
+      "label": "TD6 原题",
+      "fr_label": "TD6 — énoncés",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "path": "origin/概率论期末/td/TD06_FR_variables-aleatoires-reelles.pdf",
+      "sha256": "72992e4507c8f9a8c74386f5ea6055812e68f1573caf5c9520ba33ffbe09dfb5",
+      "bytes": 302056
     },
     {
       "label": "TD7 题解",
