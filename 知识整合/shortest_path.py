@@ -43,6 +43,8 @@ def relevance(data,kind='results'):
 def render(base,scope,evidence):
     from td_priority import bi,esc,columns,reference,anchor
     data=load(base)
+    from td6_training import render as render_training
+    training,training_search,training_data=render_training(base,evidence)
     proofs={entry['key']:entry for chapter in scope['proofs']['chapters'] for entry in chapter['entries']}
     prose={}
     for stage in data['stages']:
@@ -114,7 +116,8 @@ def render(base,scope,evidence):
         search.append({'id':'path-ex-'+ref.replace(':','-').replace('.','-'),'chapter':'final-summary','type':'exercise','title':'最短路径 TD'+ref+' '+item['zh'],'fr':'TD'+ref,'original_title':'TD'+ref,'text':item['zh']+' '+item['answer'],'fr_text':item['fr']+' '+item['answer_fr']})
     revision=hashlib.sha256(''.join(v['sha256'] for v in data['sources'].values()).encode()).hexdigest()[:12]
     intro=f'''<div class="path-intro"><p>{bi('先复习基础，而不是先学做题套路。每个 Rappel 都先集中列出定义，再完整陈述命题／定理的条件与结论。明确“对象是什么、结论在什么条件下成立”，之后才进入证明和 TD。','Commencer par les bases. Chaque Rappel présente d’abord les définitions, puis les hypothèses et conclusions des propriétés et théorèmes. Comprendre les objets et les énoncés avant les preuves et les exercices.')}</p><p>{bi('四份课件共 62 页整理为 18 个基础块，分别采用“定义 → 命题／定理”的中法对照。每讲基础复习之后，复用相关证明，再做选定的 17 道前十题内核心题。原来的应用说明默认折叠，可在基础熟悉后查看。','Les 62 diapositives donnent 18 unités de base bilingues, chacune séparant définitions et énoncés. Les preuves puis 17 exercices essentiels parmi les dix premiers viennent après les bases de chaque rappel. Les explications d’application sont repliées par défaut.')}</p><p>{bi('高难完整证明、复杂谱分解、Box–Muller 构造、耦合反例与 Kaoyan 仍排除。进度由“定义和陈述能说清 → 证明能复现 → 题能独立做”三个标准记录。','Les longues preuves difficiles, diagonalisations complexes, Box–Muller, couplages élaborés et Kaoyan restent exclus. La progression distingue restitution des définitions et énoncés, preuves, puis exercices autonomes.')}</p></div>'''
-    nav='<nav class="path-stage-nav" aria-label="最短复习路径">'+''.join(f'<a href="#{s["id"]}">Rappel {int(s["td"])} · TD{int(s["td"])}</a>' for s in data['stages'])+'</nav>'
+    intro='<div class="path-intro"><p>'+bi('新增 TD6：没有配套 Rappel，先直接训练第一部分前十题。下方有逐题起手建议、易错点和折叠核对；四份 Rappel 仍按“定义与命题 → 证明 → 做题”的顺序复习。','Nouveau TD6 : sans Rappel associé, commencer directement par les dix premiers exercices de la partie 1, avec indications et vérifications repliées. Les quatre Rappels conservent l’ordre définitions et énoncés, preuves, puis exercices.')+'</p></div>'+intro
+    nav='<nav class="path-stage-nav" aria-label="最短复习路径"><a href="#'+training_data['id']+'">'+bi('TD6 · 做题训练','TD6 · Entraînement')+'</a>'+''.join(f'<a href="#{s["id"]}">Rappel {int(s["td"])} · TD{int(s["td"])}</a>' for s in data['stages'])+'</nav>'
     progress=f'<div class="path-progress"><strong>{bi("复习进度（本浏览器保存）","Progression enregistrée dans ce navigateur")}</strong><output data-path-progress aria-live="polite"></output></div>'
-    html=f'<div class="shortest-path" data-path-revision="{revision}">{intro}{nav}{progress}{"".join(stages)}</div>'
-    return html,search,data
+    html=f'<div class="shortest-path" data-path-revision="{revision}">{intro}{nav}{progress}{training}{"".join(stages)}</div>'
+    return html,training_search+search,data

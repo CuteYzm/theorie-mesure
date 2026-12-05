@@ -108,6 +108,7 @@ body[data-lang=fr] .final-fr{border-left:0;padding-left:0}
 .path-intro,.path-previous-note{padding:1rem 1.2rem;border-left:4px solid #3131b3;background:#f2f2ff;margin:1rem 0;line-height:1.8}
 .path-stage-nav{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.3rem 0}.path-stage-nav a{border:1px solid #bcbbe0;border-radius:5px;padding:.6rem .8rem;background:#fff}
 .path-progress{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.9rem 0;color:#27276f;font-size:.95rem}
+.path-training-order{padding:1rem 1.2rem;margin:1rem 0;border:1px solid #c7c7e4;background:#f2f2ff;line-height:1.8}.path-training-order h3{margin-top:0}.path-training-order ol{padding-left:1.5rem}.path-training-order li{margin-bottom:1rem}.path-training-order .sprint-refs{margin-top:.4rem}.path-training-order .sprint-refs a{display:inline-block;min-width:2.75rem;padding:.2rem .4rem;text-align:center;border:1px solid #bcbbe0;border-radius:4px;background:white}
 .path-stage{border:1px solid #bdbddd;border-radius:7px;margin:1.4rem 0;scroll-margin-top:calc(var(--top) + 20px);overflow:clip}
 .path-stage>summary{cursor:pointer;background:#3030ae;color:white;display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;padding:1rem 1.2rem;font-size:1rem}
 .path-stage-label{font-size:.9rem}.path-stage>summary small{margin-left:auto;font-size:.875rem}.path-stage-body{padding:1.2rem}

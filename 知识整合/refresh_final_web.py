@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 
-from render import final_review_markup
+from render import final_review_markup, course_chapter_shell
 from td_priority import TD_FILES, MOCK_FILE
 from web_export import write_resource
 
@@ -18,16 +18,17 @@ def refresh(folder):
     config_path = BASE / 'course.json'
     config = json.loads(config_path.read_text(encoding='utf-8'))
     previous = config['version']
-    config['version'], config['updated'], config['repository_release'] = '1.9.2', '2026-12-03', '1.9.2'
+    config['version'], config['updated'], config['repository_release'] = '1.9.3', '2026-12-06', '1.9.3'
     for key, filename in TD_FILES.items():
-        config['sources']['final-td'+key] = {'path':'概率论期末/td/'+filename,'label':f'TD{int(key)} 题解','fr_label':f'TD{int(key)} — corrigé','kind':'期末 TD','fr_kind':'TD de probabilités','pages':{'07':39,'08':41,'09':27,'10':28}[key]}
+        label,fr_label=(('TD6 原题','TD6 — énoncés') if key=='06' else (f'TD{int(key)} 题解',f'TD{int(key)} — corrigé'))
+        config['sources']['final-td'+key] = {'path':'概率论期末/td/'+filename,'label':label,'fr_label':fr_label,'kind':'期末 TD','fr_kind':'TD de probabilités','pages':{'06':18,'07':39,'08':41,'09':27,'10':28}[key]}
     config['sources']['final-mock'] = {'path':'概率论期末/'+MOCK_FILE,'label':'概率论期末模拟卷（工作版）','fr_label':'Sujet blanc de probabilités — version de travail','kind':'模拟卷','fr_kind':'Sujet blanc','pages':2}
     from shortest_path import load as load_path
     path_data=load_path(BASE)
     for td, item in path_data['sources'].items():
         config['sources']['final-rappel'+td]={'path':item['path'],'pages':item['pages'],'label':f'Rappel{int(td)} 习题课课件','fr_label':f'Rappels du TD{int(td)}','kind':'期末必会主线','fr_kind':'Rappel prioritaire'}
-    zh_note = '证明列表增加原文对照直达链接及已读勾选，折叠时即可操作；原文证明卡片同步已读状态，刷新后保留。'
-    fr_note = 'Accès direct au texte original et case « Lu » sur les preuves repliées ; état partagé avec les fiches originales et conservé après actualisation.'
+    zh_note = '最短复习路径加入 TD6 前十题的中法做题训练，按热身、密度与变换、矩与常见律安排；1.5(3) 二轮补充，无配套 Rappel，不增加基础课阶段。'
+    fr_note = 'Ajout du TD6 au parcours minimal : conseils bilingues pour les dix premiers exercices, étapes et vérifications ; 1.5(3) au second passage, sans Rappel ni nouvelle phase de cours.'
     if zh_note not in config['release_notes']:
         config['release_notes'].insert(0,zh_note)
         config['release_notes_fr'].insert(0,fr_note)
@@ -39,13 +40,20 @@ def refresh(folder):
     source = target.read_text(encoding='utf-8')
     navigation, section = final_review_markup(BASE,web_config,folder)
     start = source.index('<section class="chapter final-summary"')
-    next_section = re.search(r'<section class="chapter ', source[start+40:])
+    next_section = re.search(r'<section class="chapter(?:\s|")', source[start+40:])
     if not next_section:
         raise ValueError('Cannot find the section after final review')
     end = start+40+next_section.start()
     if not source[start:end].rstrip().endswith('</section>'):
         raise ValueError('Unexpected final-review shell boundary')
     source = source[:start] + section + '\n' + source[end:]
+    # Earlier incremental builds matched only "chapter " and swallowed the
+    # plain "chapter" shells. Restore missing shells from the shared renderer.
+    missing=[ch for ch in config['chapters'] if not re.search(r'<section\b[^>]*\bid="'+re.escape(ch['id'])+r'"',source)]
+    if missing:
+        resource_start=source.index('<section class="chapter resources"')
+        source=source[:resource_start]+''.join(course_chapter_shell(ch) for ch in missing)+source[resource_start:]
+    assert all(re.search(r'<section\b[^>]*\bid="'+re.escape(ch['id'])+r'"',source) for ch in config['chapters']),'Missing course chapter shells'
     nav_pattern = r'<a class="nav-link" href="#final-summary">.*?</a>(?:<a class="nav-link(?: [^"]*)?" href="#final-(?:shortest|sprint)">.*?</a>)*'
     source, count = re.subn(nav_pattern,lambda _:navigation,source,count=1,flags=re.S)
     if count != 1:

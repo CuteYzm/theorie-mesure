@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "version": "1.9.2",
-  "updated": "2026-12-03",
+  "version": "1.9.3",
+  "updated": "2026-12-06",
   "title": "测量理论",
   "subtitle": "Théorie de la mesure",
   "semester": "2026–2027 · Semestre 7",
@@ -322,10 +322,19 @@
       "fr_label": "Rappels du TD9",
       "kind": "期末必会主线",
       "fr_kind": "Rappel prioritaire"
+    },
+    "final-td06": {
+      "path": "origin/概率论期末/td/TD06_FR_variables-aleatoires-reelles.pdf",
+      "label": "TD6 原题",
+      "fr_label": "TD6 — énoncés",
+      "kind": "期末 TD",
+      "fr_kind": "TD de probabilités",
+      "pages": 18
     }
   },
   "roadmap": [],
   "release_notes": [
+    "最短复习路径加入 TD6 前十题的中法做题训练，按热身、密度与变换、矩与常见律安排；1.5(3) 二轮补充，无配套 Rappel，不增加基础课阶段。",
     "证明列表增加原文对照直达链接及已读勾选，折叠时即可操作；原文证明卡片同步已读状态，刷新后保留。",
     "Rappel 基础优先：18 块补齐中法定义及命题条件、结论；每讲先完成基础复习，再证明和 TD，应用说明默认折叠。",
     "最短复习路径：以四份 Rappel 为必会主线，18 个中法学习块串联 12 份已有证明和前十题内 17 道核心题；高难与 Kaoyan 排除。",
@@ -340,6 +349,7 @@
   "scope_note": "本版整合 W1–W3、W4 上传的 157 页全学期课程手册及 25 页 CM04 幻灯片，覆盖 13 个主题。CM04 的课堂重点是多重积分；“W4 手册”表示资料来源，不表示后续章节已经授课。",
   "coverage_fr": "W1 · W2 · W3 · Manuel W4 et CM04 · Programme DS",
   "release_notes_fr": [
+    "Ajout du TD6 au parcours minimal : conseils bilingues pour les dix premiers exercices, étapes et vérifications ; 1.5(3) au second passage, sans Rappel ni nouvelle phase de cours.",
     "Accès direct au texte original et case « Lu » sur les preuves repliées ; état partagé avec les fiches originales et conservé après actualisation.",
     "Bases d’abord : définitions, hypothèses et conclusions dans 18 unités bilingues ; preuves puis TD après les bases de chaque rappel, applications repliées.",
     "Parcours minimal : quatre Rappels, 18 unités bilingues, 12 preuves réutilisées et 17 exercices essentiels parmi les dix premiers ; difficultés élevées et Kaoyan exclus.",
@@ -357,7 +367,7 @@
       "CuteYzm/theorie-mesure"
     ]
   },
-  "repository_release": "1.9.2",
+  "repository_release": "1.9.3",
   "ds_scope": {
     "mapping": "ds-map.json",
     "source": "ds-programme",

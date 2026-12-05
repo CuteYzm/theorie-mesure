@@ -1,0 +1,170 @@
+{
+  "version": "1.9.3",
+  "updated": "2026-12-06",
+  "td": "06",
+  "id": "path-td6",
+  "title": "实随机变量：前十题做题训练",
+  "fr_title": "Variables aléatoires réelles : entraînement sur les dix premiers exercices",
+  "goal": "TD6 没有配套 Rappel，本节直接按题训练。先做第一部分前十题，不额外安排一轮基础课或长证明。",
+  "goal_fr": "Le TD6 n’a pas de Rappel associé : travailler directement les dix premiers exercices de la partie 1, sans ajouter un cours préalable ni de longues preuves.",
+  "scope": "难度是按解题所需步骤作的学习判断，并非老师的官方分级。前十题没有必须整题放弃的高难题：A 为直接套定义或一两步计算，B 为需要拆分事件或极限推理。1.5 第 3 问是可学的中档短证，只因时间紧而后放；第二、三部分本轮不布置，第四部分 Kaoyan 不考。",
+  "scope_fr": "Ce classement pédagogique dépend des étapes de résolution, ce n’est pas un barème officiel. Aucun des dix premiers exercices ne mérite d’être abandonné en entier : A signifie définition ou calcul direct, B demande une décomposition ou une limite. La question 1.5(3) est une preuve intermédiaire accessible, différée faute de temps. Les parties 2 et 3 ne sont pas assignées ici ; Kaoyan, partie 4, est hors examen.",
+  "rounds": [
+    {
+      "title": "热身：事件计算",
+      "fr_title": "Échauffement : événements",
+      "refs": [
+        "06:1.6",
+        "06:1.7",
+        "06:1.1"
+      ],
+      "zh": "先用加减乘除把并集、独立性、全概率和 Bayes 写顺。做对一次即可，不在这组三题上反复耗时。",
+      "fr": "Fixer union, indépendance, probabilités totales et Bayes. Après une résolution correcte, passer à la suite."
+    },
+    {
+      "title": "主练：密度、分布函数与变换",
+      "fr_title": "Priorité : densité, répartition et transformation",
+      "refs": [
+        "06:1.2",
+        "06:1.10",
+        "06:1.4"
+      ],
+      "zh": "每次先写取值范围；密度先归一化，分布函数必须分段。1.4 最值得多练一次：平方有两个原像，不能漏负半轴。",
+      "fr": "Commencer par le support, normaliser la densité et écrire toute la répartition par morceaux. Refaire surtout 1.4 : le carré a deux antécédents, dont un négatif."
+    },
+    {
+      "title": "收尾：矩、常见律与短推理",
+      "fr_title": "Terminer : moments, lois usuelles et raisonnement court",
+      "refs": [
+        "06:1.8",
+        "06:1.9",
+        "06:1.5",
+        "06:1.3"
+      ],
+      "zh": "1.5 先完成 (1)(2)，(3) 二轮补。1.3 的无记忆性只有几行，值得会写；TD6 的几何律从 1 开始，别与 TD7 从 0 开始的约定混用。",
+      "fr": "Pour 1.5, faire (1)(2), puis (3) au second passage. La preuve de 1.3 est courte et utile. La géométrique du TD6 commence à 1, celle du TD7 à 0 : ne pas mélanger les conventions."
+    }
+  ],
+  "exercises": [
+    {
+      "ref": "06:1.1",
+      "title": "全概率与 Bayes",
+      "fr_title": "Probabilités totales et Bayes",
+      "level": "A",
+      "priority": "基础必做",
+      "priority_fr": "Base essentielle",
+      "zh": "**题目。** $\\PP(B)=0.05$，$\\PP(A\\mid B)=0.98$，$\\PP(A\\mid B^c)=0.03$；求 $\\PP(A)$、$\\PP(B\\mid A)$。\n\n**起手。** 先按 $B,B^c$ 分流求 $\\PP(A)$，再用 Bayes 反向计算。把两个条件概率的方向写清，别直接把 $0.98$ 当成答案。",
+      "fr": "**Énoncé.** $\\PP(B)=0.05$, $\\PP(A\\mid B)=0.98$, $\\PP(A\\mid B^c)=0.03$. Calculer $\\PP(A)$ puis $\\PP(B\\mid A)$.\n\n**Départ.** Décomposer selon $B,B^c$, puis appliquer Bayes dans le sens inverse. $\\PP(A\\mid B)$ et $\\PP(B\\mid A)$ sont différents.",
+      "answer": "$\\PP(A)=0.05\\times0.98+0.95\\times0.03=0.0775$。\n$$\\PP(B\\mid A)=\\frac{0.05\\times0.98}{0.0775}=\\frac{98}{155}\\approx0.6323.$$\n分母是全部 $A$ 事件的概率，不能只取其中一个分支。",
+      "answer_fr": "$\\PP(A)=0.05\\times0.98+0.95\\times0.03=0.0775$.\n$$\\PP(B\\mid A)=\\frac{0.05\\times0.98}{0.0775}=\\frac{98}{155}\\approx0.6323.$$\nLe dénominateur contient toutes les réalisations de $A$."
+    },
+    {
+      "ref": "06:1.2",
+      "title": "密度归一化、分段 CDF 和期望",
+      "fr_title": "Normalisation, répartition par morceaux et espérance",
+      "level": "A",
+      "priority": "优先练熟",
+      "priority_fr": "À maîtriser en priorité",
+      "zh": "**题目。** $f(x)=cx\\ind_{[0,2]}(x)$，求 $c$、$F_X$ 和 $\\EE X$。\n\n**三步模板。** 先检查非负并令总积分为 1；再按 $x<0$、$0\\le x\\le2$、$x>2$ 写 CDF；最后算 $\\int xf(x)\\,dx$。期望的被积函数不是 $f(x)$，而是 $xf(x)$。",
+      "fr": "**Énoncé.** $f(x)=cx\\ind_{[0,2]}(x)$. Trouver $c$, $F_X$ et $\\EE X$.\n\n**Trois étapes.** Positivité et intégrale 1 ; répartition sur les trois intervalles ; puis $\\int xf(x)\\,dx$. Ne pas confondre masse totale et espérance.",
+      "answer": "$c=1/2$；\n$$F_X(x)=\\begin{cases}0&x<0,\\\\x^2/4&0\\le x\\le2,\\\\1&x>2.\\end{cases}$$\n$\\EE X=\\int_0^2x^2/2\\,dx=4/3$。自检：CDF 在 0、2 接得上，期望落在区间 $[0,2]$ 内。",
+      "answer_fr": "$c=1/2$ et\n$$F_X(x)=\\begin{cases}0&x<0,\\\\x^2/4&0\\le x\\le2,\\\\1&x>2.\\end{cases}$$\n$\\EE X=\\int_0^2x^2/2\\,dx=4/3$. Vérifier les raccords en 0 et 2 et l’appartenance de la moyenne à $[0,2]$."
+    },
+    {
+      "ref": "06:1.3",
+      "title": "几何律的无记忆性",
+      "fr_title": "Absence de mémoire de la loi géométrique",
+      "level": "A",
+      "priority": "必会短推理",
+      "priority_fr": "Raisonnement court à savoir refaire",
+      "zh": "**题目。** $\\PP(X=k)=p(1-p)^{k-1}$，$k\\ge1$，$0<p\\le1$。证明在条件概率有定义时，$\\PP(X>m+n\\mid X>m)=\\PP(X>n)$。\n\n**起手。** 先把点概率求和成尾概率，再写条件概率的比值。不要背一个无记忆结论却不写分母；本题起点是 1。",
+      "fr": "**Énoncé.** $\\PP(X=k)=p(1-p)^{k-1}$, $k\\ge1$, $0<p\\le1$. Montrer l’absence de mémoire lorsque le conditionnement est défini.\n\n**Départ.** Calculer la probabilité de queue, puis le quotient conditionnel. La loi commence ici à 1.",
+      "answer": "对 $0<p<1$，记 $q=1-p$。$\\PP(X>r)=q^r$，且 $\\{X>m+n\\}\\subset\\{X>m\\}$，所以\n$$\\PP(X>m+n\\mid X>m)=\\frac{q^{m+n}}{q^m}=q^n=\\PP(X>n).$$\n$p=1$ 时 $X=1$ 几乎处处；分母为正只允许 $m=0$，此时直接核对。",
+      "answer_fr": "Pour $0<p<1$, poser $q=1-p$. Alors $\\PP(X>r)=q^r$ et l’événement du numérateur est inclus dans celui du conditionnement :\n$$\\PP(X>m+n\\mid X>m)=\\frac{q^{m+n}}{q^m}=q^n=\\PP(X>n).$$\nSi $p=1$, $X=1$ presque sûrement ; le dénominateur n’est positif que pour $m=0$, cas immédiat."
+    },
+    {
+      "ref": "06:1.4",
+      "title": "平方变换：两个原像都要算",
+      "fr_title": "Transformation au carré : garder les deux antécédents",
+      "level": "B",
+      "priority": "中档入门，优先练熟",
+      "priority_fr": "Intermédiaire accessible, prioritaire",
+      "zh": "**题目。** $X\\sim\\mathcal U([-1,1])$，$Y=X^2$，求 $Y$ 的密度。\n\n**起手。** 先写 $Y\\in[0,1]$。对 $0<y<1$，把 $X^2\\le y$ 改写为 $-\\sqrt y\\le X\\le\\sqrt y$；用区间长度求 CDF，再求导。不要直接套只适用于单调分支的一次换元。",
+      "fr": "**Énoncé.** $X\\sim\\mathcal U([-1,1])$, $Y=X^2$. Déterminer la densité de $Y$.\n\n**Départ.** $Y\\in[0,1]$. Pour $0<y<1$, écrire $-\\sqrt y\\le X\\le\\sqrt y$, calculer la longueur de l’intervalle, puis dériver la répartition. Une seule branche de l’inverse ne suffit pas.",
+      "answer": "区间长度为 $2\\sqrt y$，原密度为 $1/2$，所以\n$$F_Y(y)=\\begin{cases}0&y<0,\\\\\\sqrt y&0\\le y\\le1,\\\\1&y>1,\\end{cases}\\qquad f_Y(y)=\\frac{\\ind_{(0,1)}(y)}{2\\sqrt y}.$$\n在 0 处的密度值可任意指定；核对 $\\int_0^1(2\\sqrt y)^{-1}\\,dy=1$，不要把端点发散误认为不可积。",
+      "answer_fr": "La longueur vaut $2\\sqrt y$ et la densité de départ $1/2$, donc\n$$F_Y(y)=\\begin{cases}0&y<0,\\\\\\sqrt y&0\\le y\\le1,\\\\1&y>1,\\end{cases}\\qquad f_Y(y)=\\frac{\\ind_{(0,1)}(y)}{2\\sqrt y}.$$\nLa valeur de la densité en 0 est libre. Son intégrale sur $(0,1)$ vaut 1 malgré la singularité au bord."
+    },
+    {
+      "ref": "06:1.5",
+      "title": "二项分布与泊松近似",
+      "fr_title": "Loi binomiale et approximation de Poisson",
+      "level": "A/B",
+      "priority": "(1)(2) 必做；(3) 二轮",
+      "priority_fr": "(1)(2) essentiels ; (3) second passage",
+      "zh": "**题目。** 1000 个独立传感器各以 $0.002$ 的概率故障，$N$ 为故障数。求精确律、矩、$\\PP(N\\le2)$ 的精确式及泊松近似；(3) 证明固定 $k$ 下二项点概率的极限。\n\n**起手。** 识别“独立、同成功概率、计数”，写二项律；近似参数是 $np$，不是 $p$。$N\\le2$ 包含 $0,1,2$ 三项。先会计算，再补 (3) 的乘积拆分；(3) 是中档短证，不是高难证明。",
+      "fr": "**Énoncé.** 1000 capteurs indépendants, chacun défectueux avec probabilité $0.002$ ; $N$ compte les défauts. Loi, moments, expression exacte de $\\PP(N\\le2)$ et approximation ; en (3), limite des masses pour $k$ fixé.\n\n**Départ.** Reconnaître le comptage binomial ; le paramètre de Poisson est $np$, pas $p$. Sommer les trois masses 0, 1, 2. Faire les calculs avant la preuve intermédiaire de (3).",
+      "answer": "$N\\sim\\mathcal B(1000,0.002)$，$\\EE N=2$，$\\Var N=1.996$。\n\n**精确值。** 先写三个点概率：\n$$\\begin{aligned}p_k&=\\binom{1000}{k}(0.002)^k\\\\&\\quad{}\\times(0.998)^{1000-k},\\\\\\PP(N\\le2)&=p_0+p_1+p_2.\\end{aligned}$$\n\n**泊松近似。** 参数为 2，三个近似质量相加得到 $e^{-2}(1+2+2^2/2)=5e^{-2}$：\n$$\\PP(N\\le2)\\approx5e^{-2}\\approx0.6767.$$\n\n**二轮 (3)。** 固定 $k$，当 $n$ 足够大时，将质量写成\n$$\\frac{\\lambda^k}{k!}\\prod_{j=0}^{k-1}\\left(1-\\frac jn\\right)\\left(1-\\frac\\lambda n\\right)^n\\left(1-\\frac\\lambda n\\right)^{-k}.$$\n三个因子分别趋于 $1,e^{-\\lambda},1$。近似是渐近结论，有限的 $n$ 下不写等号。",
+      "answer_fr": "$N\\sim\\mathcal B(1000,0.002)$, $\\EE N=2$, $\\Var N=1.996$.\n\n**Valeur exacte.** Écrire les trois masses :\n$$\\begin{aligned}p_k&=\\binom{1000}{k}(0.002)^k\\\\&\\quad{}\\times(0.998)^{1000-k},\\\\\\PP(N\\le2)&=p_0+p_1+p_2.\\end{aligned}$$\n\n**Approximation de Poisson.** Le paramètre vaut 2. Sommer les trois masses approchées donne $e^{-2}(1+2+2^2/2)=5e^{-2}$ :\n$$\\PP(N\\le2)\\approx5e^{-2}\\approx0.6767.$$\n\n**Second passage (3).** Pour $k$ fixé et $n$ assez grand, écrire la masse comme\n$$\\frac{\\lambda^k}{k!}\\prod_{j=0}^{k-1}\\left(1-\\frac jn\\right)\\left(1-\\frac\\lambda n\\right)^n\\left(1-\\frac\\lambda n\\right)^{-k}.$$\nLes trois facteurs variables tendent vers $1,e^{-\\lambda},1$. À $n$ fini, l’approximation n’est pas une égalité."
+    },
+    {
+      "ref": "06:1.6",
+      "title": "两事件容斥",
+      "fr_title": "Crible à deux événements",
+      "level": "A",
+      "priority": "快速热身",
+      "priority_fr": "Échauffement rapide",
+      "zh": "**题目。** $\\PP(A)=0.08$、$\\PP(B)=0.03$、$\\PP(A\\cap B)=0.015$，求并集概率。\n\n**起手。** 写 $\\PP(A\\cup B)=\\PP(A)+\\PP(B)-\\PP(A\\cap B)$。这里已经给了交集，不要额外假设独立。",
+      "fr": "**Énoncé.** $\\PP(A)=0.08$, $\\PP(B)=0.03$, $\\PP(A\\cap B)=0.015$. Calculer l’union.\n\n**Départ.** Additionner les deux probabilités et retrancher l’intersection déjà donnée, sans supposer l’indépendance.",
+      "answer": "$\\PP(A\\cup B)=0.08+0.03-0.015=0.095$。自检：结果介于 $\\max(0.08,0.03)$ 与 $0.08+0.03$ 之间。",
+      "answer_fr": "$\\PP(A\\cup B)=0.08+0.03-0.015=0.095$. Vérifier que le résultat est compris entre $\\max(0.08,0.03)$ et $0.08+0.03$."
+    },
+    {
+      "ref": "06:1.7",
+      "title": "独立不等于互斥",
+      "fr_title": "Indépendance et incompatibilité",
+      "level": "A",
+      "priority": "快速热身",
+      "priority_fr": "Échauffement rapide",
+      "zh": "**题目。** $\\PP(A)=0.2$、$\\PP(B)=0.4$、$\\PP(A\\cap B)=0.08$。判断独立并求并集。\n\n**起手。** 检验交集是否等于边缘概率的乘积；然后再用容斥。互斥要求交集概率为 0，与这里的独立完全不同。",
+      "fr": "**Énoncé.** $\\PP(A)=0.2$, $\\PP(B)=0.4$, $\\PP(A\\cap B)=0.08$. Indépendance et probabilité de l’union.\n\n**Départ.** Comparer l’intersection au produit, puis appliquer le crible. L’incompatibilité demanderait une intersection de probabilité nulle.",
+      "answer": "$0.08=0.2\\times0.4$，故两个事件独立。$\\PP(A\\cup B)=0.2+0.4-0.08=0.52$；并集不能直接相加。",
+      "answer_fr": "$0.08=0.2\\times0.4$ : les événements sont indépendants. $\\PP(A\\cup B)=0.2+0.4-0.08=0.52$ ; l’union n’est pas la simple somme."
+    },
+    {
+      "ref": "06:1.8",
+      "title": "均匀分布的矩与方差",
+      "fr_title": "Moments et variance de l’uniforme",
+      "level": "A",
+      "priority": "基础必做",
+      "priority_fr": "Base essentielle",
+      "zh": "**题目。** $X\\sim\\mathcal U([a,b])$，$a<b$，求 $\\EE X$、$\\EE X^2$、$\\Var X$。\n\n**起手。** 密度为 $1/(b-a)$，分别积分 $x$ 和 $x^2$，再用 $\\Var X=\\EE X^2-(\\EE X)^2$。不只背最终方差，要会把两行积分写出来。",
+      "fr": "**Énoncé.** $X\\sim\\mathcal U([a,b])$, $a<b$. Calculer les deux premiers moments et la variance.\n\n**Départ.** Intégrer $x$ et $x^2$ contre la densité $1/(b-a)$, puis soustraire le carré de la moyenne. Savoir écrire les intégrales.",
+      "answer": "$$\\EE X=\\frac{a+b}{2},\\qquad\\EE X^2=\\frac{a^2+ab+b^2}{3},\\qquad\\Var X=\\frac{(b-a)^2}{12}.$$\n区间平移只改变均值，长度才决定方差；在 $[-1,1]$ 上得到均值 0、方差 $1/3$。",
+      "answer_fr": "$$\\EE X=\\frac{a+b}{2},\\qquad\\EE X^2=\\frac{a^2+ab+b^2}{3},\\qquad\\Var X=\\frac{(b-a)^2}{12}.$$\nLa translation modifie la moyenne, pas la variance. Sur $[-1,1]$, moyenne 0 et variance $1/3$."
+    },
+    {
+      "ref": "06:1.9",
+      "title": "仿射变换的期望与方差",
+      "fr_title": "Moyenne et variance d’une transformée affine",
+      "level": "A",
+      "priority": "必会短推理",
+      "priority_fr": "Raisonnement court essentiel",
+      "zh": "**题目。** $\\EE X=m$、$\\Var X=\\sigma^2<\\infty$，$Y=aX+b$，求 $\\EE Y$、$\\Var Y$。\n\n**起手。** 均值用线性性，方差先中心化：$Y-\\EE Y=a(X-m)$。不需要知道 $X$ 的具体分布，也不需要 $a>0$；方差的系数必须平方。",
+      "fr": "**Énoncé.** $\\EE X=m$, $\\Var X=\\sigma^2<\\infty$, $Y=aX+b$. Calculer moyenne et variance.\n\n**Départ.** Linéarité pour la moyenne ; centrage $Y-\\EE Y=a(X-m)$ pour la variance. Ni loi explicite ni hypothèse $a>0$ ne sont nécessaires.",
+      "answer": "$$\\EE Y=am+b,\\qquad\\Var Y=\\EE[a^2(X-m)^2]=a^2\\sigma^2.$$\n$b$ 在中心化时消失；$a<0$ 时方差仍非负。这条两行推理也用于后面的线性高斯题。",
+      "answer_fr": "$$\\EE Y=am+b,\\qquad\\Var Y=\\EE[a^2(X-m)^2]=a^2\\sigma^2.$$\n$b$ disparaît au centrage et le carré conserve une variance positive même si $a<0$. À réutiliser pour les transformations gaussiennes."
+    },
+    {
+      "ref": "06:1.10",
+      "title": "从密度到区间概率",
+      "fr_title": "De la densité à une probabilité d’intervalle",
+      "level": "A",
+      "priority": "优先练熟",
+      "priority_fr": "À maîtriser en priorité",
+      "zh": "**题目。** $f(x)=2x\\ind_{[0,1]}(x)$，求 $F_X$ 及 $\\PP(1/3<X\\le3/4)$。\n\n**起手。** 完整写出三段 CDF，然后用 $F_X(3/4)-F_X(1/3)$。密度律没有单点质量，端点开闭不影响数值；这不能随便推广到离散律。",
+      "fr": "**Énoncé.** $f(x)=2x\\ind_{[0,1]}(x)$. Déterminer $F_X$ puis $\\PP(1/3<X\\le3/4)$.\n\n**Départ.** Écrire les trois morceaux puis soustraire les deux valeurs de $F_X$. Les points ont ici une masse nulle ; ce n’est pas vrai pour toute loi discrète.",
+      "answer": "$$F_X(x)=\\begin{cases}0&x<0,\\\\x^2&0\\le x\\le1,\\\\1&x>1.\\end{cases}$$\n$\\PP(1/3<X\\le3/4)=9/16-1/9=65/144$。与 1.2 是同一模板：归一化／积分 → 分段 CDF → 端点作差。",
+      "answer_fr": "$$F_X(x)=\\begin{cases}0&x<0,\\\\x^2&0\\le x\\le1,\\\\1&x>1.\\end{cases}$$\n$\\PP(1/3<X\\le3/4)=9/16-1/9=65/144$. Même schéma qu’en 1.2 : intégration, répartition par morceaux, puis différence aux bornes."
+    }
+  ]
+}

@@ -8,6 +8,9 @@ FR_LABELS={'definition':'Définition','theorem':'Théorème','proposition':'Prop
 def bi(zh,fr):
     return f'<span class="lang-zh">{esc(zh)}</span><span class="lang-fr" lang="fr">{esc(fr)}</span>'
 
+def course_chapter_shell(ch,body=''):
+    return f'<section class="chapter" id="{ch["id"]}" hidden><header class="chapter-head"><div class="eyebrow">{bi(ch["week"],ch["week"].replace("手册","manuel"))} / THÈME {ch["number"]}</div><h1>{bi(ch["title"],ch["fr"])}</h1><p class="chapter-fr lang-zh">{esc(ch["fr"])}</p><p class="chapter-intro lang-zh">{esc(ch["intro"])}</p><p class="chapter-intro lang-fr" lang="fr">Extraits originaux du cours, avec leurs pages sources. Les encadrés et mots-clés sont mis en noir et en gras pour la lecture.</p></header><div class="cards">{body}</div></section>'
+
 def final_review_markup(base, config, output):
     from web_export import json_resource
 
@@ -65,7 +68,7 @@ def final_review_markup(base, config, output):
     resource = json_resource(output, 'final-cards', content)['url']
     section = f'''<section class="chapter final-summary" id="final-summary" data-final-resource="{resource}" hidden><header class="chapter-head">
 <h1>{bi("期末汇总", "Révision finale")}</h1><p class="chapter-fr lang-zh" lang="fr">Probabilités · Chapitres 9 à 13</p>
-<p class="chapter-intro">{bi("最新主线：四份 Rappel 必会，配合证明汇总与 TD 前十题内的核心题。先按最短复习路径学习；高难推导和 Kaoyan 已排除。", "Nouvelle priorité : les quatre Rappels, avec preuves et exercices essentiels parmi les dix premiers TD. Suivre le parcours minimal ; longues dérivations difficiles et Kaoyan exclus.")}</p>
+<p class="chapter-intro">{bi("最新主线：TD6 直接练前十题；TD7–10 以四份 Rappel 为必会基础，再配合证明汇总与核心题。先按最短复习路径学习；高难推导和 Kaoyan 已排除。", "Nouvelle priorité : entraînement direct sur les dix premiers exercices du TD6 ; les quatre Rappels fondent les TD7–10, suivis des preuves et exercices essentiels. Suivre le parcours minimal ; longues dérivations difficiles et Kaoyan exclus.")}</p>
 <div class="final-jumps">{"".join(jumps)}</div></header>{''.join(groups[:2])}
 <div class="priority-controls"><label for="final-priority-filter">{bi('命题与证明显示范围', 'Filtrer les résultats et preuves')}</label><select id="final-priority-filter"><option value="core">优先 / Prioritaires</option><option value="next">优先＋二轮补充 / Avec compléments</option><option value="all">全部优先级 / Tous les niveaux</option></select><label for="proof-difficulty-filter">{bi('证明难度（默认排除高难）','Difficulté des preuves (C exclu par défaut)')}</label><select id="proof-difficulty-filter"><option value="AB">A＋B，放弃 C / A et B</option><option value="A">只学 A（13.9 只学第一引理）/ A</option><option value="all">查看全部难度（含 C）/ A, B, C</option></select></div>{''.join(groups[2:])}</section>'''
     nav += '<a class="nav-link sprint-nav shortest-nav" href="#final-shortest"><span>'+bi('最短复习路径','Parcours minimal')+'</span></a><a class="nav-link sprint-nav" href="#final-sprint"><span>'+bi('TD 冲刺重点','Priorités TD')+'</span></a>'
@@ -180,7 +183,7 @@ def render_book(base,config,cards,vectors,bank,font_root,originals,lazy=False,we
         if lazy:
             payloads[ch['id']]['ids']=list(rendered)
             payloads[ch['id']]['templates']=rendered
-        chapters.append(f'<section class="chapter" id="{ch["id"]}" hidden><header class="chapter-head"><div class="eyebrow">{bi(ch["week"],ch["week"].replace("手册","manuel"))} / THÈME {ch["number"]}</div><h1>{bi(ch["title"],ch["fr"])}</h1><p class="chapter-fr lang-zh">{esc(ch["fr"])}</p><p class="chapter-intro lang-zh">{esc(ch["intro"])}</p><p class="chapter-intro lang-fr" lang="fr">Extraits originaux du cours, avec leurs pages sources. Les encadrés et mots-clés sont mis en noir et en gras pour la lecture.</p></header><div class="cards">{"" if lazy else "".join(rendered.values())}</div></section>')
+        chapters.append(course_chapter_shell(ch,'' if lazy else ''.join(rendered.values())))
     tiles=''.join(f'<a class="chapter-tile {c["color"]}" href="#{c["id"]}"><span class="tile-number">{c["number"]}</span><div><h3>{bi(c["title"],c["fr"])}</h3><p class="lang-zh">{esc(c["fr"])}</p><small>{bi(c["week"],c["week"].replace("手册","manuel"))} · {sum(x["chapter"]==c["id"] for x in cards)} {bi("个知识条目","notions")}</small></div><span aria-hidden="true">↗</span></a>' for c in config['chapters'])
     roadmap=''.join(f'<li><span>{n}</span><div>{esc(zh)}<small>{esc(fr)}</small></div><em>待后续更新</em></li>' for n,zh,fr in config['roadmap'])
     roadmap_section=(f'<div class="section-label"><h2>本学期的后续章节</h2><span>Programme du semestre</span></div><p class="muted roadmap-note">后续章节仅列计划，暂不纳入本版知识正文。</p><ol class="roadmap">{roadmap}</ol>' if roadmap else

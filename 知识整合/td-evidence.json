@@ -24,6 +24,11 @@
       "path": "概率论期末/DS_Blanc_Proba_4A_Selection_5_FR.pdf",
       "sha256": "ca711551a750065ee86df0fa00fb4051b693c60b819c02449acfb1685249fc12",
       "pages": 2
+    },
+    "06": {
+      "path": "概率论期末/td/TD06_FR_variables-aleatoires-reelles.pdf",
+      "sha256": "72992e4507c8f9a8c74386f5ea6055812e68f1573caf5c9520ba33ffbe09dfb5",
+      "pages": 18
     }
   },
   "exercises": {
@@ -561,6 +566,38 @@
       },
       "4.3": {
         "page": 28
+      }
+    },
+    "06": {
+      "1.1": {
+        "page": 4
+      },
+      "1.2": {
+        "page": 4
+      },
+      "1.3": {
+        "page": 4
+      },
+      "1.4": {
+        "page": 4
+      },
+      "1.5": {
+        "page": 4
+      },
+      "1.6": {
+        "page": 4
+      },
+      "1.7": {
+        "page": 4
+      },
+      "1.8": {
+        "page": 5
+      },
+      "1.9": {
+        "page": 5
+      },
+      "1.10": {
+        "page": 5
       }
     }
   },

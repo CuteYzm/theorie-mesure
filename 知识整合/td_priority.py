@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 TD_FILES = {
+    '06': 'TD06_FR_variables-aleatoires-reelles.pdf',
     '07': 'TD07_FR_vecteurs-aleatoires_corrige.pdf',
     '08': 'TD08_FR_conditionnement-et-regression_correction.pdf',
     '09': 'TD09_FR_fonctions-caracteristiques-et-vecteurs-gaussiens_correction.pdf',
